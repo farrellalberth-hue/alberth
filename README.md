@@ -11,6 +11,7 @@ I build web interfaces and business workflow prototypes. I am a student seeking 
 | **Transaction Lab** | JavaScript domain logic, inventory validation, invoice generation, local persistence and automated tests | Browser-only demo |
 | **Developer Portfolio** | HTML, CSS, JavaScript, responsive layouts and interactive project navigation | Static website |
 | **Alberth ERP** | Business workflow and data-model prototype on Base44 | Prototype; public access may require sign-in |
+| **Learning Journey** | Structured learning library, information architecture and interactive navigation | [Live project](https://farrellalberth-hue.github.io/alberth/journey/) |
 | **Alberth Experiment** | Interactive product visualization and interface controls | Creative UI experiment; external source not included here |
 
 ### Start with Transaction Lab
@@ -23,6 +24,13 @@ I build web interfaces and business workflow prototypes. I am a student seeking 
 - [Quality report and limitations](hire/QUALITY_REPORT.md)
 
 The demo validates order quantities, prevents overselling, deducts inventory, records audit events and prevents duplicate invoices for an order. It uses browser localStorage and is not a multi-user backend or a production ERP.
+
+## Learning Journey
+
+A personal learning platform that organizes multidisciplinary study materials into a navigable digital library. It demonstrates information architecture, content organization and web interface development, rather than formal certifications or subject mastery.
+
+- [Explore Learning Journey](https://farrellalberth-hue.github.io/alberth/journey/)
+- [Browse source](journey/)
 
 ## Run locally
 
@@ -46,6 +54,8 @@ node --test hire/tests/*.test.mjs
 hire/              Recruiter portfolio and transaction demo
 hire/demo/         Browser application and domain logic
 hire/tests/        Automated tests
+journey/           Learning Journey pages
+learning-data/     Learning content and datasets
 docs/              Project case studies and engineering checklist
 .github/workflows/ Repository automation
 index.html         Original portfolio landing page
