@@ -1,55 +1,30 @@
 # Alberth Farrell Hartimin
 
-**Independent Web Developer · Creative Technologist · UI Engineering**
+**Independent Web Developer | Business Applications | AI-Assisted Development**
 
-I build interactive digital products, explore software architecture and use hands-on prototypes to learn frontend and application engineering. This repository holds my **personal portfolio and learning website**. Other projects listed below live in separate hosting environments; their source code is **not** automatically part of this repository.
+I build web interfaces and business workflow prototypes. I am a student seeking junior, part-time, freelance, or other remote development opportunities. My development work is independent project experience, not prior employment as a software engineer.
 
-> Open to junior frontend, creative development, UI development and technical internship opportunities.
+## Selected work
 
-## Recruiter edition (start here)
-
-**Fast technical screening:** [Developer portfolio for recruiters](https://alberth-portfolio-one.vercel.app/hire/) · [Interactive JavaScript transaction demo](https://alberth-portfolio-one.vercel.app/hire/demo/) · [Source and verification checklist](hire/README.md).
-
-The browser demo has business rules and automated tests, but is explicitly **not** a production full-stack ERP. See [test evidence](hire/QUALITY_REPORT.md).
-
-## Open the work
-
-| Project | What a reviewer can inspect | Live link |
+| Project | Engineering evidence | Status |
 | --- | --- | --- |
-| **Personal Portfolio** | Responsive editorial interface, project presentation and browser interactions | [Portfolio](https://alberth-portfolio-one.vercel.app/) |
-| **Alberth Experiment** | Interactive product exploration and configurable visuals | [Experience](https://alberth-experiment.floot.app/) |
-| **NOCTIS Observatory** | Astronomy-themed interactive exploration | [NOCTIS](https://noctis-cosmic-observatory.vercel.app/) |
-| **Alberth ERP** | Business management prototype with customer, product, sales and related models; access may require sign-in | [ERP](https://alberth-erp-6ec0e7d5.base44.app/) |
-| **Learning Journey** | Structured learning and navigation experience | [Journey](https://farrellalberth-hue.github.io/alberth/journey/) |
+| **Transaction Lab** | JavaScript domain logic, inventory validation, invoice generation, local persistence and automated tests | Browser-only demo |
+| **Developer Portfolio** | HTML, CSS, JavaScript, responsive layouts and interactive project navigation | Static website |
+| **Alberth ERP** | Business workflow and data-model prototype on Base44 | Prototype; public access may require sign-in |
+| **Alberth Experiment** | Interactive product visualization and interface controls | Creative UI experiment; external source not included here |
 
-**Distinguishing a prototype from production:** An interactive demo demonstrates a visible workflow; it does **not** automatically prove security, scalability, testing coverage or production readiness. I document those gaps rather than claim metrics I have not measured.
+### Start with Transaction Lab
 
-## Repository map
+- [Recruiter portfolio](https://alberth-portfolio-one.vercel.app/hire/)
+- [Interactive demo](https://alberth-portfolio-one.vercel.app/hire/demo/)
+- [Business logic](hire/demo/model.mjs)
+- [Unit tests](hire/tests/model.test.mjs)
+- [Architecture and run instructions](hire/README.md)
+- [Quality report and limitations](hire/QUALITY_REPORT.md)
 
-This is primarily a **static web project**, not a conventional React or Next.js monorepo.
-
-```text
-.
-├── index.html              # Main portfolio entry point
-├── about/                  # About content and pages
-├── journey/                # Learning Journey pages
-├── learning-data/          # Learning content / datasets
-├── library/                # Library interface
-├── tools/                  # Supporting web tools
-├── yellow-book/            # Notes and learning section
-├── youtube/                # Video-related content
-├── .github/workflows/      # Repository automation
-├── *.css                   # Stylesheet iterations
-├── *.js                    # JavaScript feature modules
-├── PORTFOLIO.md            # Portfolio scope and guardrails
-└── docs/                   # Recruiter-oriented technical notes
-```
-
-This repository contains several historical CSS/JS versions while designs were iterated. **That is technical debt, not deliberate architecture**. A future refactor will consolidate them into stable modules and remove unused assets.
+The demo validates order quantities, prevents overselling, deducts inventory, records audit events and prevents duplicate invoices for an order. It uses browser localStorage and is not a multi-user backend or a production ERP.
 
 ## Run locally
-
-No package installation is required for the static pages:
 
 ```bash
 git clone https://github.com/farrellalberth-hue/alberth.git
@@ -57,36 +32,38 @@ cd alberth
 python -m http.server 8000
 ```
 
-Open [http://localhost:8000](http://localhost:8000). Alternatively, open `index.html` in a browser; a local server is preferred if a page fetches local JSON assets.
+Open http://localhost:8000/hire/ or http://localhost:8000/hire/demo/.
 
-## Technical notes
+Run the JavaScript test suite with a modern Node.js version:
 
-- **Frontend:** HTML, CSS and JavaScript for this repository. Individual external prototypes may use different stacks.
-- **Deployment:** GitHub Pages for the learning route; Vercel for the portfolio and NOCTIS projects; Floot and Base44 for selected app prototypes.
-- **Accessibility:** Responsive layouts and keyboard interaction are design goals. Automated WCAG audits have **not** been established for every project.
-- **Testing:** Do not infer a full automated test suite from the presence of an interactive demo. Tests, failure cases and measured performance need project-specific evidence.
-- **Security:** Do not put API secrets, customer records or private documents in repository code or public demo datasets.
-- **AI-assistance:** AI-supported iteration may accelerate implementation; it is not evidence that I independently authored or understand every generated line. My goal is to be able to explain and modify the code under review.
+```bash
+node --test hire/tests/*.test.mjs
+```
 
-## Case studies & engineering priorities
+## Repository structure
 
-- [Project case studies and honest limitations](docs/PROJECT_CASE_STUDIES.md)
-- [Technical improvement plan and reviewer test checklist](docs/ENGINEERING_EVIDENCE.md)
-- [Portfolio scope, sourcing and guardrails](PORTFOLIO.md)
+```text
+hire/              Recruiter portfolio and transaction demo
+hire/demo/         Browser application and domain logic
+hire/tests/        Automated tests
+docs/              Project case studies and engineering checklist
+.github/workflows/ Repository automation
+index.html         Original portfolio landing page
+```
 
-## What I'm learning next
+The original site also contains historical stylesheet and JavaScript iterations, learning pages, and creative experiments. These are not presented as separate production applications. Legacy assets need further consolidation.
 
-1. **Data consistency:** atomic sales order → inventory deduction → invoice → audit log, with an isolated public demo.
-2. **Testing:** unit tests for business rules, integration tests for persistence and end-to-end browser checks.
-3. **Backend engineering:** validation, authenticated access, authorization and API error contracts.
-4. **Observability:** measured performance, reproducible bug reports and deployment reliability.
-5. **AI systems:** retrieval with verifiable citations, abstention when evidence is missing and human escalation.
+## Technical scope
 
-## Contact
+- Demonstrated here: HTML, CSS, JavaScript, browser state, validation and domain-rule tests.
+- Tools used across projects: GitHub, Vercel, Cloudflare, Railway, Base44, OpenAI and Claude.
+- Next engineering priorities: TypeScript, authenticated APIs, relational persistence, integration tests and deployment observability.
 
-- **GitHub:** https://github.com/farrellalberth-hue
-- **Portfolio:** https://alberth-portfolio-one.vercel.app/
+External projects have separate hosting and source availability. This repository does not contain their full implementation. No client outcomes, performance benchmarks or production security guarantees are claimed. AI assistance is used in development; understanding, reviewing and verifying the resulting code remains essential.
 
----
+## Links
 
-Built as a learning and engineering portfolio. Claims are intentionally limited to what reviewers can verify.
+- [GitHub](https://github.com/farrellalberth-hue)
+- [Portfolio](https://alberth-portfolio-one.vercel.app/hire/)
+- [Project case studies](docs/PROJECT_CASE_STUDIES.md)
+- [Engineering evidence checklist](docs/ENGINEERING_EVIDENCE.md)
