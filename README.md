@@ -1,38 +1,48 @@
 # Alberth Farrell Hartimin
 
-**Independent Web Developer | Business Applications | AI-Assisted Development**
+**Web Developer · Business Applications · AI-Assisted Development**
 
-I build web interfaces and business workflow prototypes. I am a student seeking junior, part-time, freelance, or other remote development opportunities. My development work is independent project experience, not prior employment as a software engineer.
+Independent student developer building practical web applications and exploring reliable business workflows. Open to junior, internship, part-time and freelance remote opportunities.
 
-## Selected work
+[Recruiter portfolio](https://alberth-portfolio-one.vercel.app/hire/) · [Interactive transaction demo](https://alberth-portfolio-one.vercel.app/hire/demo/) · [Learning Journey](https://farrellalberth-hue.github.io/alberth/journey/)
 
-| Project | Engineering evidence | Status |
+## Featured projects
+
+| Project | What to review | Scope |
 | --- | --- | --- |
-| **Transaction Lab** | JavaScript domain logic, inventory validation, invoice generation, local persistence and automated tests | Browser-only demo |
-| **Developer Portfolio** | HTML, CSS, JavaScript, responsive layouts and interactive project navigation | Static website |
-| **Alberth ERP** | Business workflow and data-model prototype on Base44 | Prototype; public access may require sign-in |
-| **Learning Journey** | Structured learning library, information architecture and interactive navigation | [Live project](https://farrellalberth-hue.github.io/alberth/journey/) |
-| **Alberth Experiment** | Interactive product visualization and interface controls | Creative UI experiment; external source not included here |
+| Transaction Lab | [Domain model](hire/demo/model.mjs) · [Regression tests](hire/tests/model.test.mjs) · [Architecture](hire/README.md) | Browser-only order, inventory and invoice simulator |
+| Developer Portfolio | [Live site](https://alberth-portfolio-one.vercel.app/hire/) · [Source](hire/) | Responsive web interface and project navigation |
+| Learning Journey | [Live library](https://farrellalberth-hue.github.io/alberth/journey/) · [Source](journey/) | Personal learning library and information architecture |
 
-### Start with Transaction Lab
+## Engineering spotlight: Transaction Lab
 
-- [Recruiter portfolio](https://alberth-portfolio-one.vercel.app/hire/)
-- [Interactive demo](https://alberth-portfolio-one.vercel.app/hire/demo/)
-- [Business logic](hire/demo/model.mjs)
-- [Unit tests](hire/tests/model.test.mjs)
-- [Architecture and run instructions](hire/README.md)
-- [Quality report and limitations](hire/QUALITY_REPORT.md)
+A fictional sales workflow demonstrates deterministic domain rules, validation and reproducible tests.
 
-The demo validates order quantities, prevents overselling, deducts inventory, records audit events and prevents duplicate invoices for an order. It uses browser localStorage and is not a multi-user backend or a production ERP.
+```mermaid
+flowchart LR
+  A[Create order] --> B{Validate basket}
+  B -->|Invalid| C[Reject without mutation]
+  B -->|Valid| D[Calculate total and deduct stock]
+  D --> E[Browser storage]
+  D --> F[Generate invoice once]
+  D --> G[Record demo events]
+```
 
-## Learning Journey
+**Implemented:** quantity and SKU validation, overselling prevention, immutable-style state updates, order totals, invoice idempotency, and persisted-data consistency checks. The browser interface uses a separate domain module and renders text via DOM APIs.
 
-A personal learning platform that organizes multidisciplinary study materials into a navigable digital library. It demonstrates information architecture, content organization and web interface development, rather than formal certifications or subject mastery.
+**Limitations:** localStorage is not a database or security boundary. This demo does not provide server authentication, concurrent multi-user transactions, a tamper-proof audit trail, payments or production security guarantees. Use fictional data only. Separate external prototypes are not represented as source-available production applications here.
 
-- [Explore Learning Journey](https://farrellalberth-hue.github.io/alberth/journey/)
-- [Browse source](journey/)
+### Review the code in five minutes
 
-## Run locally
+1. Open the live demo and create an order for two keyboards. Verify stock goes from 18 to 16.
+2. Generate an invoice twice; inspect the order and event history.
+3. Attempt to oversell a product and observe validation.
+4. Inspect [domain rules](hire/demo/model.mjs) and [automated tests](hire/tests/model.test.mjs).
+5. Read [architecture and limitations](hire/README.md) and [quality report](hire/QUALITY_REPORT.md).
+
+## Reproduce locally
+
+Requirements: Python 3 and Node.js 22+ for tests. No npm install is needed for the static demo.
 
 ```bash
 git clone https://github.com/farrellalberth-hue/alberth.git
@@ -42,38 +52,31 @@ python -m http.server 8000
 
 Open http://localhost:8000/hire/ or http://localhost:8000/hire/demo/.
 
-Run the JavaScript test suite with a modern Node.js version:
-
 ```bash
+node --check hire/demo/model.mjs
 node --test hire/tests/*.test.mjs
 ```
 
-## Repository structure
+See [GitHub Actions](https://github.com/farrellalberth-hue/alberth/actions) for actual workflow results; source tests alone do not certify a deployed application.
 
-```text
-hire/              Recruiter portfolio and transaction demo
-hire/demo/         Browser application and domain logic
-hire/tests/        Automated tests
-journey/           Learning Journey pages
-learning-data/     Learning content and datasets
-docs/              Project case studies and engineering checklist
-.github/workflows/ Repository automation
-index.html         Original portfolio landing page
-```
+## Source map
 
-The original site also contains historical stylesheet and JavaScript iterations, learning pages, and creative experiments. These are not presented as separate production applications. Legacy assets need further consolidation.
+| Path | Purpose |
+| --- | --- |
+| hire/ | Recruiter-facing portfolio |
+| hire/demo/ | Browser UI and independent domain logic |
+| hire/tests/ | Automated domain and regression tests |
+| journey/ | Learning Journey interface |
+| learning-data/ | Learning content and datasets |
+| docs/ | Case studies and engineering evidence checklist |
+| .github/workflows/ | Repository automation |
 
-## Technical scope
+## Technical growth
 
-- Demonstrated here: HTML, CSS, JavaScript, browser state, validation and domain-rule tests.
-- Tools used across projects: GitHub, Vercel, Cloudflare, Railway, Base44, OpenAI and Claude.
-- Next engineering priorities: TypeScript, authenticated APIs, relational persistence, integration tests and deployment observability.
+Demonstrated in this repository: HTML, CSS, JavaScript modules, DOM rendering, business rules and automated tests. Next priorities: TypeScript, authenticated APIs, relational database constraints, integration tests, observability and accessibility measurement.
 
-External projects have separate hosting and source availability. This repository does not contain their full implementation. No client outcomes, performance benchmarks or production security guarantees are claimed. AI assistance is used in development; understanding, reviewing and verifying the resulting code remains essential.
+Tools explored across independent projects include GitHub, Vercel, Cloudflare, Railway, Base44, OpenAI and Claude. Tool usage is not a claim of mastery or professional employment. AI assistance is used in development; code review, testing, debugging and understanding remain essential.
 
-## Links
+[Project case studies](docs/PROJECT_CASE_STUDIES.md) · [Engineering evidence checklist](docs/ENGINEERING_EVIDENCE.md)
 
-- [GitHub](https://github.com/farrellalberth-hue)
-- [Portfolio](https://alberth-portfolio-one.vercel.app/hire/)
-- [Project case studies](docs/PROJECT_CASE_STUDIES.md)
-- [Engineering evidence checklist](docs/ENGINEERING_EVIDENCE.md)
+This is independent project experience, not prior employment as a software engineer. No client results, unmeasured performance benchmarks or production certifications are claimed.
