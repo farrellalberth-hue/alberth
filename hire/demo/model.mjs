@@ -42,6 +42,9 @@ export function priceOrder(state, requestedLines) {
   if (!Array.isArray(requestedLines) || requestedLines.length < 1 || requestedLines.length > MAX_LINES) {
     throw new DomainError('Choose 1–5 distinct products.');
   }
+  if (requestedLines.some((line) => !line || typeof line !== 'object' || typeof line.productId !== 'string')) {
+    throw new DomainError('Each item must specify a valid product ID.');
+  }
   if (new Set(requestedLines.map((line) => line.productId)).size !== requestedLines.length) {
     throw new DomainError('Duplicate item. Add the quantity on one line.');
   }
@@ -99,16 +102,66 @@ export function createInvoice(state, orderId, options = {}) {
     alreadyExisted: false };
 }
 
-/** Defensive hydration: localStorage is untrusted, so malformed data resets safely. */
+/** Validate persisted demo records before passing them to the UI.
+ * This checks consistency, not authenticity: browser storage is not a security boundary.
+ */
 export function hydrateState(raw) {
+  const validId = (value) => typeof value === 'string' && value.length > 0 && value.length <= 128;
+  const validDate = (value) => typeof value === 'string' && Number.isFinite(Date.parse(value));
+  const record = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
+  const reset = createInitialState;
   try {
     const data = JSON.parse(raw);
-    if (data.version !== 1 || !Array.isArray(data.products) || !Array.isArray(data.orders)
-        || !Array.isArray(data.invoices) || !Array.isArray(data.events)
+    if (!record(data) || data.version !== 1 || !Array.isArray(data.products)
+        || !Array.isArray(data.orders) || !Array.isArray(data.invoices) || !Array.isArray(data.events)
         || data.products.length !== INITIAL_PRODUCTS.length || data.orders.length > 30
-        || data.invoices.length > 30 || data.events.length > 200) return createInitialState();
-    if (data.products.some((p) => !INITIAL_PRODUCTS.some((x) => x.id === p.id)
-        || !Number.isSafeInteger(p.stock) || p.stock < 0 || p.stock > 1000)) return createInitialState();
+        || data.invoices.length > 30 || data.events.length > 200) return reset();
+    const catalog = new Map(INITIAL_PRODUCTS.map((p) => [p.id, p]));
+    const sold = new Map(INITIAL_PRODUCTS.map((p) => [p.id, 0]));
+    const orders = new Map();
+    for (const order of data.orders) {
+      if (!record(order) || !validId(order.id) || orders.has(order.id)
+          || typeof order.customer !== 'string' || order.customer.trim().length < 2
+          || order.customer.length > 60 || !validDate(order.createdAt)
+          || !Array.isArray(order.items) || order.items.length < 1 || order.items.length > MAX_LINES) return reset();
+      const seen = new Set();
+      let total = 0;
+      for (const item of order.items) {
+        if (!record(item)) return reset();
+        const product = catalog.get(item.productId);
+        if (!product || seen.has(product.id) || !Number.isSafeInteger(item.qty)
+            || item.qty < 1 || item.qty > MAX_QUANTITY || item.unitPrice !== product.price
+            || item.sku !== product.sku || item.name !== product.name
+            || item.amount !== product.price * item.qty) return reset();
+        seen.add(product.id);
+        total += item.amount;
+        sold.set(product.id, sold.get(product.id) + item.qty);
+      }
+      if (!Number.isSafeInteger(total) || order.total !== total) return reset();
+      orders.set(order.id, order);
+    }
+    for (const [index, product] of data.products.entries()) {
+      const expected = INITIAL_PRODUCTS[index];
+      if (!record(product) || product.id !== expected.id || product.sku !== expected.sku
+          || product.name !== expected.name || product.price !== expected.price
+          || !Number.isSafeInteger(product.stock) || product.stock < 0
+          || product.stock !== expected.stock - sold.get(product.id)) return reset();
+    }
+    const invoiced = new Set();
+    for (const invoice of data.invoices) {
+      if (!record(invoice) || !validId(invoice.id) || !orders.has(invoice.orderId)
+          || invoiced.has(invoice.orderId) || invoice.amount !== orders.get(invoice.orderId).total
+          || invoice.id !== 'INV-' + invoice.orderId.slice(0, 8).toUpperCase()
+          || !validDate(invoice.createdAt)) return reset();
+      invoiced.add(invoice.orderId);
+    }
+    const eventIds = new Set();
+    for (const event of data.events) {
+      if (!record(event) || !validId(event.id) || eventIds.has(event.id)
+          || !orders.has(event.orderId) || !['ORDER_CREATED', 'STOCK_DEDUCTED', 'INVOICE_CREATED'].includes(event.type)
+          || !validDate(event.at) || typeof event.detail !== 'string' || event.detail.length > 500) return reset();
+      eventIds.add(event.id);
+    }
     return data;
-  } catch { return createInitialState(); }
+  } catch { return reset(); }
 }
