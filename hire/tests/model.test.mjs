@@ -67,3 +67,58 @@ test('default browser/native ID factory generates an order ID', () => {
   const result = createOrder(createInitialState(), request);
   assert.match(result.order.id, /^[a-f0-9-]{36}$/i);
 });
+
+test('rejects malformed line records as domain errors', () => {
+  for (const line of [null, undefined, 7, {}, { productId: 1, qty: 1 }]) {
+    assert.throws(() => priceOrder(createInitialState(), [line]), DomainError);
+  }
+});
+
+test('hydrates a legitimate order with invoice and event history', () => {
+  const { state, order } = createOrder(createInitialState(), request, { idFactory, clock });
+  const invoiced = createInvoice(state, order.id, { clock }).state;
+  assert.deepEqual(hydrateState(JSON.stringify(invoiced)), invoiced);
+});
+
+test('rejects altered catalog prices, duplicate products and impossible stock balances', () => {
+  for (const mutate of [
+    s => { s.products[0].price = 1; },
+    s => { s.products[1] = { ...s.products[0] }; },
+    s => { s.products[0].stock += 1; },
+    s => { s.products.reverse(); },
+  ]) {
+    const s = createInitialState();
+    mutate(s);
+    assert.deepEqual(hydrateState(JSON.stringify(s)), createInitialState());
+  }
+});
+
+test('rejects malformed orders and unreconciled order amounts', () => {
+  for (const mutate of [
+    s => { s.orders[0].items = null; },
+    s => { s.orders[0].total = 1; },
+    s => { s.orders[0].items[0].amount = 1; },
+    s => { s.orders[0].createdAt = 'not a date'; },
+    s => { s.orders.push({ ...s.orders[0] }); },
+  ]) {
+    const { state } = createOrder(createInitialState(), request, { idFactory, clock });
+    mutate(state);
+    assert.deepEqual(hydrateState(JSON.stringify(state)), createInitialState());
+  }
+});
+
+test('rejects orphan invoices, duplicate invoices and malformed audit events', () => {
+  for (const mutate of [
+    s => { s.invoices[0].orderId = 'unknown'; },
+    s => { s.invoices[0].amount = 1; },
+    s => { s.invoices.push({ ...s.invoices[0] }); },
+    s => { s.events[0].at = 'invalid'; },
+    s => { s.events[0].type = null; },
+    s => { s.events[0].orderId = 'unknown'; },
+  ]) {
+    const { state, order } = createOrder(createInitialState(), request, { idFactory, clock });
+    const invoiced = createInvoice(state, order.id, { clock }).state;
+    mutate(invoiced);
+    assert.deepEqual(hydrateState(JSON.stringify(invoiced)), createInitialState());
+  }
+});
