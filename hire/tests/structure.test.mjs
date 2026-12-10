@@ -58,6 +58,6 @@ test('role lenses avoid unsupported framework claims and link to AI project scop
   assert.doesNotMatch(html + app, /React|Next\.js|TypeScript/);
   assert.match(app, /aiapp: \{ number: '03', title: 'AI Application Developer'/);
   assert.match(app, /private, access-controlled prototype/);
-  assert.match(app, /github\\.com\\/farrellalberth-hue\\/alberth\\/blob\\/main\\/docs\\/AI_WORKFLOW_CASE_STUDY\\.md/);
+  assert.ok(app.includes('https://github.com/farrellalberth-hue/alberth/blob/main/docs/AI_WORKFLOW_CASE_STUDY.md'));
   assert.ok(existsSync(resolve(root, '../docs/AI_WORKFLOW_CASE_STUDY.md')));
 });
