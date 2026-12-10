@@ -19,6 +19,9 @@ test('recruiter entry point contains a visible working demo and source links', (
   assert.match(html, /PRIVATE PROTOTYPE/);
   assert.match(html, /OCR, live model extraction, persistent storage, email delivery and production security are not claimed/);
   assert.equal([...html.matchAll(/<article class="project/g)].length, 4);
+  assert.match(html, /04 \/ LEARNING LIBRARY/);
+  assert.match(html, /PUBLIC LIBRARY/);
+  assert.doesNotMatch(html, /05 \/ INFORMATION ARCHITECTURE|EXPERIMENT/);
 });
 
 test('demo has forms, error live region, navigation and transparent scope label', () => {
