@@ -1,4 +1,5 @@
-import { createInitialState, createOrder, createInvoice, hydrateState, priceOrder, formatMoney, STORAGE_KEY } from './model.mjs';
+import { createInitialState, createOrder, createInvoice, priceOrder, formatMoney } from './model.mjs';
+import { loadDemoState, saveDemoState } from './storage.mjs';
 
 const $ = (selector) => document.querySelector(selector);
 const create = (tag, className, text) => {
@@ -7,14 +8,16 @@ const create = (tag, className, text) => {
   if (text !== undefined) el.textContent = text;
   return el;
 };
-let state = hydrateState(localStorage.getItem(STORAGE_KEY));
+const loaded = loadDemoState();
+let state = loaded.state;
+let persistenceAvailable = loaded.persisted;
 let basket = [];
-const persist = () => localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+const persist = () => { persistenceAvailable = saveDemoState(state); };
 const getProduct = (id) => state.products.find((p) => p.id === id);
 
 const notify = (message, error = false) => {
   const box = $('#alert');
-  box.textContent = message;
+  box.textContent = message + (persistenceAvailable ? '' : ' Browser storage is unavailable; changes may be lost when you reload.');
   box.className = `alert ${error ? 'is-error' : 'is-success'}`;
   box.hidden = false;
   box.setAttribute('role', error ? 'alert' : 'status');
@@ -165,3 +168,4 @@ $('#close-invoice').addEventListener('click', () => $('#invoice-dialog').close()
 $('#invoice-dialog').addEventListener('click', (event) => { if (event.target === $('#invoice-dialog')) $('#invoice-dialog').close(); });
 $('#print-invoice').addEventListener('click', () => window.print());
 renderAll();
+if (!persistenceAvailable) notify('Demo is running in memory only.', true);

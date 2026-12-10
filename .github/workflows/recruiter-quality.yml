@@ -4,10 +4,18 @@ on:
     branches: [main]
     paths:
       - 'hire/**'
+      - 'tools/audit_assets.py'
+      - '*.css'
+      - '*.js'
+      - '**/*.html'
       - '.github/workflows/recruiter-quality.yml'
   pull_request:
     paths:
       - 'hire/**'
+      - 'tools/audit_assets.py'
+      - '*.css'
+      - '*.js'
+      - '**/*.html'
       - '.github/workflows/recruiter-quality.yml'
   workflow_dispatch:
 permissions:
@@ -29,3 +37,5 @@ jobs:
           node --check hire/demo/model.mjs
       - name: Run deterministic unit and structural tests
         run: node --test hire/tests/*.test.mjs
+      - name: Inventory root assets and reference candidates
+        run: python3 tools/audit_assets.py
