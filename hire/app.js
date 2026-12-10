@@ -13,7 +13,7 @@
     aiapp: { number: '03', title: 'AI Application Developer',
       summary: 'Prototyping document workflows where extracted information is reviewed before consequential actions. This is not yet a publicly verifiable production AI service.',
       evidence: ['Alberth Workflow AI is a private, access-controlled prototype', 'Public source and end-to-end OCR / model extraction are not verified', 'Persistent storage, email delivery and production security remain unverified'],
-      url: '../docs/AI_WORKFLOW_CASE_STUDY.md', cta: 'READ AI WORKFLOW SCOPE ↗' },
+      url: 'https://github.com/farrellalberth-hue/alberth/blob/main/docs/AI_WORKFLOW_CASE_STUDY.md', cta: 'READ AI WORKFLOW SCOPE ↗' },
   };
   const roleButtons = [...document.querySelectorAll('[data-role]')];
   const $ = (id) => document.getElementById(id);
