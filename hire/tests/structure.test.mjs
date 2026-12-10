@@ -17,6 +17,8 @@ test('recruiter entry point contains a visible working demo and source links', (
   assert.match(html, /AI Application Developer/);
   assert.match(html, /Alberth Workflow AI/);
   assert.match(html, /PRIVATE PROTOTYPE/);
+  assert.match(html, /AI &amp; automation/);
+  assert.match(html, /READ SCOPE &amp; LIMITATIONS/);
   assert.match(html, /OCR, live model extraction, persistent storage, email delivery and production security are not claimed/);
   assert.equal([...html.matchAll(/<article class="project/g)].length, 4);
   assert.match(html, /04 \/ LEARNING LIBRARY/);
@@ -45,11 +47,17 @@ test('frontends do not introduce secrets or privileged tokens', () => {
   assert.doesNotMatch(code, /(?:sk-[a-zA-Z0-9]{20,}|Bearer\s+[A-Za-z0-9-]{20,})/);
 });
 
+test('four selected projects use a balanced desktop grid', () => {
+  const css = read('styles.css');
+  assert.match(css, /\.projects\{display:grid;grid-template-columns:repeat\(2,minmax\(0,1fr\)\);gap:16px\}/);
+});
+
 test('role lenses avoid unsupported framework claims and link to AI project scope', () => {
   const html = read('index.html');
   const app = read('app.js');
   assert.doesNotMatch(html + app, /React|Next\.js|TypeScript/);
   assert.match(app, /aiapp: \{ number: '03', title: 'AI Application Developer'/);
   assert.match(app, /private, access-controlled prototype/);
+  assert.match(app, /github\\.com\\/farrellalberth-hue\\/alberth\\/blob\\/main\\/docs\\/AI_WORKFLOW_CASE_STUDY\\.md/);
   assert.ok(existsSync(resolve(root, '../docs/AI_WORKFLOW_CASE_STUDY.md')));
 });
