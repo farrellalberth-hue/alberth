@@ -47,6 +47,6 @@ test('role lenses avoid unsupported framework claims and link to AI project scop
   const app = read('app.js');
   assert.doesNotMatch(html + app, /React|Next\.js|TypeScript/);
   assert.match(app, /aiapp: \{ number: '03', title: 'AI Application Developer'/);
-  assert.match(app, /AI workflow prototype/);
+  assert.match(app, /private, access-controlled prototype/);
   assert.ok(existsSync(resolve(root, '../docs/AI_WORKFLOW_CASE_STUDY.md')));
 });
