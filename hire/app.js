@@ -3,17 +3,17 @@
   const roles = {
     frontend: { number: '01', title: 'Frontend Developer',
       summary: 'Interactive interfaces backed by clear JavaScript state, input validation and reproducible UI behavior.',
-      evidence: ['Working order/inventory browser demo', 'Interaction-led UI experiments in separately hosted projects', 'Native Node.js tests for core JavaScript business rules'],
+      evidence: ['Working order/inventory browser demo', 'Responsive portfolio interface and accessible controls', 'Native Node.js tests for core JavaScript business rules'],
       url: 'demo/', cta: 'TRY THE JAVASCRIPT DEMO ↗' },
     fullstack: { number: '02', title: 'Full-Stack Intern',
       summary: 'Exploring how product interfaces connect to business-domain rules, APIs, relational data and safe transactions.',
-      evidence: ['Separate PostgreSQL-backed ERP prototype in development', 'Public browser demo with visible business rules', 'Documented gaps: authentication, authorization and integration testing'],
+      evidence: ['Business-app prototype with customer, supplier, product, sales and purchase models', 'Public browser demo with visible business rules', 'Database-backed multi-user transactions remain unverified in this repository'],
       url: 'https://github.com/farrellalberth-hue/alberth/blob/main/docs/ENGINEERING_EVIDENCE.md',
       cta: 'REVIEW THE ENGINEERING CHECKLIST ↗' },
-    creative: { number: '03', title: 'Creative Developer',
-      summary: 'Design-led experiments that investigate 3D interaction, product storytelling and immersive interfaces.',
-      evidence: ['Alberth Experiment: interactive viewing and visual control', 'NOCTIS: astronomy-inspired visual experience', 'Performance profiling and device-fallback evidence remain next steps'],
-      url: 'https://alberth-experiment.floot.app', cta: 'EXPLORE ALBERTH EXPERIMENT ↗' },
+    aiapp: { number: '03', title: 'AI Application Developer',
+      summary: 'Prototyping document workflows where extracted information is reviewed before consequential actions. This is not yet a publicly verifiable production AI service.',
+      evidence: ['Alberth Workflow AI is a private, access-controlled prototype', 'Public source and end-to-end OCR / model extraction are not verified', 'Persistent storage, email delivery and production security remain unverified'],
+      url: 'https://github.com/farrellalberth-hue/alberth/blob/main/docs/AI_WORKFLOW_CASE_STUDY.md', cta: 'READ AI WORKFLOW SCOPE ↗' },
   };
   const roleButtons = [...document.querySelectorAll('[data-role]')];
   const $ = (id) => document.getElementById(id);
@@ -50,7 +50,7 @@
     });
   }
   $('copy-summary').addEventListener('click', async () => {
-    const summary = 'Alberth Farrell Hartimin — independent web developer & creative technologist. Portfolio: https://alberth-portfolio-one.vercel.app/hire/ | GitHub: https://github.com/farrellalberth-hue/alberth | Inspect the transaction lab, tests, business rules, and project case studies. Open to junior developer and internship opportunities.';
+    const summary = 'Alberth Farrell Hartimin — independent web developer and student. Portfolio: https://alberth-portfolio-one.vercel.app/hire/ | GitHub: https://github.com/farrellalberth-hue/alberth | Review the JavaScript Transaction Lab, automated tests, business-app prototype and AI workflow project notes. Open to junior developer and internship opportunities.';
     try {
       await navigator.clipboard.writeText(summary);
       $('copy-message').textContent = 'Candidate summary copied.';

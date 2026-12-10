@@ -8,11 +8,14 @@ Independent student developer building practical web applications and exploring 
 
 ## Featured projects
 
-| Project | What to review | Scope |
+| Project | What to review | Current scope |
 | --- | --- | --- |
-| Transaction Lab | [Domain model](hire/demo/model.mjs) · [Regression tests](hire/tests/model.test.mjs) · [Architecture](hire/README.md) | Browser-only order, inventory and invoice simulator |
-| Developer Portfolio | [Live site](https://alberth-portfolio-one.vercel.app/hire/) · [Source](hire/) | Responsive web interface and project navigation |
-| Learning Journey | [Live library](https://farrellalberth-hue.github.io/alberth/journey/) · [Source](journey/) | Personal learning library and information architecture |
+| **Transaction Lab** | [Live demo](https://alberth-portfolio-one.vercel.app/hire/demo/) · [Domain model](hire/demo/model.mjs) · [Tests](hire/tests/model.test.mjs) | Public, source-backed browser demo. Uses localStorage and synthetic data; no backend or multi-user transactions. |
+| **Alberth ERP** | [Managed-platform prototype](https://alberth-erp-6ec0e7d5.base44.app/) · [Case study](docs/PROJECT_CASE_STUDIES.md) | Business-app prototype; authentication may limit review and source is not included here. |
+| **Alberth Workflow AI** | [Project status and evidence limits](docs/AI_WORKFLOW_CASE_STUDY.md) | Private, access-controlled prototype; live OCR, model extraction, database and email behavior are not publicly verified. |
+| **Learning Journey** | [Live library](https://farrellalberth-hue.github.io/alberth/journey/) · [Source](journey/) | Personal learning library and information architecture. |
+
+The recruiter portfolio itself is available at [alberth-portfolio-one.vercel.app/hire](https://alberth-portfolio-one.vercel.app/hire/). Only Transaction Lab currently has source code and automated tests in this repository; external prototypes are not represented as production applications.
 
 ## Engineering spotlight: Transaction Lab
 
