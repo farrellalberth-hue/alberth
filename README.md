@@ -4,7 +4,7 @@
 
 Independent student developer building practical web applications and exploring reliable business workflows. Open to junior, internship, part-time and freelance remote opportunities.
 
-[Recruiter portfolio](https://alberth-portfolio-one.vercel.app/hire/) · [Interactive transaction demo](https://alberth-portfolio-one.vercel.app/hire/demo/) · [Learning Journey](https://farrellalberth-hue.github.io/alberth/journey/)
+[Recruiter portfolio](https://alberth-portfolio-one.vercel.app/hire/) · [Printable resume](https://alberth-portfolio-one.vercel.app/hire/resume/) · [LinkedIn](https://www.linkedin.com/in/alberth-farrell-02aa16364/) · [Interactive transaction demo](https://alberth-portfolio-one.vercel.app/hire/demo/) · [Learning Journey](https://farrellalberth-hue.github.io/alberth/journey/)
 
 ## Featured projects
 
