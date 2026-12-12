@@ -3,36 +3,46 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#0b1115">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f52b3f">
   <meta name="description" content="Interactive transaction lab: test an order, inventory updates, invoice generation and the audit log. Browser-only JavaScript demo.">
-  <title>Transaction Lab · Alberth Recruiter Edition</title>
+  <title>ALBERTH® — Transaction Playground</title>
   <link rel="stylesheet" href="demo.css">
-  <script type="module" src="demo.js"></script>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{color-scheme:light;--ink:#f6f4f0;--panel:#fff;--panel2:#faf8f5;--edge:#e8e2dd;--muted:#655d60;--primary:#e5223c;--text:#201a20;--soft:#fbe9e9;--inverse:#fff;--shadow:0 12px 34px #3916240b;font-family:Manrope,system-ui,sans-serif}
+:root[data-theme=dark]{color-scheme:dark;--ink:#181419;--panel:#231e24;--panel2:#2c252c;--edge:#42333c;--muted:#c4b5bc;--primary:#ff6275;--text:#fff7f5;--soft:#41232d;--inverse:#201a20;--shadow:0 12px 34px #0003}
+[hidden]{display:none!important}body{background:var(--ink);color:var(--text)}button,a,input,select{transition:background .2s,color .2s,transform .2s,border-color .2s,box-shadow .2s}button:active:not(:disabled){transform:scale(.97)}.topbar{position:sticky;top:0;z-index:20;height:76px;background:var(--panel);border-color:var(--edge);padding:0 28px}.brand{font:800 15px Manrope,sans-serif;letter-spacing:-.02em}.brand-icon{font:700 24px 'Space Grotesk',sans-serif;letter-spacing:-.1em;color:#fff;background:#ed233f;width:43px;height:43px;display:grid;place-content:center;border-radius:14px;display:flex;align-items:center;justify-content:center;transform:rotate(-7deg);box-shadow:3px 4px 0 #a91127}.brand-icon span{color:#ffe5a0}.brand em{font:700 10px Manrope,sans-serif;color:var(--muted)}.status{color:var(--text);background:var(--soft);border:0;font:800 10px Manrope,sans-serif;padding:10px 13px}.status-dot{background:#40a568}.source,.head-link{font:800 11px Manrope,sans-serif;color:var(--primary)}.topright{gap:12px}.shell{grid-template-columns:238px minmax(0,1fr)}.sidebar{background:var(--panel);border-color:var(--edge);padding:30px 16px;position:sticky;top:76px;height:calc(100dvh - 76px);overflow:auto}.sidebar h2{font:700 25px 'Space Grotesk',sans-serif;letter-spacing:-.065em}.sidebar h2 span{font-size:24px;margin-left:4px;color:var(--primary)}.sidebar>p,.side-bottom p{color:var(--muted);font-size:12px}.sidebar>p{margin-bottom:27px}.side-overline,.eyebrow,.section-label,.side-bottom>span{font:800 10px Manrope,sans-serif;letter-spacing:.12em;color:var(--primary)}.side-nav button{font:800 13px Manrope,sans-serif;border-radius:14px;color:var(--muted);padding:15px;gap:12px}.side-nav button span{color:inherit;font-size:19px}.side-nav button:hover{background:var(--soft);border-color:var(--edge);color:var(--primary)}.side-nav button[aria-pressed=true]{background:#e5223c;color:#fff;border-color:#e5223c;box-shadow:0 7px 15px #e5223c30}.reset,.utility{border:1px solid var(--edge);background:var(--panel);color:var(--text);font:800 12px Manrope,sans-serif;padding:10px 13px;border-radius:11px;white-space:nowrap}.reset:hover,.utility:hover{background:var(--soft);color:var(--primary)}.main{padding:30px clamp(20px,3vw,45px) 40px;margin:0 auto;align-self:start;max-width:1510px}.square{background:var(--primary);border:0}.slash{color:var(--muted)}.page-head{position:relative;isolation:isolate;overflow:hidden;min-height:260px;padding:32px 36% 48px 34px;background:#ee263f;color:white;border-radius:28px;margin:15px 0 18px;display:block;box-shadow:0 14px 30px #ed233c22}.page-head:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 78% 20%,#ff8d78 0,transparent 38%),linear-gradient(120deg,#c5112f,#f52b45 55%,#ff5462);z-index:-2}.page-head h1{font:700 clamp(34px,4.4vw,72px)/.98 'Space Grotesk',sans-serif;letter-spacing:-.075em;margin:12px 0 16px;color:#fff}.page-head h1::first-letter{color:inherit}.page-head p{font-size:13px;color:#fff4f3;max-width:470px;line-height:1.65}.head-link{position:absolute;bottom:20px;left:34px;color:#fff;font-size:10px;letter-spacing:.08em}.hero-art{position:absolute;right:1%;top:0;width:40%;height:100%;perspective:600px;display:grid;place-items:center;pointer-events:none}.hero-cube{width:105px;height:105px;position:relative;transform-style:preserve-3d;transform:rotateX(-22deg) rotateY(32deg);animation:float-cube 11s ease-in-out infinite;filter:drop-shadow(0 15px 13px #75112566)}.hero-cube i{position:absolute;inset:0;border:2px solid #fff8;background:linear-gradient(145deg,#faf1ff,#bda6ff);border-radius:18px;box-shadow:inset 0 0 18px #fff8}.hero-cube i:nth-child(1){transform:translateZ(52px);background:linear-gradient(135deg,#fff,#e0d1ff)}.hero-cube i:nth-child(2){transform:rotateY(90deg) translateZ(52px);background:#a689e9}.hero-cube i:nth-child(3){transform:rotateY(180deg) translateZ(52px)}.hero-cube i:nth-child(4){transform:rotateY(-90deg) translateZ(52px);background:#c4affb}.hero-cube i:nth-child(5){transform:rotateX(90deg) translateZ(52px);background:#fff}.hero-cube i:nth-child(6){transform:rotateX(-90deg) translateZ(52px);background:#8061b9}.orbit{position:absolute;width:85%;height:45%;border:1px solid #ffd9d9a0;border-radius:50%;transform:rotate(-29deg)}.orbit-b{transform:rotate(39deg);width:78%;height:37%;border-style:dashed}.hero-spark{position:absolute;right:12%;top:10%;color:#e8ff95;font-size:58px;animation:spin 24s linear infinite}.hero-sphere{position:absolute;width:44px;height:44px;bottom:12%;left:8%;border-radius:50%;background:radial-gradient(circle at 29% 24%,#fff,#e4ff7c 32%,#a5ba44 80%);box-shadow:0 12px 14px #7e172c55}.hero-tag{position:absolute;right:7%;bottom:8%;font:800 10px Manrope,sans-serif;letter-spacing:.16em}.notice{display:flex;align-items:center;gap:9px;flex-wrap:wrap;background:var(--panel);border-color:var(--edge);color:var(--muted);border-radius:16px;padding:12px 15px;margin-bottom:22px}.notice span{flex:1;min-width:200px}.notice strong{color:var(--text)}.alert.is-success{background:#e1f4e7;color:#185d33;border-color:#9ad3aa}.alert.is-error{background:#ffe6e8;color:#961329;border-color:#f9a4af}.metrics{gap:12px;margin-bottom:25px}.metrics article{position:relative;overflow:hidden;border:0;border-radius:21px;background:#fff;color:#201a20;padding:20px 17px;box-shadow:var(--shadow);min-height:132px}.metrics article:nth-child(1){background:#242028;color:#fff}.metrics article:nth-child(2){background:#e8dfff}.metrics article:nth-child(3){background:#ffd9d9}.metrics article:nth-child(4){background:#e5f8a9}.metrics article:after{content:"✳";position:absolute;right:12px;top:5px;font-size:31px;opacity:.18}.metrics article span,.metrics article small{font:800 10px Manrope,sans-serif;color:inherit;opacity:.78;letter-spacing:.035em}.metrics article strong{font:700 clamp(20px,2.1vw,34px) 'Space Grotesk',sans-serif;letter-spacing:-.065em;color:inherit;padding:14px 0 8px;white-space:normal;overflow-wrap:anywhere}.metrics article small{font-weight:600;letter-spacing:0}.catalog-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:0 0 13px}.catalog-head h2,.panel-title h2{font:700 26px 'Space Grotesk',sans-serif;letter-spacing:-.055em;margin:3px 0 0;color:var(--text)}.catalog-head h2 span{color:var(--primary)}.catalog-head small{color:var(--muted);font-size:11px}.product-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:26px;perspective:900px}.tone-0{--tone:#e7dcff;--bar:#9876e6}.tone-1{--tone:#ffd6db;--bar:#e5223c}.tone-2{--tone:#e4f4a7;--bar:#86a924}.tone-3{--tone:#ffe3a9;--bar:#e0a334}.product-card{display:flex;flex-direction:column;align-items:stretch;text-align:left;padding:10px;background:var(--panel);color:var(--text);border:1px solid var(--edge);border-radius:19px;box-shadow:var(--shadow);min-width:0;transform-style:preserve-3d}.product-card:hover:not(:disabled){transform:translateY(-5px) rotateX(3deg) rotateY(-3deg);border-color:var(--primary);box-shadow:0 14px 30px #e5223c20}.product-card:disabled{opacity:.55;cursor:not-allowed}.product-art{height:96px;background:var(--tone);border-radius:13px;display:grid;place-items:center;margin-bottom:10px;overflow:hidden}.product-art svg{height:90px;width:100%;filter:drop-shadow(3px 7px 3px #0002);transition:transform .3s}.product-card:hover svg{transform:scale(1.08) rotate(-3deg)}.product-card strong{font:800 12px Manrope,sans-serif;line-height:1.3}.product-price{font:700 12px 'Space Grotesk',sans-serif;margin-top:4px;color:var(--muted)}.product-bottom{display:flex;justify-content:space-between;align-items:center;gap:4px;margin-top:auto;padding-top:9px}.stock-chip{font:700 9px Manrope,sans-serif;color:var(--muted)}.product-plus{display:grid;place-items:center;background:#e5223c;color:#fff;border-radius:9px;width:27px;height:27px;font-size:20px;line-height:1}.columns{gap:17px;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}.stack{gap:17px}.panel{border:1px solid var(--edge);background:var(--panel);border-radius:23px;box-shadow:var(--shadow);padding:24px}.panel-title{margin:9px 0 19px}.flag,.text-action{font:800 10px Manrope,sans-serif;color:var(--primary);white-space:normal}.flag{background:var(--soft);padding:6px 8px;border-radius:8px}.text-action:hover{text-decoration:underline}label,label small{font:800 10px Manrope,sans-serif;color:var(--muted);letter-spacing:.07em}input,select{height:45px;border:1px solid var(--edge);border-radius:12px;background:var(--panel2);color:var(--text);font:700 12px Manrope,sans-serif}select option{background:var(--panel);color:var(--text)}.add-button,.invoice-button{background:var(--soft);border:1px solid var(--edge);color:var(--primary);font:800 12px Manrope,sans-serif;border-radius:12px}.add-button:hover,.invoice-button:hover{background:var(--panel2)}.cart,.cart-row{border-color:var(--edge)}.cart{border-radius:14px}.cart-top{background:var(--panel2);color:var(--muted);font:800 10px Manrope,sans-serif}.cart-name small,.empty,.empty-state,.remove-item,.order-total{color:var(--muted)}.order-total strong{font:700 28px 'Space Grotesk',sans-serif;color:var(--text);letter-spacing:-.06em}.primary{background:#e5223c;border:0;color:#fff;border-radius:13px;font:800 13px Manrope,sans-serif;box-shadow:0 6px 16px #e5223c28}.primary:hover:not(:disabled){background:#b9152e}.stock-line small,.activity small,.activity p,.audit-content p,.audit-content code,.audit-title time{color:var(--muted)}.stock-line b{font:700 17px 'Space Grotesk',sans-serif;color:var(--text)}.stock-bar{height:9px;background:var(--edge);border-radius:99px}.stock-fill{background:var(--bar,var(--primary));transition:width .45s ease;border-radius:99px}.activity-check,.audit-marker{background:var(--soft);border:0;color:var(--primary)}.activity strong,.audit-title,.mono{color:var(--primary)}.activity strong,.audit-title strong,.audit-title time{font:800 10px Manrope,sans-serif}.toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:0 0 16px}.toolbar input{flex:2;min-width:150px}.toolbar select{flex:1;min-width:120px}.scroll-table{border-radius:13px}table{min-width:610px}th{background:var(--panel2);color:var(--muted);font:800 10px Manrope,sans-serif}td{color:var(--text);font-size:12px}th,td,.audit-row{border-color:var(--edge)}tbody tr:hover{background:var(--panel2)}.main footer{color:var(--muted);font:800 9px Manrope,sans-serif}.main footer a{color:var(--primary)}.analytics-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-bottom:17px}.analytics-grid h2{font:700 clamp(23px,3vw,40px) 'Space Grotesk',sans-serif;letter-spacing:-.065em;overflow-wrap:anywhere;margin:13px 0}.analytics-grid p{font-size:12px;color:var(--muted);line-height:1.6}.analytics-highlight{background:#242028;color:#fff}.analytics-highlight p,.analytics-highlight .section-label{color:#e8dfff}.chart-row{margin:20px 0}.chart-label{display:flex;justify-content:space-between;gap:8px;font-size:12px;margin:0 0 9px}.chart-label b{font-family:'Space Grotesk',sans-serif}.invoice-head{background:#e5223c;color:white}.invoice-body .section-label{color:#e5223c}dialog{border-radius:24px;background:#fff;color:#211a20}.invoice-body h2,.invoice-total strong{font-family:'Space Grotesk',sans-serif;letter-spacing:-.05em}.invoice-body>p{color:#62585e}.invoice-line,.invoice-total{border-color:#eadfe0}.pop{animation:pop .35s ease}@keyframes pop{50%{transform:scale(1.2);color:var(--primary)}}@keyframes float-cube{0%,100%{transform:translateY(5px) rotateX(-22deg) rotateY(32deg)}50%{transform:translateY(-14px) rotateX(-38deg) rotateY(140deg)}}@keyframes spin{to{transform:rotate(360deg)}}[data-view]:not([hidden]){animation:enter .35s ease both}@keyframes enter{from{opacity:.5;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}body:not([data-view=overview]) .page-head{min-height:190px}body:not([data-view=overview]) .page-head h1{font-size:clamp(32px,4vw,58px)}body:not([data-view=overview]) .hero-cube{scale:.75}
+@media(max-width:1220px){.shell{grid-template-columns:205px minmax(0,1fr)}.columns{grid-template-columns:1fr}.stack{grid-template-columns:1fr 1fr}.metrics{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:850px){.shell{grid-template-columns:1fr}.topbar{height:66px;padding:0 15px}.sidebar{position:sticky;top:66px;z-index:15;height:auto;padding:8px 12px;background:var(--panel);overflow:visible}.side-nav{gap:5px;overflow:auto;padding:3px}.side-nav button{padding:12px;font-size:11px}.main{padding:20px 16px}.page-head{min-height:225px}.metrics{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:620px){.brand em,.source,.status,.utility span{display:none}.topright{gap:5px}.page-head{min-height:240px;padding:23px 34% 40px 20px;border-radius:22px}.page-head h1{font-size:38px}.page-head p{font-size:11px}.head-link{left:20px;bottom:16px}.hero-cube{scale:.6}.hero-spark{font-size:35px}.hero-sphere{width:30px;height:30px}.hero-tag{font-size:7px}.metrics,.product-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.metrics article{padding:15px;min-height:105px}.metrics article strong{font-size:25px}.product-art{height:89px}.stack,.analytics-grid{grid-template-columns:1fr}.panel{padding:19px 15px;border-radius:19px}.notice{padding:11px;gap:6px}.notice span{flex-basis:100%;min-width:0}.catalog-head h2,.panel-title h2{font-size:23px}.catalog-head small{max-width:90px;text-align:right}.side-nav button{padding:10px 9px;font-size:10px;gap:5px}.side-nav button span{font-size:15px}.toolbar input{min-width:100%;flex-basis:100%}.analytics-grid h2{font-size:32px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}@media print{dialog{border-radius:0;box-shadow:none}}
+</style>
 </head>
 <body>
   <a href="#main" class="skip">Skip to application</a>
   <header class="topbar">
-    <a href="../" class="brand" aria-label="Return to recruiter portfolio"><span class="brand-icon">A<span>.</span></span><span>ALBERTH <em>/ ENGINEERING LAB</em></span></a>
-    <div class="topright"><span class="status"><span class="status-dot"></span> BROWSER DEMO</span><a href="https://github.com/farrellalberth-hue/alberth/tree/main/hire/demo" target="_blank" rel="noopener noreferrer" class="source">VIEW SOURCE ↗</a></div>
+    <a href="../" class="brand" aria-label="Return to recruiter portfolio"><span class="brand-icon">A<span>.</span></span><span>ALBERTH<em> / STUDIO LAB</em></span></a>
+    <div class="topright"><span class="status"><span class="status-dot"></span> LOCAL DEMO</span><button id="theme-toggle" class="utility" type="button" aria-pressed="false" aria-label="Toggle dark mode">◐ <span>Theme</span></button><a href="https://github.com/farrellalberth-hue/alberth/tree/main/hire/demo" target="_blank" rel="noopener noreferrer" class="source">VIEW SOURCE ↗</a></div>
   </header>
   <div class="shell">
     <aside class="sidebar" aria-label="Application navigation">
-      <div class="side-overline">OPERATIONS / SAMPLE CO.</div>
-      <h2>Control center<span>.</span></h2>
-      <p>Explore a complete order-to-invoice interaction using fictional data.</p>
+      <div class="side-overline">01 — WORKSPACE</div>
+      <h2>Playground<span>✳</span></h2>
+      <p>A tiny business. Real logic. Zero risk.</p>
       <nav class="side-nav" aria-label="Modules">
         <button type="button" data-tab="overview" aria-pressed="true"><span>⌑</span> Overview</button>
         <button type="button" data-tab="orders" aria-pressed="false"><span>▤</span> Sales orders</button>
         <button type="button" data-tab="inventory" aria-pressed="false"><span>▦</span> Inventory</button>
-        <button type="button" data-tab="audit" aria-pressed="false"><span>◷</span> Event log</button>
+        <button type="button" data-tab="analytics" aria-pressed="false"><span>◈</span> Analytics</button><button type="button" data-tab="audit" aria-pressed="false"><span>◷</span> Event log</button>
       </nav>
-      <div class="side-bottom"><span>TECHNICAL BOUNDARY</span><p>State persists in your browser's localStorage. No backend, network database, real transactions, or shared user accounts.</p><button type="button" id="reset" class="reset">↺ Reset sample data</button></div>
+      <div class="side-bottom"><span>SANDBOX MODE</span><p>Fictional data, stored on this device only. No real payments or shared accounts.</p><button type="button" id="reset" class="reset">↺ Reset sample data</button></div>
     </aside>
     <main id="main" class="main" tabindex="-1">
-      <div class="eyebrow"><span class="square"></span> RECRUITER MODE <span class="slash">/</span> JAVASCRIPT STATE MACHINE</div>
-      <div class="page-head"><div><h1 id="page-title">Operations <em>overview.</em></h1><p id="page-subtitle">Create a sales order, observe the stock update, then generate an invoice and inspect its audit events.</p></div><a href="../#evidence" class="head-link">ENGINEERING NOTES <span aria-hidden="true">↗</span></a></div>
-      <div class="notice" role="note"><strong>Try it in 45 seconds:</strong> Select a product → Add line → Create order → Open Sales orders → Generate invoice → Inspect Event log. Then try ordering more than the available stock.</div>
+      <div class="eyebrow"><span class="square"></span> INTERACTIVE PRODUCT DEMO <span class="slash">/</span> VOL. 02</div>
+      <div class="page-head"><div><h1 id="page-title">Business, but make it fun.</h1><p id="page-subtitle">Run a little business in your browser. Build an order, watch inventory move, and make your first invoice.</p></div><div class="hero-art" aria-hidden="true"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="hero-cube"><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="hero-spark">✳</span><span class="hero-tag">PLAY / 002</span><span class="hero-sphere"></span></div><a href="../#evidence" class="head-link">HOW IT WORKS ↗</a></div>
+      <div class="notice" role="note"><span><strong>First time here?</strong> Add a product, create an order, and watch your workspace come alive.</span><button id="sample-order" type="button" class="utility">✦ Fill sample order</button><button id="quick-reset" type="button" class="utility">↺ Reset</button></div>
       <div id="alert" class="alert" role="status" aria-live="polite" hidden></div>
       <section id="view-overview" data-view="overview">
         <div class="metrics">
@@ -41,10 +51,10 @@
           <article><span>INVOICES</span><strong id="metric-invoices">00</strong><small>Linked to orders</small></article>
           <article><span>UNITS SOLD</span><strong id="metric-units">00</strong><small>Deducted from stock</small></article>
         </div>
-        <div class="columns">
+        <div class="catalog-head"><div><span class="section-label">THE COLLECTION / 01</span><h2>Pick your products<span>.</span></h2></div><small>Click any item to add one unit</small></div><div id="product-cards" class="product-cards"></div><div class="columns">
           <section class="panel">
             <div class="section-label">01 / COMPLETE A TRANSACTION</div>
-            <div class="panel-title"><h2>New sales order</h2><span class="flag">● VALIDATED</span></div>
+            <div class="panel-title"><h2>New sales order</h2><span class="flag">✳ STOCK CHECKED</span></div>
             <form id="order-form" novalidate>
               <label for="customer">CUSTOMER <small>fictional names only</small></label><input id="customer" type="text" value="Demo Customer" autocomplete="off" maxlength="60" required>
               <div class="fields"><div><label for="product">PRODUCT</label><select id="product" required></select></div><div><label for="quantity">QUANTITY</label><input id="quantity" type="number" value="1" min="1" max="20" step="1" inputmode="numeric" required></div></div>
@@ -57,12 +67,240 @@
           <div class="stack"><section class="panel"><div class="section-label">02 / INVENTORY STATE</div><div class="panel-title"><h2>Live stock</h2><button class="text-action" data-go="inventory">View inventory ↗</button></div><div id="stock-preview"></div></section><section class="panel"><div class="section-label">03 / LATEST EVENTS</div><div class="panel-title"><h2>System activity</h2><button class="text-action" data-go="audit">Full log ↗</button></div><div id="activity-preview" class="activity-preview"></div></section></div>
         </div>
       </section>
-      <section id="view-orders" data-view="orders" hidden><div class="panel"><div class="section-label">PERSISTED DATA / IN THIS BROWSER</div><div class="panel-title"><h2>Orders & invoices</h2><button data-go="overview" class="text-action">+ New order</button></div><div class="scroll-table"><table><thead><tr><th>ORDER</th><th>CUSTOMER</th><th>ITEMS</th><th>VALUE</th><th>INVOICE</th></tr></thead><tbody id="orders-body"></tbody></table></div><div id="orders-empty" class="empty-state" hidden>There are no orders yet. Create one in Overview.</div></div></section>
-      <section id="view-inventory" data-view="inventory" hidden><div class="panel"><div class="section-label">BROWSER-LOCAL STATE / DATA INTEGRITY</div><div class="panel-title"><h2>Inventory ledger</h2><span class="flag">● SAMPLE DATA</span></div><div class="scroll-table"><table><thead><tr><th>SKU</th><th>PRODUCT</th><th>UNIT PRICE</th><th>AVAILABLE</th></tr></thead><tbody id="inventory-body"></tbody></table></div></div></section>
-      <section id="view-audit" data-view="audit" hidden><div class="panel"><div class="section-label">IMMUTABLE-STYLE EVENT HISTORY / DEMO</div><div class="panel-title"><h2>Audit events</h2><span class="flag">● APPEND-ONLY IN UI</span></div><div id="audit-list" class="audit-list"></div><div id="audit-empty" class="empty-state" hidden>No events yet. Create an order to add the first event.</div></div></section>
-      <footer><span>ENGINEERING LAB · FICTIONAL DATA · LOCALSTATE / V1</span><a href="../">← Back to recruiter portfolio</a></footer>
+      <section id="view-orders" data-view="orders" hidden><div class="panel"><div class="section-label">PERSISTED DATA / IN THIS BROWSER</div><div class="panel-title"><h2>Orders & invoices</h2><button data-go="overview" class="text-action">+ New order</button></div><div class="toolbar"><input id="order-search" type="search" placeholder="Search orders, customers, products…" aria-label="Search orders"><select id="invoice-filter" aria-label="Filter by invoice status"><option value="all">All invoices</option><option value="pending">Not invoiced</option><option value="done">Invoiced</option></select><button id="export-orders" class="utility" type="button">↓ CSV</button></div><div class="scroll-table"><table><thead><tr><th>ORDER</th><th>CUSTOMER</th><th>ITEMS</th><th>VALUE</th><th>INVOICE</th></tr></thead><tbody id="orders-body"></tbody></table></div><div id="orders-empty" class="empty-state" hidden>There are no orders yet. Create one in Overview.</div></div></section>
+      <section id="view-inventory" data-view="inventory" hidden><div class="panel"><div class="section-label">BROWSER-LOCAL STATE / DATA INTEGRITY</div><div class="panel-title"><h2>Inventory ledger</h2><span class="flag">● SAMPLE DATA</span></div><div class="toolbar"><input id="inventory-search" type="search" placeholder="Search stock or SKU…" aria-label="Search inventory"><select id="stock-filter" aria-label="Filter stock"><option value="all">All stock</option><option value="low">Low stock (≤ 5)</option><option value="out">Out of stock</option></select><button id="export-stock" class="utility" type="button">↓ CSV</button></div><div class="scroll-table"><table><thead><tr><th>SKU</th><th>PRODUCT</th><th>UNIT PRICE</th><th>AVAILABLE</th></tr></thead><tbody id="inventory-body"></tbody></table></div></div></section>
+      <section id="view-analytics" data-view="analytics" hidden><div class="analytics-grid"><article class="panel analytics-highlight"><span class="section-label">01 / STOCK VALUE</span><h2 id="stock-value">Rp0</h2><p>Remaining inventory at catalog selling prices (not accounting cost).</p></article><article class="panel"><span class="section-label">02 / INVOICE COVERAGE</span><h2 id="invoice-rate">0%</h2><div class="stock-bar"><div id="invoice-progress" class="stock-fill"></div></div><p id="invoice-detail"></p></article><article class="panel"><span class="section-label">03 / STOCK ALERTS</span><h2 id="low-count">0</h2><p>Products with five or fewer units available.</p><button data-go="inventory" class="text-action">Inspect inventory ↗</button></article></div><div class="columns"><section class="panel"><div class="section-label">04 / PERFORMANCE</div><div class="panel-title"><h2>Revenue by product</h2><button id="export-analytics" class="utility" type="button">↓ CSV</button></div><div id="revenue-chart"></div></section><section class="panel"><div class="section-label">05 / PRODUCT MIX</div><div class="panel-title"><h2>Units sold</h2></div><div id="units-chart"></div></section></div></section><section id="view-audit" data-view="audit" hidden><div class="panel"><div class="section-label">IMMUTABLE-STYLE EVENT HISTORY / DEMO</div><div class="panel-title"><h2>Audit events</h2><span class="flag">● APPEND-ONLY IN UI</span></div><div class="toolbar"><input id="audit-search" type="search" placeholder="Search events…" aria-label="Search events"><select id="event-filter" aria-label="Filter event type"><option value="all">All events</option><option value="ORDER_CREATED">Orders</option><option value="STOCK_DEDUCTED">Stock</option><option value="INVOICE_CREATED">Invoices</option></select><button id="export-audit" class="utility" type="button">↓ CSV</button></div><div id="audit-list" class="audit-list"></div><div id="audit-empty" class="empty-state" hidden>No events yet. Create an order to add the first event.</div></div></section>
+      <footer><span>ALBERTH® STUDIO / FICTIONAL DATA / V2</span><a href="../">← Back to recruiter portfolio</a></footer>
     </main>
   </div>
   <dialog id="invoice-dialog" aria-labelledby="invoice-title"><div class="invoice-head"><strong>ALBERTH / SAMPLE INVOICE</strong><button id="close-invoice" aria-label="Close invoice" type="button">✕</button></div><div class="invoice-body"><span class="section-label">FICTIONAL DOCUMENT</span><h2 id="invoice-title">Invoice</h2><p id="invoice-customer"></p><div id="invoice-lines"></div><div class="invoice-total"><span>TOTAL AMOUNT</span><strong id="invoice-total">Rp0</strong></div><p class="invoice-footnote">This document is for demonstration only. It is not a payable or tax invoice.</p></div><div class="invoice-actions"><button id="print-invoice" type="button" class="primary">Print / Save PDF</button></div></dialog>
+<script type="module">
+import { createInitialState, createOrder, createInvoice, priceOrder, formatMoney } from './model.mjs';
+import { loadDemoState, saveDemoState } from './storage.mjs';
+
+const $ = (selector) => document.querySelector(selector);
+const create = (tag, className, text) => {
+  const el = document.createElement(tag);
+  if (className) el.className = className;
+  if (text !== undefined) el.textContent = text;
+  return el;
+};
+const loaded = loadDemoState();
+let state = loaded.state;
+let persistenceAvailable = loaded.persisted;
+let basket = [];
+const persist = () => { persistenceAvailable = saveDemoState(state); };
+const getProduct = (id) => state.products.find((p) => p.id === id);
+
+const notify = (message, error = false) => {
+  const box = $('#alert');
+  box.textContent = message + (persistenceAvailable ? '' : ' Browser storage is unavailable; changes may be lost when you reload.');
+  box.className = `alert ${error ? 'is-error' : 'is-success'}`;
+  box.hidden = false;
+  box.setAttribute('role', error ? 'alert' : 'status');
+  box.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+};
+const changeView = (id) => {
+  document.querySelectorAll('[data-view]').forEach((view) => { view.hidden = view.dataset.view !== id; });
+  document.querySelectorAll('[data-tab]').forEach((button) => {
+    button.setAttribute('aria-pressed', button.dataset.tab === id ? 'true' : 'false');
+  });
+  const headings = { overview: ['Business, but make it fun.', 'Run a little business in your browser. Build an order, watch inventory move, and make your first invoice.'],
+    orders: ['Sales orders.', 'Every order and generated invoice in your current browser session.'],
+    inventory: ['Inventory ledger.', 'Actual state changes computed by the business rule module.'],
+    analytics: ['Numbers with personality.', 'Explore product performance, invoice coverage and stock health.'], audit: ['Event history.', 'A chronological trace of successful demo transactions.'] };
+  document.body.dataset.view = id; $('#page-title').textContent = headings[id][0];
+  $('#page-subtitle').textContent = headings[id][1];
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+};
+const renderBasket = () => {
+  const list = $('#cart-items'); list.replaceChildren();
+  $('#cart-count').textContent = `${basket.length} / 5`;
+  if (!basket.length) list.append(create('p', 'empty', 'Add a product to begin.'));
+  basket.forEach((line) => {
+    const product = getProduct(line.productId);
+    const row = create('div', 'cart-row');
+    const label = create('div', 'cart-name'); label.append(create('strong', '', product?.name ?? 'Unknown'), create('small', '', `${line.qty} × ${formatMoney(product?.price ?? 0)}`));
+    const amount = create('strong', 'cart-amount', formatMoney(line.qty * (product?.price ?? 0)));
+    const remove = create('button', 'remove-item', '✕');
+    remove.type = 'button'; remove.setAttribute('aria-label', `Remove ${product?.name ?? 'item'}`);
+    remove.addEventListener('click', () => { basket = basket.filter((p) => p.productId !== line.productId); renderBasket(); });
+    row.append(label, amount, remove); list.append(row);
+  });
+  const total = basket.reduce((sum, line) => sum + line.qty * (getProduct(line.productId)?.price ?? 0), 0);
+  $('#order-total').textContent = formatMoney(total);
+  $('#create-order').disabled = basket.length === 0;
+};
+const renderProductOptions = () => {
+  const select = $('#product'); const keep = select.value; select.replaceChildren();
+  state.products.forEach((product) => {
+    const option = create('option', '', `${product.name} · ${product.stock} available`);
+    option.value = product.id;
+    select.append(option);
+  });
+  if (state.products.some((p) => p.id === keep)) select.value = keep;
+};
+const renderMetrics = () => {
+  $('#metric-revenue').textContent = formatMoney(state.orders.reduce((sum, order) => sum + order.total, 0));
+  $('#metric-orders').textContent = String(state.orders.length).padStart(2, '0');
+  $('#metric-invoices').textContent = String(state.invoices.length).padStart(2, '0');
+  $('#metric-units').textContent = String(state.orders.flatMap((o) => o.items).reduce((sum, i) => sum + i.qty, 0)).padStart(2, '0');
+};
+const renderStocks = () => {
+  const preview = $('#stock-preview'); preview.replaceChildren();
+  const tbody = $('#inventory-body'); tbody.replaceChildren();
+  state.products.forEach((product) => {
+    const initial =  ([18, 32, 14, 20])[state.products.findIndex((p) => p.id === product.id)];
+    const group = create('div', 'stock-item');
+    const title = create('div', 'stock-line');
+    const labels = create('div'); labels.append(create('strong', '', product.name), create('small', '', product.sku));
+    title.append(labels, create('b', '', `${product.stock} / ${initial}`));
+    const bar = create('div', 'stock-bar');
+    const fill = create('div', 'stock-fill'); fill.style.width = `${Math.max(0, product.stock / initial * 100)}%`;
+    bar.append(fill); group.append(title, bar); preview.append(group);
+    const tr = create('tr');
+    [product.sku, product.name, formatMoney(product.price), String(product.stock)].forEach((v) => tr.append(create('td', '', v)));
+    tbody.append(tr);
+  });
+};
+const fmtDate = (iso) => new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
+const renderEvents = () => {
+  const preview = $('#activity-preview'); preview.replaceChildren();
+  const audit = $('#audit-list'); audit.replaceChildren();
+  $('#audit-empty').hidden = state.events.length > 0;
+  state.events.slice(0, 3).forEach((event) => {
+    const group = create('div', 'activity');
+    group.append(create('span', 'activity-check', '✓'));
+    const content = create('div'); content.append(create('strong', '', event.type.replaceAll('_', ' ')), create('p', '', event.detail), create('small', '', fmtDate(event.at)));
+    group.append(content); preview.append(group);
+  });
+  state.events.forEach((event) => {
+    const group = create('article', 'audit-row');
+    const title = create('div', 'audit-title'); title.append(create('strong', '', event.type.replaceAll('_', ' ')), create('time', '', fmtDate(event.at)));
+    const content = create('div', 'audit-content'); content.append(title, create('p', '', event.detail), create('code', '', `ORDER REF / ${event.orderId.slice(0, 8).toUpperCase()}`));
+    group.append(create('span', 'audit-marker', '✓'), content); audit.append(group);
+  });
+};
+const showInvoice = (invoice) => {
+  const order = state.orders.find((o) => o.id === invoice.orderId);
+  if (!order) return notify('Order not found.', true);
+  $('#invoice-title').textContent = invoice.id;
+  $('#invoice-customer').textContent = `Bill to ${order.customer} · ${fmtDate(invoice.createdAt)}`;
+  const lines = $('#invoice-lines'); lines.replaceChildren();
+  order.items.forEach((item) => {
+    const group = create('div', 'invoice-line');
+    group.append(create('span', '', `${item.name} × ${item.qty}`), create('strong', '', formatMoney(item.amount)));
+    lines.append(group);
+  });
+  $('#invoice-total').textContent = formatMoney(invoice.amount);
+  $('#invoice-dialog').showModal();
+};
+const renderOrders = () => {
+  const tbody = $('#orders-body'); tbody.replaceChildren();
+  $('#orders-empty').hidden = state.orders.length > 0;
+  for (const order of state.orders) {
+    const tr = create('tr');
+    tr.append(create('td', 'mono', order.id.slice(0, 8).toUpperCase()), create('td', '', order.customer),
+      create('td', '', order.items.map((l) => `${l.qty}× ${l.name}`).join(', ')), create('td', '', formatMoney(order.total)));
+    const td = create('td');
+    const existing = state.invoices.find((i) => i.orderId === order.id);
+    const button = create('button', 'invoice-button', existing ? `View ${existing.id}` : '+ Generate invoice');
+    button.type = 'button';
+    button.addEventListener('click', () => {
+      try {
+        const result = createInvoice(state, order.id);
+        state = result.state; persist(); renderAll(); showInvoice(result.invoice);
+        if (!result.alreadyExisted) notify(`Invoice ${result.invoice.id} created and linked to its order.`);
+      } catch (error) { notify(error.message, true); }
+    });
+    td.append(button); tr.append(td); tbody.append(tr);
+  }
+};
+function renderAll() { renderProductOptions(); renderBasket(); renderMetrics(); renderStocks(); renderEvents(); renderOrders(); renderExtras(); }
+
+document.querySelectorAll('[data-tab]').forEach((button) => button.addEventListener('click', () => changeView(button.dataset.tab)));
+document.querySelectorAll('[data-go]').forEach((button) => button.addEventListener('click', () => changeView(button.dataset.go)));
+$('#add-item').addEventListener('click', () => {
+  try {
+    const line = { productId: $('#product').value, qty: Number($('#quantity').value) };
+    priceOrder(state, [...basket, line]);
+    basket.push(line); renderBasket();
+    $('#alert').hidden = true;
+  } catch (error) { notify(error.message, true); }
+});
+$('#order-form').addEventListener('submit', (event) => {
+  event.preventDefault();
+  try {
+    const result = createOrder(state, { customer: $('#customer').value, lines: basket });
+    state = result.state; basket = []; persist(); renderAll(); changeView('orders');
+    notify(`Order ${result.order.id.slice(0, 8).toUpperCase()} created. Inventory reduced and event log updated.`);
+  } catch (error) { notify(error.message, true); }
+});
+$('#reset').addEventListener('click', () => {
+  if (window.confirm('Reset all browser-local demo orders, invoices, and stock?')) {
+    state = createInitialState(); basket = []; persist(); renderAll(); changeView('overview'); notify('Browser-only demo data reset.');
+  }
+});
+$('#close-invoice').addEventListener('click', () => $('#invoice-dialog').close());
+$('#invoice-dialog').addEventListener('click', (event) => { if (event.target === $('#invoice-dialog')) $('#invoice-dialog').close(); });
+$('#print-invoice').addEventListener('click', () => window.print());
+
+const art = ["<svg viewBox=\"0 0 120 88\" aria-hidden=\"true\"><g transform=\"translate(13 11) rotate(-10 48 32)\"><rect x=\"2\" y=\"18\" width=\"95\" height=\"51\" rx=\"10\" fill=\"#211d36\"/><rect x=\"2\" y=\"10\" width=\"95\" height=\"51\" rx=\"10\" fill=\"#fff\" stroke=\"#211d36\" stroke-width=\"2\"/><g fill=\"#9d83ef\"><rect x=\"9\" y=\"17\" width=\"9\" height=\"8\" rx=\"2\"/><rect x=\"21\" y=\"17\" width=\"9\" height=\"8\" rx=\"2\"/><rect x=\"33\" y=\"17\" width=\"9\" height=\"8\" rx=\"2\"/><rect x=\"45\" y=\"17\" width=\"9\" height=\"8\" rx=\"2\"/><rect x=\"57\" y=\"17\" width=\"9\" height=\"8\" rx=\"2\"/><rect x=\"69\" y=\"17\" width=\"9\" height=\"8\" rx=\"2\"/><rect x=\"81\" y=\"17\" width=\"9\" height=\"8\" rx=\"2\"/><rect x=\"9\" y=\"28\" width=\"9\" height=\"8\" rx=\"2\"/><rect x=\"21\" y=\"28\" width=\"9\" height=\"8\" rx=\"2\"/><rect x=\"33\" y=\"28\" width=\"9\" height=\"8\" rx=\"2\"/><rect x=\"45\" y=\"28\" width=\"9\" height=\"8\" rx=\"2\"/><rect x=\"57\" y=\"28\" width=\"9\" height=\"8\" rx=\"2\"/><rect x=\"69\" y=\"28\" width=\"9\" height=\"8\" rx=\"2\"/><rect x=\"81\" y=\"28\" width=\"9\" height=\"8\" rx=\"2\"/><rect x=\"9\" y=\"39\" width=\"9\" height=\"8\" rx=\"2\"/><rect x=\"21\" y=\"39\" width=\"9\" height=\"8\" rx=\"2\"/><rect x=\"33\" y=\"39\" width=\"9\" height=\"8\" rx=\"2\"/><rect x=\"45\" y=\"39\" width=\"9\" height=\"8\" rx=\"2\"/><rect x=\"57\" y=\"39\" width=\"9\" height=\"8\" rx=\"2\"/><rect x=\"69\" y=\"39\" width=\"9\" height=\"8\" rx=\"2\"/><rect x=\"81\" y=\"39\" width=\"9\" height=\"8\" rx=\"2\"/></g><rect x=\"30\" y=\"49\" width=\"39\" height=\"6\" rx=\"3\" fill=\"#f52b46\"/></g></svg>","<svg viewBox=\"0 0 120 88\" aria-hidden=\"true\"><g transform=\"rotate(20 60 44)\"><rect x=\"37\" y=\"9\" width=\"50\" height=\"76\" rx=\"25\" fill=\"#311827\"/><rect x=\"33\" y=\"4\" width=\"50\" height=\"76\" rx=\"25\" fill=\"#ff6271\" stroke=\"#311827\" stroke-width=\"2\"/><path d=\"M33 34H83M58 4V34\" stroke=\"#311827\" stroke-width=\"2\"/><rect x=\"54\" y=\"15\" width=\"8\" height=\"15\" rx=\"4\" fill=\"#fff\"/><path d=\"M40 43q0 24 16 29\" fill=\"none\" stroke=\"#ffb9bf\" stroke-width=\"3\" stroke-linecap=\"round\"/></g></svg>","<svg viewBox=\"0 0 120 88\" aria-hidden=\"true\"><g transform=\"translate(13 14) rotate(-12 48 25)\"><rect x=\"3\" y=\"22\" width=\"90\" height=\"41\" rx=\"9\" fill=\"#282a1e\"/><rect x=\"3\" y=\"12\" width=\"90\" height=\"41\" rx=\"9\" fill=\"#d6f76c\" stroke=\"#282a1e\" stroke-width=\"2\"/><path d=\"M12 31H84\" stroke=\"#a1c23b\" stroke-width=\"2\"/><rect x=\"15\" y=\"38\" width=\"16\" height=\"9\" rx=\"2\" fill=\"#282a1e\"/><rect x=\"37\" y=\"38\" width=\"16\" height=\"9\" rx=\"2\" fill=\"#282a1e\"/><rect x=\"59\" y=\"38\" width=\"20\" height=\"9\" rx=\"3\" fill=\"#282a1e\"/><path d=\"M93 32q23 0 13 28\" fill=\"none\" stroke=\"#282a1e\" stroke-width=\"4\"/></g></svg>","<svg viewBox=\"0 0 120 88\" aria-hidden=\"true\"><ellipse cx=\"60\" cy=\"76\" rx=\"28\" ry=\"8\" fill=\"#342b4a\"/><ellipse cx=\"60\" cy=\"71\" rx=\"28\" ry=\"8\" fill=\"#f5c66b\" stroke=\"#342b4a\" stroke-width=\"2\"/><path d=\"M61 70V25L82 17\" fill=\"none\" stroke=\"#342b4a\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M57 26Q55 5 77 4Q99 7 100 26Z\" fill=\"#f5c66b\" stroke=\"#342b4a\" stroke-width=\"2\"/><path d=\"M63 31l-8 18m20-16v22m13-23 10 17\" stroke=\"#fff\" stroke-width=\"3\" stroke-linecap=\"round\"/></svg>"];
+const initialProducts = createInitialState().products;
+const csv = (name, rows) => {
+  const cell = (value) => { let s = String(value ?? ''); if (/^[\s]*[=+@-]/.test(s) || /^[\t\r\n]/.test(s)) s = "'" + s; return '"' + s.replaceAll('"','""') + '"'; };
+  const blob = new Blob(['\uFEFF', rows.map(r=>r.map(cell).join(',')).join('\r\n')], {type:'text/csv;charset=utf-8'});
+  const url = URL.createObjectURL(blob), a = create('a'); a.href=url; a.download=name+'.csv'; document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+function addOne(id) {
+  try {
+    const next = basket.map(x=>({...x})), found = next.find(x=>x.productId===id);
+    if(found) found.qty++; else next.push({productId:id,qty:1});
+    priceOrder(state,next); basket=next; renderBasket(); $('#alert').hidden=true;
+    $('#cart-count').classList.remove('pop'); void $('#cart-count').offsetWidth; $('#cart-count').classList.add('pop');
+  } catch(error) { notify(error.message,true); }
+}
+function productPerformance() {
+  return state.products.map(p=>{ const lines=state.orders.flatMap(o=>o.items).filter(i=>i.productId===p.id); return {name:p.name,qty:lines.reduce((s,i)=>s+i.qty,0),revenue:lines.reduce((s,i)=>s+i.amount,0)}; });
+}
+function chart(selector, items, key, format) {
+  const el=$(selector); el.replaceChildren(); const max=Math.max(1,...items.map(p=>p[key]));
+  items.forEach((p,i)=>{ const row=create('div','chart-row'); const label=create('div','chart-label'); label.append(create('strong','',p.name),create('b','',format(p[key]))); const track=create('div','stock-bar'), bar=create('div','stock-fill tone-'+i); bar.style.width=(p[key]/max*100)+'%'; track.append(bar); row.append(label,track); el.append(row); });
+}
+function applyFilters() {
+  const q=$('#order-search').value.trim().toLowerCase(), status=$('#invoice-filter').value;
+  [...$('#orders-body').rows].forEach((row,i)=>{ const o=state.orders[i]; if(!o)return; const has=state.invoices.some(x=>x.orderId===o.id); row.hidden=!row.textContent.toLowerCase().includes(q)||(status==='pending'&&has)||(status==='done'&&!has); });
+  $('#orders-empty').hidden=[...$('#orders-body').rows].some(r=>!r.hidden); $('#orders-empty').textContent=state.orders.length?'No orders match your filters.':'No orders yet. Create one in Overview.';
+  const iq=$('#inventory-search').value.trim().toLowerCase(), stock=$('#stock-filter').value;
+  [...$('#inventory-body').rows].forEach((row,i)=>{ const p=state.products[i]; row.hidden=!row.textContent.toLowerCase().includes(iq)||(stock==='low'&&p.stock>5)||(stock==='out'&&p.stock!==0); });
+  const aq=$('#audit-search').value.trim().toLowerCase(), kind=$('#event-filter').value;
+  [...$('#audit-list').children].forEach((row,i)=>{row.hidden=!row.textContent.toLowerCase().includes(aq)||(kind!=='all'&&state.events[i].type!==kind);});
+  $('#audit-empty').hidden=[...$('#audit-list').children].some(r=>!r.hidden); $('#audit-empty').textContent=state.events.length?'No events match your filters.':'No events yet. Create an order to add the first event.';
+}
+function renderExtras() {
+  const cards=$('#product-cards'); cards.replaceChildren();
+  state.products.forEach((p,i)=>{const btn=create('button','product-card tone-'+i); btn.type='button'; btn.disabled=p.stock===0; btn.setAttribute('aria-label','Add one '+p.name+' to basket'); const visual=create('div','product-art'); visual.innerHTML=art[i]; const name=create('strong','',p.name), price=create('span','product-price',formatMoney(p.price)), bottom=create('div','product-bottom'); bottom.append(create('span','stock-chip',p.stock===0?'Sold out':p.stock+' in stock'),create('span','product-plus','+')); btn.append(visual,name,price,bottom); btn.addEventListener('click',()=>addOne(p.id));cards.append(btn);});
+  $('#stock-value').textContent=formatMoney(state.products.reduce((s,p)=>s+p.stock*p.price,0));
+  const rate=state.orders.length?Math.round(100*state.invoices.length/state.orders.length):0;
+  $('#invoice-rate').textContent=rate+'%'; $('#invoice-progress').style.width=rate+'%'; $('#invoice-detail').textContent=state.invoices.length+' of '+state.orders.length+' orders invoiced';
+  $('#low-count').textContent=state.products.filter(p=>p.stock<=5).length;
+  const perf=productPerformance(); chart('#revenue-chart',perf,'revenue',formatMoney); chart('#units-chart',perf,'qty',String);
+  applyFilters();
+}
+['order-search','invoice-filter','inventory-search','stock-filter','audit-search','event-filter'].forEach(id=>{ const el=$('#'+id); el.addEventListener(el.tagName==='SELECT'?'change':'input',applyFilters); });
+$('#sample-order').addEventListener('click',()=>{const next=state.products.filter(p=>p.stock>0).slice(0,2).map(p=>({productId:p.id,qty:Math.min(p.stock,2)}));if(!next.length)return notify('All products are out of stock. Reset to try again.',true); changeView('overview');basket=next;$('#customer').value='Studio Sample';renderBasket();notify('Sample basket loaded. Review it, then create the order.');});
+$('#quick-reset').addEventListener('click',()=>$('#reset').click());
+$('#theme-toggle').addEventListener('click',()=>{const dark=document.documentElement.dataset.theme!=='dark';document.documentElement.dataset.theme=dark?'dark':'light';$('#theme-toggle').setAttribute('aria-pressed',String(dark));try{localStorage.setItem('alberth-demo-theme',dark?'dark':'light');}catch{}});
+try{if(localStorage.getItem('alberth-demo-theme')==='dark'){document.documentElement.dataset.theme='dark';$('#theme-toggle').setAttribute('aria-pressed','true');}}catch{}
+$('#export-orders').addEventListener('click',()=>csv('demo-orders',[['Order ID','Customer','Created','Items','Total IDR','Invoice'],...state.orders.map(o=>[o.id,o.customer,o.createdAt,o.items.map(i=>i.name+' x '+i.qty).join('; '),o.total,state.invoices.find(i=>i.orderId===o.id)?.id||'Pending'])]));
+$('#export-stock').addEventListener('click',()=>csv('demo-inventory',[['SKU','Product','Price IDR','Stock'],...state.products.map(p=>[p.sku,p.name,p.price,p.stock])]));
+$('#export-audit').addEventListener('click',()=>csv('demo-events',[['Event','Order ID','Date','Detail'],...state.events.map(e=>[e.type,e.orderId,e.at,e.detail])]));
+$('#export-analytics').addEventListener('click',()=>csv('demo-performance',[['Product','Units sold','Revenue IDR'],...productPerformance().map(p=>[p.name,p.qty,p.revenue])]));
+document.body.dataset.view='overview';
+
+renderAll();
+if (!persistenceAvailable) notify('Demo is running in memory only.', true);
+
+</script>
 </body>
 </html>
