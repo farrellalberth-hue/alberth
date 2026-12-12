@@ -59,3 +59,83 @@
     }
   });
 })();
+
+/* Motion is optional; the original portfolio behavior works without it. */
+(() => {
+  'use strict';
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const precise = window.matchMedia('(hover: hover) and (pointer: fine)');
+  const cards = Array.from(document.querySelectorAll('.project'));
+  const hero = document.querySelector('.hero');
+  const heroBg = document.querySelector('.hero-bg');
+  const meter = document.querySelector('.scroll-meter');
+  let frame = 0;
+  const reset = card => ['--rx','--ry','--mx','--my'].forEach(key => card.style.removeProperty(key));
+  const canTilt = () => !reduced.matches && precise.matches;
+  const sync = () => {
+    document.documentElement.classList.toggle('motion-ready', !reduced.matches);
+    if (!canTilt()) {
+      cards.forEach(reset);
+      heroBg?.style.removeProperty('--hero-x');
+      heroBg?.style.removeProperty('--hero-y');
+    }
+  };
+  sync();
+  reduced.addEventListener?.('change', sync);
+  precise.addEventListener?.('change', sync);
+  cards.forEach(card => {
+    card.addEventListener('pointermove', event => {
+      if (!canTilt() || event.pointerType !== 'mouse' || card.matches(':focus-within')) return;
+      const rect = card.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const x = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+      const y = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
+      card.style.setProperty('--rx', ((.5 - y) * 7).toFixed(2) + 'deg');
+      card.style.setProperty('--ry', ((x - .5) * 8).toFixed(2) + 'deg');
+      card.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+      card.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+    }, {passive: true});
+    card.addEventListener('pointerleave', () => reset(card));
+    card.addEventListener('focusin', () => reset(card));
+  });
+  hero?.addEventListener('pointermove', event => {
+    if (!canTilt() || event.pointerType !== 'mouse' || !heroBg) return;
+    const rect = hero.getBoundingClientRect();
+    heroBg.style.setProperty('--hero-x', ((event.clientX - rect.left) / rect.width - .5) * 24 + 'px');
+    heroBg.style.setProperty('--hero-y', ((event.clientY - rect.top) / rect.height - .5) * 18 + 'px');
+  }, {passive: true});
+  hero?.addEventListener('pointerleave', () => {
+    heroBg?.style.removeProperty('--hero-x');
+    heroBg?.style.removeProperty('--hero-y');
+  });
+  const updateProgress = () => {
+    frame = 0;
+    if (!meter) return;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    meter.style.transform = 'scaleX(' + (max > 0 ? Math.max(0, Math.min(1, window.scrollY / max)) : 0) + ')';
+  };
+  const requestProgress = () => { if (!frame) frame = requestAnimationFrame(updateProgress); };
+  window.addEventListener('scroll', requestProgress, {passive: true});
+  window.addEventListener('resize', requestProgress, {passive: true});
+  requestProgress();
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting || entry.target.hidden) return;
+        if (!reduced.matches) entry.target.classList.add('reveal-now');
+        observer.unobserve(entry.target);
+      });
+    }, {threshold: .12});
+    document.querySelectorAll('.section-top, .role-console, .project, .evidence-grid, .proof-band, .about-columns, .closing').forEach(node => observer.observe(node));
+  }
+  document.querySelectorAll('[data-role]').forEach(button => button.addEventListener('click', () => {
+    if (reduced.matches) return;
+    const panel = document.getElementById('role-panel');
+    panel?.classList.remove('switch-in');
+    if (panel) requestAnimationFrame(() => requestAnimationFrame(() => panel.classList.add('switch-in')));
+  }));
+  document.querySelectorAll('[data-filter]').forEach(button => button.addEventListener('click', () => {
+    cards.forEach(reset);
+    requestProgress();
+  }));
+})();
