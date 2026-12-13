@@ -27,7 +27,7 @@ I am an independent student developer based in Medan, Indonesia, with an interes
 | Review goal | Where to start |
 | --- | --- |
 | See the portfolio | [Recruiter edition](https://alberth-portfolio-one.vercel.app/hire/) |
-| Explore flagship ERP | [Alberth ERP prototype](https://alberth-erp-6ec0e7d5.base44.app/) · [Engineering plan](docs/ALBERTH_ERP_ENGINEERING_PLAN.md) |
+| Explore flagship ERP | [PostgreSQL inventory engineering lab](engineering/erp-postgres/) · [Managed-platform prototype](https://alberth-erp-6ec0e7d5.base44.app/) · [Engineering plan](docs/ALBERTH_ERP_ENGINEERING_PLAN.md) |
 | Explore AI agent engineering | [Public AI Agent sample](engineering/ai-agent/) · [Architecture plan](docs/AI_AGENT_GATEWAY_ARCHITECTURE.md) |
 | Try a source-backed demo | [Transaction Lab](https://alberth-portfolio-one.vercel.app/hire/demo/) |
 | Inspect engineering evidence | [Domain logic](hire/demo/model.mjs) · [Automated tests](hire/tests/model.test.mjs) · [CI runs](https://github.com/farrellalberth-hue/alberth/actions) |
@@ -58,7 +58,7 @@ Public, sanitized source samples adapted from independent private projects, with
 
 | Project | What to review | Current scope |
 | --- | --- | --- |
-| **01 · Alberth ERP** | [Managed-platform prototype](https://alberth-erp-6ec0e7d5.base44.app/) · [Engineering architecture](docs/ALBERTH_ERP_ENGINEERING_PLAN.md) | Primary full-stack target. Current prototype; public PostgreSQL transactions, backend source and security are not yet verified. |
+| **01 · Alberth ERP** | [PostgreSQL backend lab and integration tests](engineering/erp-postgres/) · [Managed-platform prototype](https://alberth-erp-6ec0e7d5.base44.app/) · [Architecture](docs/ALBERTH_ERP_ENGINEERING_PLAN.md) | Standalone synthetic inventory backend source; separate from the managed ERP. Authentication, cloud deployment and complete ERP remain unverified. |
 | **02 · AI Agent Gateway** | [Public sanitized source](engineering/ai-agent/) · [Architecture and safety plan](docs/AI_AGENT_GATEWAY_ARCHITECTURE.md) | Offline public sample adapted from a staged private Cloudflare Worker/D1 project; live production connectivity is unverified. |
 | **03 · Transaction Lab** | [Live demo](https://alberth-portfolio-one.vercel.app/hire/demo/) · [Domain model](hire/demo/model.mjs) · [Tests](hire/tests/model.test.mjs) | Public browser-only transaction simulation with synthetic data and localStorage; no server backend. |
 | **04 · Accounting Engine** | [Source and tests](engineering/accounting/) | Sanitized Python Decimal/journal/reconciliation sample; unaudited and not a complete general ledger. |
