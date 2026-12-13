@@ -6,7 +6,7 @@
 ## 1. Keep the two AI projects distinct
 
 ### AI Agent Gateway
-The private repository experiment-ai-agent- contains Cloudflare Worker application code, D1 migrations, role/specialist routing, messaging-adapter code, model selection and automated tests. Its own README labels the gateway as staged/not live and explicitly says unit tests with mock D1 do not prove real Cloudflare, messaging or model connectivity.
+The private source repository contains Cloudflare Worker application code, D1 migrations, role/specialist routing, messaging-adapter code, model selection and automated tests. Its own README labels the gateway as staged/not live and explicitly says unit tests with mock D1 do not prove real Cloudflare, messaging or model connectivity.
 
 The public repository contains a deliberately sanitized, offline adaptation at [engineering/ai-agent/](../engineering/ai-agent/). It demonstrates a small model-selection policy, input screening, deterministic read-only business tools, an injected mock provider and tests. It does not include the full Worker, messaging credentials, private knowledge, database identifiers, webhook secrets or deployment bindings.
 
