@@ -4,6 +4,10 @@
 **Last reviewed:** 13 December 2026  
 **Purpose:** define the engineering work required to turn the current business-operations prototype into a secure, testable ERP. This document is a target design, not evidence that the target has shipped.
 
+## Implemented vertical slice
+
+The [standalone PostgreSQL inventory lab](../engineering/erp-postgres/) now contains SQL schema, a restricted database command, synthetic fixtures and integration tests for receipt, sale, rollback and concurrent stock contention. It is not connected to the managed-platform ERP and has no authenticated API. Review the CI run for execution evidence.
+
 ## 1. Current evidence boundary
 
 The current [Alberth ERP prototype](https://alberth-erp-6ec0e7d5.base44.app/) explores customer, supplier, product, sales, purchase, expense, employee and user workflows.
