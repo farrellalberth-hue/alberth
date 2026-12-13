@@ -1,10 +1,35 @@
+<div align="center">
+
 # Alberth Farrell Hartimin
 
-**Web Developer · Business Applications · AI-Assisted Development**
+**Web Developer · Frontend Development · AI Automation**
 
-Independent student developer building practical web applications and exploring reliable business workflows. Open to junior, internship, part-time and freelance remote opportunities.
+Building interactive web experiences, business applications, and practical software workflows.
 
-[Recruiter portfolio](https://alberth-portfolio-one.vercel.app/hire/) · [Printable resume](https://alberth-portfolio-one.vercel.app/hire/resume/) · [LinkedIn](https://www.linkedin.com/in/alberth-farrell-02aa16364/) · [Interactive transaction demo](https://alberth-portfolio-one.vercel.app/hire/demo/) · [Learning Journey](https://farrellalberth-hue.github.io/alberth/journey/)
+[![Portfolio](https://img.shields.io/badge/Portfolio-Explore_projects-2563EB?style=for-the-badge)](https://alberth-portfolio-one.vercel.app/hire/)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge)](https://www.linkedin.com/in/alberth-farrell-02aa16364/)
+[![Live demo](https://img.shields.io/badge/Transaction_Lab-Live_demo-0F766E?style=for-the-badge)](https://alberth-portfolio-one.vercel.app/hire/demo/)
+
+[Printable resume](https://alberth-portfolio-one.vercel.app/hire/resume/) · [Learning Journey](https://farrellalberth-hue.github.io/alberth/journey/)
+
+**Open to remote junior, internship, part-time and freelance opportunities.**
+
+</div>
+
+---
+
+## About me
+
+I am an independent student developer based in Medan, Indonesia, with an interest in frontend development, AI-assisted engineering and business software. My experience as Vice General Manager at Brotherhood Cafe & Lounge informs my approach to operational problems such as inventory, sales and reporting.
+
+## Start here
+
+| Review goal | Where to start |
+| --- | --- |
+| See the portfolio | [Recruiter edition](https://alberth-portfolio-one.vercel.app/hire/) |
+| Try a working application | [Transaction Lab](https://alberth-portfolio-one.vercel.app/hire/demo/) |
+| Inspect engineering evidence | [Domain logic](hire/demo/model.mjs) · [Automated tests](hire/tests/model.test.mjs) · [CI runs](https://github.com/farrellalberth-hue/alberth/actions) |
+| Understand project scope | [Case studies](docs/PROJECT_CASE_STUDIES.md) · [Quality report](hire/QUALITY_REPORT.md) |
 
 ## Featured projects
 
