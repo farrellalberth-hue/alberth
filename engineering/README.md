@@ -10,7 +10,13 @@ Selected source-backed, sanitized modules from independent private projects. Eac
 
 These are curated adaptations of existing projects, not publication of entire private repositories or their Git histories. No production claims are made. The original private systems remain separate.
 
-## Flagship engineering plans\n\n- [Alberth ERP architecture and release gates](../docs/ALBERTH_ERP_ENGINEERING_PLAN.md)\n- [AI Agent Gateway architecture and safety](../docs/AI_AGENT_GATEWAY_ARCHITECTURE.md)\n- [Shared ERP + AI Agent delivery roadmap](../docs/ENGINEERING_ROADMAP_ERP_AI.md)\n\n## Reproduce
+## Flagship engineering plans
+
+- [Alberth ERP architecture and release gates](../docs/ALBERTH_ERP_ENGINEERING_PLAN.md)
+- [AI Agent Gateway architecture and safety](../docs/AI_AGENT_GATEWAY_ARCHITECTURE.md)
+- [Shared ERP + AI Agent delivery roadmap](../docs/ENGINEERING_ROADMAP_ERP_AI.md)
+
+## Reproduce
 
 ```bash
 node --test engineering/ai-agent/gateway.test.mjs
