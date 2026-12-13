@@ -27,7 +27,9 @@ I am an independent student developer based in Medan, Indonesia, with an interes
 | Review goal | Where to start |
 | --- | --- |
 | See the portfolio | [Recruiter edition](https://alberth-portfolio-one.vercel.app/hire/) |
-| Explore flagship ERP | [Alberth ERP prototype](https://alberth-erp-6ec0e7d5.base44.app/) · [Engineering plan](docs/ALBERTH_ERP_ENGINEERING_PLAN.md) |\n| Explore AI agent engineering | [Public AI Agent sample](engineering/ai-agent/) · [Architecture plan](docs/AI_AGENT_GATEWAY_ARCHITECTURE.md) |\n| Try a source-backed demo | [Transaction Lab](https://alberth-portfolio-one.vercel.app/hire/demo/) |
+| Explore flagship ERP | [Alberth ERP prototype](https://alberth-erp-6ec0e7d5.base44.app/) · [Engineering plan](docs/ALBERTH_ERP_ENGINEERING_PLAN.md) |
+| Explore AI agent engineering | [Public AI Agent sample](engineering/ai-agent/) · [Architecture plan](docs/AI_AGENT_GATEWAY_ARCHITECTURE.md) |
+| Try a source-backed demo | [Transaction Lab](https://alberth-portfolio-one.vercel.app/hire/demo/) |
 | Inspect engineering evidence | [Domain logic](hire/demo/model.mjs) · [Automated tests](hire/tests/model.test.mjs) · [CI runs](https://github.com/farrellalberth-hue/alberth/actions) |
 | Understand project scope | [Case studies](docs/PROJECT_CASE_STUDIES.md) · [Quality report](hire/QUALITY_REPORT.md) |
 
@@ -50,7 +52,8 @@ Public, sanitized source samples adapted from independent private projects, with
 | **Transaction Lab** | [Live demo](https://alberth-portfolio-one.vercel.app/hire/demo/) · [Domain model](hire/demo/model.mjs) · [Tests](hire/tests/model.test.mjs) | Public, source-backed browser demo. Uses localStorage and synthetic data; no backend or multi-user transactions. |
 | **Alberth Medical** | [Live demo](https://alberth-portfolio-one.vercel.app/hire/medical/) · [Source](hire/medical/) | Interactive educational catalog, search and WebGL; no pharmacy or medical service. |
 | **AFH Personal Wealth** | [Live demo](https://alberth-portfolio-one.vercel.app/hire/wealth/) · [Source](hire/wealth/) | Interactive financial scenarios and local journal with fictional data; no live accounts or quotes. |
-| **01 · Alberth ERP** | [Managed-platform prototype](https://alberth-erp-6ec0e7d5.base44.app/) · [Engineering plan](docs/ALBERTH_ERP_ENGINEERING_PLAN.md) | Primary full-stack target. Current prototype; PostgreSQL transactions, backend source and security are not yet publicly verified. |\n| **02 · AI Agent Gateway** | [Public sanitized source](engineering/ai-agent/) · [Architecture plan](docs/AI_AGENT_GATEWAY_ARCHITECTURE.md) | Offline public sample adapted from a staged private Cloudflare Worker/D1 project; live production connectivity is unverified. |
+| **01 · Alberth ERP** | [Managed-platform prototype](https://alberth-erp-6ec0e7d5.base44.app/) · [Engineering plan](docs/ALBERTH_ERP_ENGINEERING_PLAN.md) | Primary full-stack target. Current prototype; PostgreSQL transactions, backend source and security are not yet publicly verified. |
+| **02 · AI Agent Gateway** | [Public sanitized source](engineering/ai-agent/) · [Architecture plan](docs/AI_AGENT_GATEWAY_ARCHITECTURE.md) | Offline public sample adapted from a staged private Cloudflare Worker/D1 project; live production connectivity is unverified. |
 | **Alberth Workflow AI** | [Project status and evidence limits](docs/AI_WORKFLOW_CASE_STUDY.md) | Separate invoice/document workflow prototype; live OCR, extraction, database and email are not independently verified. |
 | **Learning Journey** | [Live library](https://farrellalberth-hue.github.io/alberth/journey/) · [Source](journey/) | Personal learning library and information architecture. |
 
