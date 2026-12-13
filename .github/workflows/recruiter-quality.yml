@@ -6,7 +6,6 @@ on:
       - 'hire/**'
       - 'tools/audit_assets.py'
       - 'tools/check_workflow_pins.py'
-      - '.github/workflows/**'
       - '*.css'
       - '*.js'
       - '**/*.html'
@@ -15,10 +14,11 @@ on:
     paths:
       - 'hire/**'
       - 'tools/audit_assets.py'
+      - 'tools/check_workflow_pins.py'
+      - '.github/workflows/**'
       - '*.css'
       - '*.js'
       - '**/*.html'
-      - '.github/workflows/recruiter-quality.yml'
   workflow_dispatch:
 permissions:
   contents: read
