@@ -5,10 +5,12 @@ on:
     paths:
       - 'hire/**'
       - 'tools/audit_assets.py'
+      - 'tools/check_workflow_pins.py'
+      - '.github/workflows/**'
       - '*.css'
       - '*.js'
       - '**/*.html'
-      - '.github/workflows/recruiter-quality.yml'
+      - '.github/workflows/**'
   pull_request:
     paths:
       - 'hire/**'
@@ -26,8 +28,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version: '22'
       - name: Check JavaScript syntax
@@ -37,5 +39,7 @@ jobs:
           node --check hire/demo/model.mjs
       - name: Run deterministic unit and structural tests
         run: node --test hire/tests/*.test.mjs
+      - name: Verify immutable GitHub Actions pins
+        run: python3 tools/check_workflow_pins.py
       - name: Inventory root assets and reference candidates
         run: python3 tools/audit_assets.py
