@@ -1,0 +1,50 @@
+name: ERP PostgreSQL Integration
+on:
+  pull_request:
+    paths: ['engineering/erp-postgres/**', '.github/workflows/erp-postgres.yml']
+  push:
+    branches: [main]
+    paths: ['engineering/erp-postgres/**', '.github/workflows/erp-postgres.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inventory-integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: erp_lab
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d erp_lab"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PGHOST: 127.0.0.1
+      PGPORT: "5432"
+      PGUSER: postgres
+      PGDATABASE: erp_lab
+      ERP_LAB_TEST: "1"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Verify PostgreSQL client
+        run: |
+          if ! command -v psql >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y postgresql-client
+          fi
+          psql -X -v ON_ERROR_STOP=1 -c 'SELECT version();'
+      - name: Apply schema and restricted demo role
+        run: |
+          psql -X -v ON_ERROR_STOP=1 -f engineering/erp-postgres/001_inventory.sql
+          psql -X -v ON_ERROR_STOP=1 -f engineering/erp-postgres/002_demo_role.sql
+      - name: Test real concurrent transactions and authorization
+        run: python3 engineering/erp-postgres/test_inventory.py
