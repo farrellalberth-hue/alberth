@@ -25,3 +25,7 @@ python -m unittest discover -s engineering/market-analytics -p 'test_*.py'
 ```
 
 Use Node.js 22+ and Python 3.12+. No third-party dependencies, accounts or API keys needed. See [workflow results](https://github.com/farrellalberth-hue/alberth/actions/workflows/engineering-showcase.yml) for recorded execution, not assumed success.
+
+## ERP PostgreSQL inventory lab
+
+[Source, setup and integration tests](erp-postgres/) — a standalone synthetic PostgreSQL backend vertical slice with atomic stock updates, durable idempotency and restricted database permissions. Not a complete or deployed ERP.
