@@ -56,6 +56,8 @@ class PortfolioSmoke(unittest.TestCase):
         p.locator("#quantity").fill("2")
         p.locator("#add-item").click()
         p.locator("#create-order").click()
+        expect(p.locator("body")).to_be_visible()
+        expect(p.locator("#view-orders")).to_be_visible()
         expect(p.locator("#orders-body tr")).to_have_count(1)
         p.locator("#orders-body .invoice-button").click()
         expect(p.locator("#invoice-dialog")).to_be_visible()

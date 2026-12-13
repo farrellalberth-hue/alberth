@@ -24,7 +24,7 @@ const notify = (message, error = false) => {
   box.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 };
 const changeView = (id) => {
-  document.querySelectorAll('[data-view]').forEach((view) => { view.hidden = view.dataset.view !== id; });
+  document.querySelectorAll('section[data-view]').forEach((view) => { view.hidden = view.dataset.view !== id; });
   document.querySelectorAll('[data-tab]').forEach((button) => {
     button.setAttribute('aria-pressed', button.dataset.tab === id ? 'true' : 'false');
   });
