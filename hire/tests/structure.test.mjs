@@ -4,60 +4,62 @@ import { readFileSync, existsSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const read = (path) => readFileSync(resolve(root, path), 'utf8');
+const read = path => readFileSync(resolve(root, path), 'utf8');
 
-test('recruiter entry point contains a visible working demo and source links', () => {
+test('recruiter entry point exposes current projects and reviewable evidence', () => {
   const html = read('index.html');
-  assert.match(html, /href="demo\/"/);
-  assert.match(html, /REVIEW MY WORK/);
+  for (const href of ['demo/', 'medical/', 'wealth/', 'resume/', '#projects', '#main']) {
+    assert.ok(html.includes('href="' + href + '"'), 'missing link: ' + href);
+  }
   assert.match(html, /github\.com\/farrellalberth-hue\/alberth/);
   assert.match(html, /href="#main" class="skip"/);
   assert.match(html, /aria-label="Filter projects"/);
-  assert.match(html, /4 selected projects/);
-  assert.match(html, /AI Application Developer/);
-  assert.match(html, /Alberth Workflow AI/);
-  assert.match(html, /PRIVATE PROTOTYPE/);
-  assert.match(html, /AI &amp; automation/);
-  assert.match(html, /READ SCOPE &amp; LIMITATIONS/);
-  assert.match(html, /OCR, live model extraction, persistent storage, email delivery and production security are not claimed/);
-  assert.equal([...html.matchAll(/<article class="project/g)].length, 4);
-  assert.match(html, /04 \/ LEARNING LIBRARY/);
-  assert.match(html, /PUBLIC LIBRARY/);
-  assert.doesNotMatch(html, /05 \/ INFORMATION ARCHITECTURE|EXPERIMENT/);
+  assert.match(html, /id="result-count" aria-live="polite"/);
+  const cards = [...html.matchAll(/<article class="project[^"]*" data-kind="([^"]+)">([\s\S]*?)<\/article>/g)];
+  const names = cards.map(card => card[2].match(/<h3>([^<]+)<\/h3>/)?.[1]);
+  assert.deepEqual(names, ['Transaction Lab', 'Alberth Medical', 'Alberth ERP', 'Alberth Workflow AI', 'AFH Personal Wealth', 'Learning Journey']);
+  assert.equal(new Set(names).size, names.length);
+  assert.match(cards[0][2], /browser-only/);
+  assert.match(cards[1][2], /Not a licensed pharmacy/);
+  assert.match(cards[2][2], /Authentication currently limits public module review/);
+  assert.match(cards[3][2], /live AI extraction is not independently verified/);
+  assert.match(cards[4][2], /fictional data/);
+  assert.match(cards[5][2], /PUBLIC LIBRARY/);
 });
 
-test('demo has forms, error live region, navigation and transparent scope label', () => {
+test('transaction demo has accessible controls, scope disclosure and a single tested module', () => {
   const html = read('demo/index.html');
-  for (const name of ['order-form', 'quantity', 'customer', 'create-order', 'invoice-dialog', 'audit-list']) {
-    assert.match(html, new RegExp('id="' + name + '"'));
+  for (const id of ['order-form','quantity','customer','create-order','invoice-dialog','audit-list','sample-order','export-orders','inventory-search','theme-toggle']) {
+    assert.match(html, new RegExp('id="' + id + '"'));
   }
+  for (const id of ['customer','product','quantity']) assert.match(html, new RegExp('<label for="' + id + '"'));
   assert.match(html, /role="status" aria-live="polite"/);
   assert.match(html, /No backend, network database/);
   assert.match(html, /script type="module" src="demo\.js"/);
+  assert.doesNotMatch(html, /<script type="module">/);
+  const js = read('demo/demo.js');
+  for (const feature of ['renderExtras','applyFilters','export-orders','sample-order','theme-toggle','createInvoice']) assert.ok(js.includes(feature), 'missing implementation: ' + feature);
 });
 
-test('all referenced local entrypoint assets are present', () => {
-  for (const file of ['styles.css', 'app.js', 'demo/demo.css', 'demo/demo.js', 'demo/model.mjs']) {
-    assert.ok(existsSync(resolve(root, file)), 'missing ' + file);
+test('local entrypoints and core assets exist', () => {
+  for (const file of ['styles.css','future.css','app.js','playground.js','demo/demo.css','demo/demo.js','demo/model.mjs','demo/storage.mjs','wealth/index.html','medical/index.html','resume/index.html']) {
+    assert.ok(existsSync(resolve(root,file)), 'missing ' + file);
   }
 });
 
-test('frontends do not introduce secrets or privileged tokens', () => {
-  const code = ['app.js', 'demo/demo.js', 'demo/model.mjs'].map(read).join('\n');
+test('public frontend files contain no obvious embedded privileged tokens (not a full secret scan)', () => {
+  const code = ['app.js','demo/demo.js','demo/model.mjs','wealth/index.html','medical/index.html'].map(read).join('\n');
   assert.doesNotMatch(code, /(?:sk-[a-zA-Z0-9]{20,}|Bearer\s+[A-Za-z0-9-]{20,})/);
 });
 
-test('four selected projects use a balanced desktop grid', () => {
-  const css = read('styles.css');
-  assert.match(css, /\.projects\{display:grid;grid-template-columns:repeat\(2,minmax\(0,1fr\)\);gap:16px\}/);
+test('desktop project grid is balanced', () => {
+  assert.match(read('styles.css'), /\.projects\{display:grid;grid-template-columns:repeat\(2,minmax\(0,1fr\)\);gap:16px\}/);
 });
 
-test('role lenses avoid unsupported framework claims and link to AI project scope', () => {
+test('AI project remains evidence-qualified and links to its case study', () => {
   const html = read('index.html');
-  const app = read('app.js');
-  assert.doesNotMatch(html + app, /React|Next\.js|TypeScript/);
-  assert.match(app, /aiapp: \{ number: '03', title: 'AI Application Developer'/);
-  assert.match(app, /private, access-controlled prototype/);
-  assert.ok(app.includes('https://github.com/farrellalberth-hue/alberth/blob/main/docs/AI_WORKFLOW_CASE_STUDY.md'));
+  assert.match(html, /AI workflow automation/i);
+  assert.match(html, /live AI extraction is not independently verified/);
   assert.ok(existsSync(resolve(root, '../docs/AI_WORKFLOW_CASE_STUDY.md')));
+  assert.doesNotMatch(html, /React|Next\.js|TypeScript/);
 });
