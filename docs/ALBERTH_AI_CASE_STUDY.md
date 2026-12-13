@@ -35,7 +35,7 @@ The current workflow should be described as **AI-assisted intelligence and sales
 
 ## Engineering approach
 
-The application is built on the Base44 managed application platform with a React/JavaScript interface, server-side functions and external AI model APIs. The product is being developed as a modular application for a small-business team before considering more complex distributed infrastructure.
+The application is built on the Base44 managed application platform with a JavaScript-based interface, server-side functions and external AI model APIs. The product is being developed as a modular application for a small-business team before considering more complex distributed infrastructure.
 
 ## Current limitations — disclose these clearly
 
