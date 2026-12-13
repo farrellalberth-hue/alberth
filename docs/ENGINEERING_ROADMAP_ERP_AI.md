@@ -50,7 +50,7 @@
 ### P0: Separate prototype from production claims
 - [ ] Keep the original private repository and Git history private.
 - [ ] Maintain the sanitized offline source in engineering/ai-agent/.
-- [ ] Explicitly distinguish AI Agent Gateway from Alberth Workflow AI document extraction.
+- [x] Explicitly distinguish AI Agent Gateway from Alberth Workflow AI document extraction.
 - [ ] Publish architecture, trust boundaries and known limitations.
 
 ### P1: Prove the staging gateway
