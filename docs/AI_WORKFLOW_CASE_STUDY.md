@@ -1,7 +1,11 @@
 # Alberth Workflow AI — Project Status
 
 **Status:** Private prototype / access-controlled  
-**Review date:** 11 December 2026
+**Review date:** 13 December 2026
+
+## Project distinction
+
+This document describes **Alberth Workflow AI**, the separate invoice/document-processing prototype. It is not the **AI Agent Gateway**. The latter has its own sanitized offline source sample and architecture plan at [AI Agent Gateway](AI_AGENT_GATEWAY_ARCHITECTURE.md). Evidence from one project must not be used to claim features in the other.
 
 ## Purpose
 

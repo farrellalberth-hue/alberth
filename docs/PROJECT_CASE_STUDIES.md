@@ -1,89 +1,95 @@
 # Project Case Studies — Evidence-First Portfolio
 
-**Updated:** 11 December 2026
+**Updated:** 13 December 2026
 
-This portfolio separates source-backed behavior from prototypes and unverified capabilities. A live URL, attractive interface or deployment status is not proof of backend correctness, security or production readiness.
+This portfolio distinguishes source-backed implementation, sanitized public samples, managed-platform prototypes and unverified production capabilities. A working screen or deployment URL does not prove database integrity, security or production readiness.
 
-## Primary project shortlist
+## Flagship 1 — Alberth ERP
 
-## 01 — Transaction Lab
+**Role:** Full-stack business application / ERP engineering  
+**Current status:** managed-platform prototype; public backend source and transactional behavior are not yet independently reviewable.
 
-**Type:** Public, source-backed browser demo  
-**Purpose:** Demonstrate a small order-to-invoice workflow with deterministic business rules.
+**Reviewer links:** [Current prototype](https://alberth-erp-6ec0e7d5.base44.app/) · [Engineering architecture and release plan](ALBERTH_ERP_ENGINEERING_PLAN.md)
 
-**Reviewer evidence:**
-- [Live demo](https://alberth-portfolio-one.vercel.app/hire/demo/)
-- [Domain model](../hire/demo/model.mjs)
-- [Automated tests](../hire/tests/model.test.mjs)
-- [Architecture and limitations](../hire/README.md)
+The prototype explores customer, supplier, product, sales, purchasing, expense, employee and user workflows. The target engineering stack is Next.js, TypeScript, PostgreSQL/Supabase, server-side authorization, versioned migrations and integration tests.
 
-**Implemented in this repository:** product and quantity validation, overselling prevention, deterministic order totals, stock deduction, invoice idempotency, persisted-state consistency checks and audit-event rendering.
+**Not yet proven:** public source for the complete ERP, PostgreSQL-backed transactions, atomic stock movement, concurrent inventory control, authentication/RLS, accounting reconciliation, multi-tenant isolation and production operations.
 
-**Limitations:** The demo uses browser localStorage and synthetic data. It has no server-side database, authentication, multi-user transactions, tenant isolation, payment processing or tamper-proof audit log. It is not a production ERP.
+The architecture document defines target data entities, transaction invariants, security boundaries, tests and staged delivery. It is a design specification, not a claim that these features have shipped.
 
-## 02 — Alberth ERP
+## Flagship 2 — AI Agent Gateway
 
-**Type:** Managed-platform business application prototype  
-**Purpose:** Explore customer, supplier, product, sales, purchase, expense and employee workflows.
+**Role:** AI application engineering / agent orchestration  
+**Current status:** private Cloudflare Worker/D1 project staged for migration; live production connectivity is not verified. A sanitized offline sample is public.
 
-**Live prototype:** https://alberth-erp-6ec0e7d5.base44.app/
+**Reviewer links:** [Public source and tests](../engineering/ai-agent/) · [Architecture, safety and delivery plan](AI_AGENT_GATEWAY_ARCHITECTURE.md) · [Engineering showcase CI](https://github.com/farrellalberth-hue/alberth/actions/workflows/engineering-showcase.yml)
 
-**Evidence boundary:** The app may require authentication for module review. Its source is not included in this public repository. Data-model presence does not prove that inventory, sales, invoices and accounting are linked transactionally.
+The private source tree contains Worker request handling, D1 migrations, role/specialist routing, messaging-adapter code, provider selection and automated tests. Its own project documentation states that local tests with mock D1 do not prove live Cloudflare, messaging or model connectivity.
 
-**Evidence still required:** reviewer-accessible demo, source or export, database rules, role/permission tests, inventory concurrency tests, accounting reconciliation tests and operating documentation.
+The public sample demonstrates model-label selection, heuristic sensitive-input screening, deterministic read-only business calculations, an injected mock provider, bounded output and failure/quota handling. It intentionally excludes private prompts, credentials, bot configuration, database identifiers, operational knowledge and deployment bindings.
 
-## 03 — Alberth Workflow AI
+**Not yet proven:** a live Worker URL, real D1 binding, configured production secrets, live messaging receipts, provider integration, production quotas, service reliability and end-to-end security.
 
-**Type:** Private, access-controlled AI workflow prototype  
-**Purpose:** Explore invoice/document intake and human review before consequential actions.
+## 03 — Transaction Lab
 
-**Status and limitations:** The deployment is access-controlled and the source is not included in this public repository. OCR, live model extraction, PostgreSQL persistence, background processing, email delivery, security controls and evaluation results are not independently verified.
+**Role:** Software engineering fundamentals / transactional domain logic  
+**Status:** public browser-only demonstration with synthetic data.
 
-See [Alberth Workflow AI — Project Status](AI_WORKFLOW_CASE_STUDY.md). Do not describe this prototype as a production AI service.
+**Reviewer evidence:** [Live demo](https://alberth-portfolio-one.vercel.app/hire/demo/) · [Domain model](../hire/demo/model.mjs) · [Automated tests](../hire/tests/model.test.mjs) · [Browser regression tests](../hire/tests/browser_smoke.py)
 
-## 04 — Learning Journey
+Demonstrates input validation, overselling prevention, deterministic order totals, stock deduction, invoice idempotency, local persistence and audit-event rendering.
 
-**Type:** Public learning library  
-**Purpose:** Organize learning materials across multiple disciplines through structured navigation and information architecture.
+**Limitations:** browser localStorage only; no server database, authenticated multi-user access, tenant isolation, payment processing or tamper-proof audit log. It is not a production ERP.
 
-**Live project:** https://farrellalberth-hue.github.io/alberth/journey/
+## 04 — Accounting Engine
 
-**What it demonstrates:** content organization, information hierarchy and navigation design.
+**Role:** Financial software / Python business logic  
+**Status:** sanitized public source and synthetic automated tests.
 
-**Evidence still required:** search correctness tests, content provenance, accessibility audit, navigation tests and long-list performance measurements. The learning content is not a formal credential or proof of mastery.
+**Reviewer evidence:** [Source and tests](../engineering/accounting/) · [Accounting showcase CI](https://github.com/farrellalberth-hue/alberth/actions/workflows/engineering-showcase.yml)
 
-## Additional creative experiments
+Demonstrates Decimal arithmetic, paired-journal validation and reconciliation checks. It is an unaudited educational extract, not a complete general ledger or a certified financial reporting system.
 
-These projects remain part of the broader creative portfolio but are not the primary engineering shortlist for junior software roles.
+## 05 — Market Analytics
 
-### Alberth Experiment
+**Role:** Python numerical computing / financial data processing  
+**Status:** sanitized public source and synthetic numerical tests.
 
-**Purpose:** Explore interactive product presentation, orbit interaction and visual controls.
+**Reviewer evidence:** [Source and tests](../engineering/market-analytics/)
 
-**Live:** https://alberth-experiment.floot.app/
+Demonstrates EMA, RSI and ATR calculations. No live feed, wallet data, trading execution or investment-performance claim is included.
 
-**Evidence still required:** source tree, rendering architecture, state model, loading/fallback strategy, device compatibility and measured performance.
+## 06 — Alberth Workflow AI
 
-### NOCTIS Cosmic Observatory
+**Role:** Document workflow automation prototype  
+**Status:** separate access-controlled prototype; not the AI Agent Gateway.
 
-**Purpose:** Present exploratory astronomy content through an interactive visual interface.
+**Reviewer evidence:** [Project status and release gates](AI_WORKFLOW_CASE_STUDY.md)
 
-**Live:** https://noctis-cosmic-observatory.vercel.app/
+OCR, live model extraction, database persistence, background processing, email delivery and production security are not independently verified.
 
-**Evidence still required:** data provenance, simulation accuracy disclosure, rendering strategy, keyboard navigation, performance budget and graceful fallback on low-power devices.
+## Additional creative projects
 
-### Experiment Studio
+### Alberth Medical
+[Live demo](https://alberth-portfolio-one.vercel.app/hire/medical/) · [Public source](../hire/medical/)  
+Interactive educational OTC product catalog concept. Not a licensed pharmacy or diagnosis service.
 
-A conceptual creative-technology studio. Do not imply a staffed agency, real clients or delivered client engagements without evidence.
+### AFH Personal Wealth
+[Live demo](https://alberth-portfolio-one.vercel.app/hire/wealth/) · [Public source](../hire/wealth/)  
+Financial analytics sandbox with fictional data; no live brokerage or exchange account connection.
 
-## Interview-ready structure for any project
+### Learning Journey
+[Live library](https://farrellalberth-hue.github.io/alberth/journey/) · [Source](../journey/)  
+Personal learning library and information architecture, not a formal credential.
 
-1. **Problem:** What user or business requirement did the prototype address?
-2. **Ownership:** Which parts did I design, implement, adapt or generate with assistance?
-3. **Architecture:** Frontend, backend, storage, dependencies and deployment.
-4. **Demo:** One runnable, reproducible user journey.
-5. **Failure mode:** What happens when input, API, network or database fails?
-6. **Verification:** Actual test commands, screenshots, logs and measured results.
-7. **Limitations:** Security, performance and product constraints that remain unresolved.
-8. **Next step:** The highest-value engineering improvement and why.
+## Interview-ready structure
 
+For each project, be ready to explain:
+1. Problem and intended user.
+2. Personal contribution and AI-assisted portions.
+3. Architecture, data flow and trust boundaries.
+4. One reproducible user journey.
+5. Failure modes and recovery behavior.
+6. Tests and measured evidence.
+7. Security, privacy and performance limitations.
+8. The next engineering decision and its trade-offs.

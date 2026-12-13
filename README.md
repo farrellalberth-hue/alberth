@@ -27,7 +27,9 @@ I am an independent student developer based in Medan, Indonesia, with an interes
 | Review goal | Where to start |
 | --- | --- |
 | See the portfolio | [Recruiter edition](https://alberth-portfolio-one.vercel.app/hire/) |
-| Try a working application | [Transaction Lab](https://alberth-portfolio-one.vercel.app/hire/demo/) |
+| Explore flagship ERP | [Alberth ERP prototype](https://alberth-erp-6ec0e7d5.base44.app/) · [Engineering plan](docs/ALBERTH_ERP_ENGINEERING_PLAN.md) |
+| Explore AI agent engineering | [Public AI Agent sample](engineering/ai-agent/) · [Architecture plan](docs/AI_AGENT_GATEWAY_ARCHITECTURE.md) |
+| Try a source-backed demo | [Transaction Lab](https://alberth-portfolio-one.vercel.app/hire/demo/) |
 | Inspect engineering evidence | [Domain logic](hire/demo/model.mjs) · [Automated tests](hire/tests/model.test.mjs) · [CI runs](https://github.com/farrellalberth-hue/alberth/actions) |
 | Understand project scope | [Case studies](docs/PROJECT_CASE_STUDIES.md) · [Quality report](hire/QUALITY_REPORT.md) |
 
@@ -47,12 +49,15 @@ Public, sanitized source samples adapted from independent private projects, with
 
 | Project | What to review | Current scope |
 | --- | --- | --- |
-| **Transaction Lab** | [Live demo](https://alberth-portfolio-one.vercel.app/hire/demo/) · [Domain model](hire/demo/model.mjs) · [Tests](hire/tests/model.test.mjs) | Public, source-backed browser demo. Uses localStorage and synthetic data; no backend or multi-user transactions. |
-| **Alberth Medical** | [Live demo](https://alberth-portfolio-one.vercel.app/hire/medical/) · [Source](hire/medical/) | Interactive educational catalog, search and WebGL; no pharmacy or medical service. |
-| **AFH Personal Wealth** | [Live demo](https://alberth-portfolio-one.vercel.app/hire/wealth/) · [Source](hire/wealth/) | Interactive financial scenarios and local journal with fictional data; no live accounts or quotes. |
-| **Alberth ERP** | [Managed-platform prototype](https://alberth-erp-6ec0e7d5.base44.app/) · [Case study](docs/PROJECT_CASE_STUDIES.md) | Business-app prototype; authentication may limit review and source is not included here. |
-| **Alberth Workflow AI** | [Project status and evidence limits](docs/AI_WORKFLOW_CASE_STUDY.md) | [External prototype](https://alberth-workflow-ai.vercel.app/); source, access, live extraction and production controls remain independently unverified. |
-| **Learning Journey** | [Live library](https://farrellalberth-hue.github.io/alberth/journey/) · [Source](journey/) | Personal learning library and information architecture. |
+| **01 · Alberth ERP** | [Managed-platform prototype](https://alberth-erp-6ec0e7d5.base44.app/) · [Engineering architecture](docs/ALBERTH_ERP_ENGINEERING_PLAN.md) | Primary full-stack target. Current prototype; public PostgreSQL transactions, backend source and security are not yet verified. |
+| **02 · AI Agent Gateway** | [Public sanitized source](engineering/ai-agent/) · [Architecture and safety plan](docs/AI_AGENT_GATEWAY_ARCHITECTURE.md) | Offline public sample adapted from a staged private Cloudflare Worker/D1 project; live production connectivity is unverified. |
+| **03 · Transaction Lab** | [Live demo](https://alberth-portfolio-one.vercel.app/hire/demo/) · [Domain model](hire/demo/model.mjs) · [Tests](hire/tests/model.test.mjs) | Public browser-only transaction simulation with synthetic data and localStorage; no server backend. |
+| **04 · Accounting Engine** | [Source and tests](engineering/accounting/) | Sanitized Python Decimal/journal/reconciliation sample; unaudited and not a complete general ledger. |
+| **05 · Market Analytics** | [Source and tests](engineering/market-analytics/) | Synthetic EMA, RSI and ATR calculations; no live market feed or trading execution. |
+| **06 · Alberth Workflow AI** | [Project status and evidence limits](docs/AI_WORKFLOW_CASE_STUDY.md) | Separate invoice/document workflow prototype; live OCR, extraction, database and email are not independently verified. |
+| **Additional · Alberth Medical** | [Live demo](https://alberth-portfolio-one.vercel.app/hire/medical/) · [Source](hire/medical/) | Interactive educational OTC catalog concept; not a pharmacy or diagnosis service. |
+| **Additional · AFH Personal Wealth** | [Live demo](https://alberth-portfolio-one.vercel.app/hire/wealth/) · [Source](hire/wealth/) | Financial analytics sandbox using fictional data; no live account connections. |
+| **Additional · Learning Journey** | [Live library](https://farrellalberth-hue.github.io/alberth/journey/) · [Source](journey/) | Personal learning library and information architecture, not a formal credential. |
 
 The recruiter portfolio itself is available at [alberth-portfolio-one.vercel.app/hire](https://alberth-portfolio-one.vercel.app/hire/). Transaction Lab, Medical, Wealth and Learning Journey have public source here. Transaction Lab has deterministic domain tests. External prototypes are not represented as production applications.
 
@@ -123,6 +128,6 @@ Demonstrated in this repository: HTML, CSS, JavaScript modules, DOM rendering, P
 
 Tools explored across independent projects include GitHub, Vercel, Cloudflare, Railway, Base44, OpenAI and Claude. Tool usage is not a claim of mastery or professional employment. AI assistance is used in development; code review, testing, debugging and understanding remain essential.
 
-[Project case studies](docs/PROJECT_CASE_STUDIES.md) · [Engineering evidence checklist](docs/ENGINEERING_EVIDENCE.md)
+[Project case studies](docs/PROJECT_CASE_STUDIES.md) · [ERP engineering plan](docs/ALBERTH_ERP_ENGINEERING_PLAN.md) · [AI Agent architecture](docs/AI_AGENT_GATEWAY_ARCHITECTURE.md) · [Engineering roadmap](docs/ENGINEERING_ROADMAP_ERP_AI.md) · [Engineering evidence checklist](docs/ENGINEERING_EVIDENCE.md)
 
 This is independent project experience, not prior employment as a software engineer. No client results, unmeasured performance benchmarks or production certifications are claimed.
