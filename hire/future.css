@@ -13,3 +13,22 @@ body{background:#0d0b18;color:var(--text)}.site{overflow:clip}.scroll-meter{back
 @media(max-width:610px){.site-header{padding:10px 17px}.site-header nav{gap:10px;font-size:10px}.identity b{display:inline;font-size:8px}.hero-content{width:calc(100% - 36px);padding:44px 0 26px;gap:15px}.hero h1{font-size:clamp(56px,13vw,82px)}.hero-kicker{font-size:9px}.hero-bottom p{font-size:14px;margin-bottom:20px}.hero-buttons{flex-direction:row}.hero-buttons .btn{flex:1 1 130px}.play-stage{min-height:350px;border-radius:21px}.stage-top,.stage-bottom{padding:12px;font-size:8px}.stage-bottom button{font-size:9px;padding:7px 9px}.stage-sticker{font-size:14px;padding:8px 10px}.section,.work-section{padding:60px 18px}.section-top h2,.closing h2{font-size:clamp(49px,12vw,74px)}.project{padding:17px;border-radius:23px}.project-visual{height:218px}.project-footer a{font-size:9px}.visual-caption{font-size:8px}.status-strip{padding:28px 18px}.closing-actions .btn{justify-content:center}.future-marquee{padding:11px 0}.proof-band{padding:20px}.stage-coordinates{font-size:7px}}
 @media(hover:none),(pointer:coarse){.project,.project:hover,.project-visual{transform:none}.hero-bg{transform:none}}
 @media(prefers-reduced-motion:reduce){.future-marquee>div,.mini-world b,.mini-world span,.hero-spark{animation:none!important}.play-stage canvas{cursor:default}}
+
+
+/* ALBERTH.AI recruiter project card */
+.sales-cover{position:relative;display:block!important;isolation:isolate;min-height:225px;aspect-ratio:16/9;overflow:hidden;border:1px solid #ffffff2b;border-radius:17px;background:radial-gradient(ellipse at 80% 10%,#6842b6,#21152f 68%);text-decoration:none!important;color:#fff!important}
+.sales-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;opacity:.66;transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .35s}
+.sales-cover:hover img{transform:scale(1.045);opacity:.78}
+.sales-cover-shade{position:absolute;inset:0;background:linear-gradient(90deg,#110d22ed 0%,#17102ac9 45%,#17102a28 100%),linear-gradient(0deg,#100b20a8,transparent 58%);z-index:1}
+.sales-cover-label,.sales-cover-title,.sales-cover-cta{position:absolute;z-index:2;left:20px}
+.sales-cover-label{top:17px;font:700 8px/1.4 var(--mono);letter-spacing:.14em;color:#e7dcff}
+.sales-cover-title{bottom:43px;font:800 clamp(25px,3.5vw,43px)/.91 var(--display);letter-spacing:-.06em;color:#fff}
+.sales-cover-title em{font-style:normal;color:var(--lime)}
+.sales-cover-cta{bottom:17px;font:700 8px var(--mono);letter-spacing:.1em;color:var(--lime)}
+.project-disclosure{margin-top:-12px!important;padding:10px 12px;border-left:2px solid #ffbd69;background:#ffbd6910;color:#d9c5a9!important;font-size:11px!important;line-height:1.6!important}
+.project-ai-sales{background:radial-gradient(circle at 90% 14%,#452e70,#201a34 55%,#171624)!important;border-color:#59477d}
+.project-ai-sales:hover{border-color:#bba0ff}
+.project-ai-sales .project-stack span{border-color:#59477d;color:#d4c4ff}
+.project-ai-sales .project-footer a{color:#d7c5ff}
+@media(max-width:500px){.sales-cover{min-height:190px}.sales-cover-label,.sales-cover-title,.sales-cover-cta{left:15px}.sales-cover-title{font-size:29px}}
+@media(prefers-reduced-motion:reduce){.sales-cover img{transition:none}}

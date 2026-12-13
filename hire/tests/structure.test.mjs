@@ -17,14 +17,19 @@ test('recruiter entry point exposes current projects and reviewable evidence', (
   assert.match(html, /id="result-count" aria-live="polite"/);
   const cards = [...html.matchAll(/<article class="project[^"]*" data-kind="([^"]+)">([\s\S]*?)<\/article>/g)];
   const names = cards.map(card => card[2].match(/<h3>([^<]+)<\/h3>/)?.[1]);
-  assert.deepEqual(names, ['Transaction Lab', 'Alberth Medical', 'Alberth ERP', 'Alberth Workflow AI', 'AFH Personal Wealth', 'Learning Journey']);
+  assert.deepEqual(names, ['Transaction Lab', 'ALBERTH.AI', 'Alberth Medical', 'Alberth ERP', 'Alberth Workflow AI', 'AFH Personal Wealth', 'Learning Journey']);
   assert.equal(new Set(names).size, names.length);
   assert.match(cards[0][2], /browser-only/);
-  assert.match(cards[1][2], /Not a licensed pharmacy/);
-  assert.match(cards[2][2], /Authentication currently limits public module review/);
-  assert.match(cards[3][2], /live AI extraction is not independently verified/);
-  assert.match(cards[4][2], /fictional data/);
-  assert.match(cards[5][2], /PUBLIC LIBRARY/);
+  assert.match(cards[1][2], /LIVE PRODUCT PROTOTYPE/);
+  assert.match(cards[1][2], /buying signals/);
+  assert.match(cards[1][2], /multi-account verification/);
+  assert.match(cards[1][2], /alberth-ai-sales\.base44\.app/);
+  assert.match(cards[2][2], /Not a licensed pharmacy/);
+  assert.match(cards[3][2], /Authentication currently limits public module review/);
+  assert.match(cards[4][2], /live AI extraction is not independently verified/);
+  assert.match(cards[5][2], /fictional data/);
+  assert.match(cards[6][2], /PUBLIC LIBRARY/);
+  assert.ok(existsSync(resolve(root, '../docs/ALBERTH_AI_CASE_STUDY.md')));
 });
 
 test('transaction demo has accessible controls, scope disclosure and a single tested module', () => {

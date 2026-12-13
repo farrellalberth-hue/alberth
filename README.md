@@ -27,6 +27,7 @@ I am an independent student developer based in Medan, Indonesia, with an interes
 | Review goal | Where to start |
 | --- | --- |
 | See the portfolio | [Recruiter edition](https://alberth-portfolio-one.vercel.app/hire/) |
+| Explore AI sales intelligence | [ALBERTH.AI live prototype](https://alberth-ai-sales.base44.app/) · [Project notes](docs/ALBERTH_AI_CASE_STUDY.md) |
 | Explore flagship ERP | [Alberth ERP prototype](https://alberth-erp-6ec0e7d5.base44.app/) · [Engineering plan](docs/ALBERTH_ERP_ENGINEERING_PLAN.md) |
 | Explore AI agent engineering | [Public AI Agent sample](engineering/ai-agent/) · [Architecture plan](docs/AI_AGENT_GATEWAY_ARCHITECTURE.md) |
 | Try a source-backed demo | [Transaction Lab](https://alberth-portfolio-one.vercel.app/hire/demo/) |
