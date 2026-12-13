@@ -43,6 +43,7 @@ on:
       - 'journey/**'
       - 'library/**'
       - 'deploy-static.py'
+      - 'hire/**'
   schedule:
     - cron: '15 */12 * * *'
   workflow_dispatch:
