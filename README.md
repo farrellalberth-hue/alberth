@@ -31,6 +31,18 @@ I am an independent student developer based in Medan, Indonesia, with an interes
 | Inspect engineering evidence | [Domain logic](hire/demo/model.mjs) · [Automated tests](hire/tests/model.test.mjs) · [CI runs](https://github.com/farrellalberth-hue/alberth/actions) |
 | Understand project scope | [Case studies](docs/PROJECT_CASE_STUDIES.md) · [Quality report](hire/QUALITY_REPORT.md) |
 
+## Engineering showcase — inspect the code
+
+Public, sanitized source samples adapted from independent private projects, with reproducible offline tests. Original operational repositories remain private.
+
+| Project | Code and technical focus |
+| --- | --- |
+| **AI Agent Gateway** | [Source & tests](engineering/ai-agent/) — model routing, read-only tool dispatch, privacy heuristic, quota and failure handling |
+| **Accounting Engine** | [Source & tests](engineering/accounting/) — Python Decimal arithmetic, journal validation and statement reconciliation |
+| **Market Analytics** | [Source & tests](engineering/market-analytics/) — numerical indicators and deterministic tests |
+
+[Architecture, setup and limitations](engineering/) · [Showcase CI](https://github.com/farrellalberth-hue/alberth/actions/workflows/engineering-showcase.yml)
+
 ## Featured projects
 
 | Project | What to review | Current scope |
@@ -40,7 +52,7 @@ I am an independent student developer based in Medan, Indonesia, with an interes
 | **Alberth Workflow AI** | [Project status and evidence limits](docs/AI_WORKFLOW_CASE_STUDY.md) | Private, access-controlled prototype; live OCR, model extraction, database and email behavior are not publicly verified. |
 | **Learning Journey** | [Live library](https://farrellalberth-hue.github.io/alberth/journey/) · [Source](journey/) | Personal learning library and information architecture. |
 
-The recruiter portfolio itself is available at [alberth-portfolio-one.vercel.app/hire](https://alberth-portfolio-one.vercel.app/hire/). Only Transaction Lab currently has source code and automated tests in this repository; external prototypes are not represented as production applications.
+The recruiter portfolio itself is available at [alberth-portfolio-one.vercel.app/hire](https://alberth-portfolio-one.vercel.app/hire/). Transaction Lab and the engineering showcase provide public source and automated tests; external prototypes are not represented as production applications.
 
 ## Engineering spotlight: Transaction Lab
 
@@ -101,7 +113,7 @@ See [GitHub Actions](https://github.com/farrellalberth-hue/alberth/actions) for 
 
 ## Technical growth
 
-Demonstrated in this repository: HTML, CSS, JavaScript modules, DOM rendering, business rules and automated tests. Next priorities: TypeScript, authenticated APIs, relational database constraints, integration tests, observability and accessibility measurement.
+Demonstrated in this repository: HTML, CSS, JavaScript modules, DOM rendering, Python, numerical and financial business rules, and automated tests. Next priorities: TypeScript, authenticated APIs, relational database constraints, integration tests, observability and accessibility measurement.
 
 Tools explored across independent projects include GitHub, Vercel, Cloudflare, Railway, Base44, OpenAI and Claude. Tool usage is not a claim of mastery or professional employment. AI assistance is used in development; code review, testing, debugging and understanding remain essential.
 
