@@ -2,6 +2,32 @@
 
 Purpose: move from **attractive prototypes** to **reviewable junior developer work**. Completion requires observable evidence, not a subjective design score.
 
+## Flagship A — Alberth ERP
+
+Use [the ERP architecture and delivery plan](ALBERTH_ERP_ENGINEERING_PLAN.md) as the source of truth. Current managed-platform screens are not evidence of a transactional PostgreSQL backend.
+
+- [ ] Publish a sanitized, source-reviewable ERP application with synthetic seed data.
+- [ ] Apply versioned PostgreSQL migrations and verify constraints.
+- [ ] Enforce Supabase Auth, server-side authorization and RLS; test cross-organization denial.
+- [ ] Prove purchase receiving and sales stock deduction are atomic.
+- [ ] Test concurrent sales, rollback and idempotent retries.
+- [ ] Reconcile stock movements, invoices, payments and balanced journals.
+- [ ] Publish API contracts, architecture, test logs and a reviewer-safe demo.
+
+## Flagship B — AI Agent Gateway
+
+Use [the AI Agent architecture and safety plan](AI_AGENT_GATEWAY_ARCHITECTURE.md). The public source is a sanitized offline sample; the private Worker/D1 gateway remains staged until live integration evidence is available.
+
+- [ ] Verify identity and webhook signatures before routing.
+- [ ] Enforce server-side role, workspace and tool permissions.
+- [ ] Validate tool arguments against versioned schemas.
+- [ ] Keep private data away from third-party models by default.
+- [ ] Persist quotas atomically and test concurrent requests.
+- [ ] Test D1 migrations, deduplication, outbox recovery and retry exhaustion.
+- [ ] Require human approval for consequential writes.
+- [ ] Publish synthetic evaluations for prompt injection, data leakage and tool correctness.
+- [ ] Verify staging provider/messaging receipts before claiming live operation.
+
 ## P0 — A transactional public demo
 
 Acceptance scenario (use fictional data only):
