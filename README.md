@@ -48,11 +48,13 @@ Public, sanitized source samples adapted from independent private projects, with
 | Project | What to review | Current scope |
 | --- | --- | --- |
 | **Transaction Lab** | [Live demo](https://alberth-portfolio-one.vercel.app/hire/demo/) · [Domain model](hire/demo/model.mjs) · [Tests](hire/tests/model.test.mjs) | Public, source-backed browser demo. Uses localStorage and synthetic data; no backend or multi-user transactions. |
+| **Alberth Medical** | [Live demo](https://alberth-portfolio-one.vercel.app/hire/medical/) · [Source](hire/medical/) | Interactive educational catalog, search and WebGL; no pharmacy or medical service. |
+| **AFH Personal Wealth** | [Live demo](https://alberth-portfolio-one.vercel.app/hire/wealth/) · [Source](hire/wealth/) | Interactive financial scenarios and local journal with fictional data; no live accounts or quotes. |
 | **Alberth ERP** | [Managed-platform prototype](https://alberth-erp-6ec0e7d5.base44.app/) · [Case study](docs/PROJECT_CASE_STUDIES.md) | Business-app prototype; authentication may limit review and source is not included here. |
-| **Alberth Workflow AI** | [Project status and evidence limits](docs/AI_WORKFLOW_CASE_STUDY.md) | Private, access-controlled prototype; live OCR, model extraction, database and email behavior are not publicly verified. |
+| **Alberth Workflow AI** | [Project status and evidence limits](docs/AI_WORKFLOW_CASE_STUDY.md) | [External prototype](https://alberth-workflow-ai.vercel.app/); source, access, live extraction and production controls remain independently unverified. |
 | **Learning Journey** | [Live library](https://farrellalberth-hue.github.io/alberth/journey/) · [Source](journey/) | Personal learning library and information architecture. |
 
-The recruiter portfolio itself is available at [alberth-portfolio-one.vercel.app/hire](https://alberth-portfolio-one.vercel.app/hire/). Transaction Lab and the engineering showcase provide public source and automated tests; external prototypes are not represented as production applications.
+The recruiter portfolio itself is available at [alberth-portfolio-one.vercel.app/hire](https://alberth-portfolio-one.vercel.app/hire/). Transaction Lab, Medical, Wealth and Learning Journey have public source here. Transaction Lab has deterministic domain tests. External prototypes are not represented as production applications.
 
 ## Engineering spotlight: Transaction Lab
 
@@ -97,6 +99,8 @@ node --check hire/demo/model.mjs
 node --test hire/tests/*.test.mjs
 ```
 
+Browser tests: see [browser regression suite](hire/tests/browser_smoke.py) and its workflow for execution status. A proposed or configured test is not a passing test.
+
 See [GitHub Actions](https://github.com/farrellalberth-hue/alberth/actions) for actual workflow results; source tests alone do not certify a deployed application.
 
 ## Source map
@@ -105,7 +109,9 @@ See [GitHub Actions](https://github.com/farrellalberth-hue/alberth/actions) for 
 | --- | --- |
 | hire/ | Recruiter-facing portfolio |
 | hire/demo/ | Browser UI and independent domain logic |
-| hire/tests/ | Automated domain and regression tests |
+| hire/tests/ | Automated domain, structural and browser regression tests |
+| hire/medical/ | Interactive educational pharmacy concept |
+| hire/wealth/ | Fictional financial analytics sandbox |
 | journey/ | Learning Journey interface |
 | learning-data/ | Learning content and datasets |
 | docs/ | Case studies and engineering evidence checklist |

@@ -1,46 +1,32 @@
-# Recruiter Edition — Implementation and Verification Status
+# Recruiter Edition — Quality Report
 
-**Review date:** 11 December 2026  
-**Scope:** \`/hire/\` recruiter portfolio and the browser-only Transaction Lab demo. This report does not certify the main creative portfolio, external ERP prototype, private AI workflow prototype or any production backend.
+**Update:** 13 December 2026
 
-## Verified in repository automation
+## Baseline evidence
 
-- GitHub Actions workflow **Recruiter Edition · Quality Checks**, run [#8](https://github.com/farrellalberth-hue/alberth/actions/runs/48609019816), completed successfully for commit \`33ef1dd\`.
-- The workflow ran JavaScript syntax checks for the recruiter app and demo modules.
-- The workflow ran \`node --test hire/tests/*.test.mjs\`, covering business rules, storage-failure behavior and page structure.
-- The workflow ran the conservative root-asset inventory. It identifies files for manual review; it does not delete them.
-- Vercel reported successful preview checks for the portfolio projects on the same pull request commit. This is not a manual browser acceptance test of the deployed page.
+[Quality Checks run #34](https://github.com/farrellalberth-hue/alberth/actions/runs/49123450455) completed with 27 of 30 tests passing and three structural failures after a portfolio redesign. This is historical evidence, not the current branch's result.
 
-## Implemented scope
+## Upgrade scope
 
-- Recruiter landing page with role lenses, project filters and direct source links.
-- Transaction Lab with deterministic browser-side order, inventory and invoice rules.
-- Defensive validation of persisted demo state.
-- Storage fallback when browser storage is denied or quota is exceeded.
-- Explicit disclosure that the demo is localStorage-only and uses synthetic data.
-- Four selected project cards with honest status labels.
-- Project case studies and an engineering audit.
+- Current Transaction Lab controller moved from inline HTML to the canonical module that CI checks.
+- Structural tests now validate all six project cards, source links, scope disclosures and the actual Transaction Lab entrypoint.
+- Obsolete hiring-lens event handlers removed; existing project filters and motion settings retained.
+- Added Chromium browser regression scenarios for project filtering, resume navigation, order validation, stock deduction, invoice idempotency, local persistence and mobile navigation.
+- README updated to include public Medical and Wealth source and their limitations.
 
-## Not verified
+## Verification
 
-- Full browser E2E behavior on the production deployment.
-- Playwright coverage across Chromium, Firefox and WebKit.
-- Lighthouse performance, accessibility, SEO or best-practice scores.
-- Manual keyboard-only and screen-reader testing.
-- Backend API, PostgreSQL persistence, authentication, authorization or multi-tenant isolation.
-- Real OCR, live LLM extraction, email delivery or background processing in Alberth Workflow AI.
-- Production security, load, backup, restore or disaster-recovery readiness.
-- External Base44 and access-controlled Vercel prototypes.
+- [Deterministic CI and browser workflow runs](https://github.com/farrellalberth-hue/alberth/actions) are the authoritative result.
+- Browser tests target a locally served build with external resources blocked. They do not verify production deployment, third-party APIs, accessibility compliance or cross-browser support.
+- Run deterministic checks using Node.js 22: `node --test hire/tests/*.test.mjs`.
+- Run browser checks with Python 3.12, `pip install playwright==1.56.0`, `python -m playwright install chromium`, a local HTTP server and `python hire/tests/browser_smoke.py`.
 
-## Remaining priority fixes
+## Open release gates
 
-1. Add Playwright E2E tests against the served recruiter site and demo.
-2. Run real accessibility and Lighthouse audits; publish measured results with URL and date.
-3. Publish source-backed backend work with migrations, transactional business rules and integration tests.
-4. Verify authentication, authorization, tenant isolation, upload security and server-side secret handling.
-5. Make the AI workflow prototype reviewer-accessible using synthetic data and publish its source, evaluation and security evidence.
-6. Map all dynamic and external references before deleting any legacy root CSS or JavaScript assets.
+1. Public server-side API, PostgreSQL migrations, atomic transactions, concurrent stock tests and authentication / authorization.
+2. Source-backed AI workflow with synthetic invoices, server-side secrets, model evaluation, approvals and failure handling.
+3. Actual Lighthouse, keyboard-only, screen-reader and Firefox/WebKit tests.
+4. Production security, deployment monitoring, backup/restore and rollback validation.
+5. Full repository and commit-history secret scan before publishing private code.
 
-## Evidence policy
-
-A successful CI run verifies only the commands configured in that workflow. It does not certify production readiness, security, accessibility, or the correctness of external projects. No client outcomes, fabricated metrics, certifications or production guarantees are claimed.
+No production-readiness or senior-level experience claims are made. The public transaction demo uses synthetic browser-local state.
