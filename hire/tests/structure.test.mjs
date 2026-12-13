@@ -76,7 +76,8 @@ test('AI project remains evidence-qualified and links to its case study', () => 
   assert.match(html, /live AI extraction is not independently verified/);
   assert.match(html, /docs\/AI_WORKFLOW_CASE_STUDY\.md/);
   assert.ok(existsSync(resolve(root, '../docs/AI_WORKFLOW_CASE_STUDY.md')));
-  const workflowCard = [...html.matchAll(/<article class="project[^\"]*" data-kind="([^\"]+)">([\\s\\S]*?)<\\/article>/g)].find(card => card[2].includes('<h3>Alberth Workflow AI</h3>'));
-  assert.ok(workflowCard, 'missing AI workflow project card');
-  assert.doesNotMatch(workflowCard[2], /React|Next\\.js|TypeScript/);
+  const workflowStart = html.indexOf('<h3>Alberth Workflow AI</h3>');
+  const workflowEnd = html.indexOf('</article>', workflowStart);
+  assert.ok(workflowStart >= 0 && workflowEnd > workflowStart, 'missing AI workflow project card');
+  assert.doesNotMatch(html.slice(workflowStart, workflowEnd), /React|Next\.js|TypeScript/);
 });
