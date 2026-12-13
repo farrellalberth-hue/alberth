@@ -36,12 +36,15 @@ class PortfolioSmoke(unittest.TestCase):
     def test_portfolio_filter_and_project_links(self):
         p = self.page
         p.goto(BASE + "/hire/")
-        expect(p.locator("article.project")).to_have_count(7)
+        expect(p.locator("article.project")).to_have_count(8)
         p.locator('[data-filter="ai"]').click()
-        expect(p.locator("article.project:visible")).to_have_count(2)
-        expect(p.locator("article.project:visible h3")).to_have_text(["ALBERTH.AI", "Alberth Workflow AI"])
+        expect(p.locator("article.project:visible")).to_have_count(3)
+        expect(p.locator("article.project:visible h3")).to_have_text(["ALBERTH.AI", "ALBERTH CAREER AI — CV Checker", "Alberth Workflow AI"])
+        cv_card = p.locator("article.project").filter(has_text="ALBERTH CAREER AI — CV Checker")
+        expect(cv_card).to_contain_text("12 MB")
+        expect(cv_card.locator('a[href="https://alberth-career-ai-f6d2924e.base44.app"]').first).to_be_visible()
         p.locator('[data-filter="all"]').click()
-        expect(p.locator("article.project:visible")).to_have_count(7)
+        expect(p.locator("article.project:visible")).to_have_count(8)
         expect(p.locator('a[href="resume/"]')).to_be_visible()
 
     def test_transaction_validation_persistence_and_invoice_idempotency(self):
