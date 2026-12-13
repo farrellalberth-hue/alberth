@@ -6,6 +6,8 @@ This portfolio distinguishes source-backed implementation, sanitized public samp
 
 ## Flagship 1 — Alberth ERP
 
+**New engineering evidence:** [Standalone PostgreSQL inventory lab](../engineering/erp-postgres/) implements stock receipts/sales, restricted database execution, tenant-scoped keys, durable idempotency and a real database integration suite. It is separate from the original managed-platform application. See the CI workflow for execution evidence; authenticated API, Supabase integration and production deployment remain pending.
+
 **Role:** Full-stack business application / ERP engineering  
 **Current status:** managed-platform prototype; public backend source and transactional behavior are not yet independently reviewable.
 
