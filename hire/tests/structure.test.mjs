@@ -60,6 +60,7 @@ test('AI project remains evidence-qualified and links to its case study', () => 
   const html = read('index.html');
   assert.match(html, /AI workflow automation/i);
   assert.match(html, /live AI extraction is not independently verified/);
+  assert.match(html, /docs\/AI_WORKFLOW_CASE_STUDY\.md/);
   assert.ok(existsSync(resolve(root, '../docs/AI_WORKFLOW_CASE_STUDY.md')));
   assert.doesNotMatch(html, /React|Next\.js|TypeScript/);
 });
