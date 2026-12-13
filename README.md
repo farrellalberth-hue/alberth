@@ -33,6 +33,15 @@ I am an independent student developer based in Medan, Indonesia, with an interes
 | Inspect engineering evidence | [Domain logic](hire/demo/model.mjs) · [Automated tests](hire/tests/model.test.mjs) · [CI runs](https://github.com/farrellalberth-hue/alberth/actions) |
 | Understand project scope | [Case studies](docs/PROJECT_CASE_STUDIES.md) · [Quality report](hire/QUALITY_REPORT.md) |
 
+## Security and contribution
+
+- [Security policy and vulnerability disclosure](SECURITY.md)
+- [Repository security controls and limitations](docs/SECURITY_POSTURE.md)
+- [Contribution and pull request standards](CONTRIBUTING.md)
+- [Secret Scan and CodeQL workflow results](https://github.com/farrellalberth-hue/alberth/actions)
+
+External GitHub Actions are pinned to immutable commit SHAs. Dependabot proposes weekly workflow dependency updates. Automated scans reduce risk; they do not certify the repository or its external services as vulnerability-free.
+
 ## Engineering showcase — inspect the code
 
 Public, sanitized source samples adapted from independent private projects, with reproducible offline tests. Original operational repositories remain private.
