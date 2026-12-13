@@ -6,7 +6,7 @@ import re
 import sys
 
 WORKFLOWS = Path(".github/workflows")
-USES = re.compile(r"^\s*uses:\s*([^\s#]+)", re.MULTILINE)
+USES = re.compile(r"^[ \t]*(?:-[ \t]*)?uses:[ \t]*([^\s#]+)", re.MULTILINE)
 IMMUTABLE_SHA = re.compile(r"^[^@]+@[0-9a-f]{40}$")
 
 
