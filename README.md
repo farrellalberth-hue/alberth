@@ -68,7 +68,7 @@ Public, sanitized source samples adapted from independent private projects, with
 | **05 · Market Analytics** | [Source and tests](engineering/market-analytics/) | Synthetic EMA, RSI and ATR calculations; no live market feed or trading execution. |
 | **06 · Alberth Workflow AI** | [Project status and evidence limits](docs/AI_WORKFLOW_CASE_STUDY.md) | Separate invoice/document workflow prototype; live OCR, extraction, database and email are not independently verified. |
 | **Additional · Alberth Medical** | [Live demo](https://alberth-portfolio-one.vercel.app/hire/medical/) · [Source](hire/medical/) | Interactive educational OTC catalog concept; not a pharmacy or diagnosis service. |
-| **Additional · AFH Personal Wealth** | [Live demo](https://alberth-portfolio-one.vercel.app/hire/wealth/) · [Source](hire/wealth/) | Financial analytics sandbox using fictional data; no live account connections. |
+| **Additional · Family Wealth Dashboard — Soupah Concept** | [Live demo](https://alberth-portfolio-one.vercel.app/hire/wealth/) · [Source](hire/wealth/) | Independent family-office UX concept; fictional data and local-only CSV preview, no live account connections. |
 | **Additional · Learning Journey** | [Live library](https://farrellalberth-hue.github.io/alberth/journey/) · [Source](journey/) | Personal learning library and information architecture, not a formal credential. |
 
 The recruiter portfolio itself is available at [alberth-portfolio-one.vercel.app/hire](https://alberth-portfolio-one.vercel.app/hire/). Transaction Lab, Medical, Wealth and Learning Journey have public source here. Transaction Lab has deterministic domain tests. External prototypes are not represented as production applications.
