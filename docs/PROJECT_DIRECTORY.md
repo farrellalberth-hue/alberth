@@ -39,7 +39,7 @@ A categorized index of independent projects. **Source** means inspectable code i
 | --- | --- | --- |
 | Accounting Engine | [Source and tests](../engineering/accounting/) | Sanitized sample |
 | Market Analytics | [Source and tests](../engineering/market-analytics/) | Synthetic-data sample |
-| AFH Personal Wealth | [Demo](https://alberth-portfolio-one.vercel.app/hire/wealth/) · [Source](../hire/wealth/) | Fictional data only |
+| Family Wealth Dashboard — Soupah Concept | [Demo](https://alberth-portfolio-one.vercel.app/hire/wealth/) · [Source](../hire/wealth/) | Independent product-design concept; fictional data and local CSV preview only |
 | Alberth Medical | [Demo](https://alberth-portfolio-one.vercel.app/hire/medical/) · [Source](../hire/medical/) | Educational concept |
 | Learning Journey | [Library](https://farrellalberth-hue.github.io/alberth/journey/) · [Source](../journey/) | Learning resource |
 
