@@ -2,9 +2,9 @@
 
 # Alberth Farrell Hartimin
 
-**Web Developer · Frontend Development · AI Automation**
+**Web Developer · UI/UX & Frontend · AI Builder**
 
-Building interactive web experiences, business applications, and practical software workflows.
+Building interactive web experiences, AI-powered prototypes, and practical business software.
 
 [![Portfolio](https://img.shields.io/badge/Portfolio-Explore_projects-2563EB?style=for-the-badge)](https://alberth-portfolio-one.vercel.app/hire/)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge)](https://www.linkedin.com/in/alberth-farrell-02aa16364/)
@@ -22,10 +22,12 @@ Building interactive web experiences, business applications, and practical softw
 
 I am an independent student developer based in Medan, Indonesia, with an interest in frontend development, AI-assisted engineering and business software. My experience as Vice General Manager at Brotherhood Cafe & Lounge informs my approach to operational problems such as inventory, sales and reporting.
 
-## Start here
+## Start here — recruiter quick links
 
 | Review goal | Where to start |
 | --- | --- |
+| Explore creative web design | [ALBERTH STUDIO](https://alberth-studio.vercel.app/) · [Creative project directory](docs/PROJECT_DIRECTORY.md) |
+| Explore AI career tooling | [ALBERTH CAREER AI prototype](https://alberth-career-ai-f6d2924e.base44.app/) |
 | See the portfolio | [Recruiter edition](https://alberth-portfolio-one.vercel.app/hire/) |
 | Explore AI sales intelligence | [ALBERTH.AI live prototype](https://alberth-ai-sales.base44.app/) · [Project notes](docs/ALBERTH_AI_CASE_STUDY.md) |
 | Explore flagship ERP | [Alberth ERP prototype](https://alberth-erp-6ec0e7d5.base44.app/) · [Engineering plan](docs/ALBERTH_ERP_ENGINEERING_PLAN.md) |
@@ -71,31 +73,13 @@ Public, sanitized source samples adapted from independent private projects, with
 
 The recruiter portfolio itself is available at [alberth-portfolio-one.vercel.app/hire](https://alberth-portfolio-one.vercel.app/hire/). Transaction Lab, Medical, Wealth and Learning Journey have public source here. Transaction Lab has deterministic domain tests. External prototypes are not represented as production applications.
 
-## Additional project catalog
+## Explore the complete portfolio
 
-Independent projects and creative experiments identified across my development platforms. Entries below are portfolio references, not claims that the complete source code is available in this repository or that the deployments have passed production testing.
+[**Project directory — AI, business systems, frontend, creative experiments and analytics**](docs/PROJECT_DIRECTORY.md)
 
-| Project | Platform / evidence |
-| --- | --- |
-| ALBERTH CAREER AI | [Base44 application](https://alberth-career-ai-f6d2924e.base44.app/) — career tooling prototype |
-| ALBERTH.AI | [Base44 application](https://alberth-ai-sales.base44.app/) · [Case study](docs/ALBERTH_AI_CASE_STUDY.md) |
-| ALBERTH STUDIO | Vercel project — creative studio website |
-| ALBERTH — Architectural Experiences | Base44 project — creative web experience |
-| Berth Porto | Base44 project — portfolio |
-| Alberth Portfolio | [Recruiter portfolio](https://alberth-portfolio-one.vercel.app/hire/) |
-| Viel Personal Website | Vercel project |
-| Alberth Workflow Studio | Vercel project |
-| Alberth Business Workflow AI | Vercel project |
-| Alberth ERP Showcase | Vercel project |
-| Alberth Experiment | Vercel project |
-| Noctis Cosmic Observatory | Vercel project — creative experiment |
-| Fizzverse Coca Sprite | Vercel project — independent concept, not a claim of brand affiliation |
-| Poplab Soda Orbit | Vercel project — creative experiment |
-| Alberth Fieldnotes Experiment 26 | Vercel project |
-| Kalimantan Is Burning | Vercel project |
-| Viel Interactive Experience | Vercel project |
+Selected creative work: [ALBERTH STUDIO](https://alberth-studio.vercel.app/) · [Noctis Cosmic Observatory](https://noctis-cosmic-observatory.vercel.app/) · [Viel Interactive Experience](https://viel-interactive-experience.vercel.app/).
 
-Project names and platform presence were inventoried in December 2026. Full source migration, live URL verification for unlinked entries, and individual technical reviews remain pending. Private operational and personal repositories are intentionally excluded from this public catalog.
+The directory distinguishes source-backed work, external prototypes and deployment references. Deployment metadata is not proof of functional or production readiness.
 
 ## Engineering spotlight: Transaction Lab
 
