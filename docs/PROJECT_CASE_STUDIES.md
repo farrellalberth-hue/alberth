@@ -74,9 +74,9 @@ OCR, live model extraction, database persistence, background processing, email d
 [Live demo](https://alberth-portfolio-one.vercel.app/hire/medical/) · [Public source](../hire/medical/)  
 Interactive educational OTC product catalog concept. Not a licensed pharmacy or diagnosis service.
 
-### AFH Personal Wealth
+### Family Wealth Dashboard — Soupah Concept
 [Live demo](https://alberth-portfolio-one.vercel.app/hire/wealth/) · [Public source](../hire/wealth/)  
-Financial analytics sandbox with fictional data; no live brokerage or exchange account connection.
+An independent family-office product-design concept adapted from the AFH Personal Wealth sandbox. Five views cover consolidated net worth, multi-asset holdings, ownership entities, scenario modelling, and statement review. The interface uses fictional sample data and a browser-local CSV preview; it has no live bank, custodian, brokerage, AI extraction or account integrations. This is an independent portfolio concept and is not affiliated with Soupah.
 
 ### Learning Journey
 [Live library](https://farrellalberth-hue.github.io/alberth/journey/) · [Source](../journey/)  
