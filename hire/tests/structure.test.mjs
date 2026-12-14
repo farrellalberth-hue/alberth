@@ -17,7 +17,7 @@ test('recruiter entry point exposes current projects and reviewable evidence', (
   assert.match(html, /id="result-count" aria-live="polite"/);
   const cards = [...html.matchAll(/<article class="project[^"]*" data-kind="([^"]+)">([\s\S]*?)<\/article>/g)];
   const names = cards.map(card => card[2].match(/<h3>([^<]+)<\/h3>/)?.[1]);
-  assert.deepEqual(names, ['Transaction Lab', 'ALBERTH.AI', 'ALBERTH CAREER AI — CV Checker', 'Alberth Medical', 'Alberth ERP', 'Alberth Workflow AI', 'AFH Personal Wealth', 'Learning Journey']);
+  assert.deepEqual(names, ['Transaction Lab', 'ALBERTH.AI', 'ALBERTH CAREER AI — CV Checker', 'Alberth Medical', 'Alberth ERP', 'Alberth Workflow AI', 'Family Wealth Dashboard — Soupah Concept', 'Learning Journey']);
   assert.equal(cards.length, 8);
   assert.equal(cards.filter(card => card[1] === 'ai').length, 3);
   assert.match(html, /8 PROJECTS/);
@@ -36,6 +36,12 @@ test('recruiter entry point exposes current projects and reviewable evidence', (
   assert.match(cards[4][2], /Authentication currently limits public module review/);
   assert.match(cards[5][2], /live AI extraction is not independently verified/);
   assert.match(cards[6][2], /fictional data/);
+  const wealth = read('wealth/index.html');
+  assert.match(wealth, /Family Wealth Dashboard — Soupah Concept/);
+  assert.match(wealth, /Northstar Family Trust/);
+  assert.match(wealth, /sw-statement-file/);
+  assert.match(wealth, /local-only preview/i);
+  assert.match(wealth, /Not affiliated with Soupah/);
   assert.match(cards[7][2], /PUBLIC LIBRARY/);
   assert.ok(existsSync(resolve(root, '../docs/ALBERTH_CAREER_AI_CASE_STUDY.md')));
   assert.ok(existsSync(resolve(root, '../docs/ALBERTH_AI_CASE_STUDY.md')));
