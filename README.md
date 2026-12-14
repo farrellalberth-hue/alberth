@@ -71,6 +71,32 @@ Public, sanitized source samples adapted from independent private projects, with
 
 The recruiter portfolio itself is available at [alberth-portfolio-one.vercel.app/hire](https://alberth-portfolio-one.vercel.app/hire/). Transaction Lab, Medical, Wealth and Learning Journey have public source here. Transaction Lab has deterministic domain tests. External prototypes are not represented as production applications.
 
+## Additional project catalog
+
+Independent projects and creative experiments identified across my development platforms. Entries below are portfolio references, not claims that the complete source code is available in this repository or that the deployments have passed production testing.
+
+| Project | Platform / evidence |
+| --- | --- |
+| ALBERTH CAREER AI | [Base44 application](https://alberth-career-ai-f6d2924e.base44.app/) — career tooling prototype |
+| ALBERTH.AI | [Base44 application](https://alberth-ai-sales.base44.app/) · [Case study](docs/ALBERTH_AI_CASE_STUDY.md) |
+| ALBERTH STUDIO | Vercel project — creative studio website |
+| ALBERTH — Architectural Experiences | Base44 project — creative web experience |
+| Berth Porto | Base44 project — portfolio |
+| Alberth Portfolio | [Recruiter portfolio](https://alberth-portfolio-one.vercel.app/hire/) |
+| Viel Personal Website | Vercel project |
+| Alberth Workflow Studio | Vercel project |
+| Alberth Business Workflow AI | Vercel project |
+| Alberth ERP Showcase | Vercel project |
+| Alberth Experiment | Vercel project |
+| Noctis Cosmic Observatory | Vercel project — creative experiment |
+| Fizzverse Coca Sprite | Vercel project — independent concept, not a claim of brand affiliation |
+| Poplab Soda Orbit | Vercel project — creative experiment |
+| Alberth Fieldnotes Experiment 26 | Vercel project |
+| Kalimantan Is Burning | Vercel project |
+| Viel Interactive Experience | Vercel project |
+
+Project names and platform presence were inventoried in December 2026. Full source migration, live URL verification for unlinked entries, and individual technical reviews remain pending. Private operational and personal repositories are intentionally excluded from this public catalog.
+
 ## Engineering spotlight: Transaction Lab
 
 A fictional sales workflow demonstrates deterministic domain rules, validation and reproducible tests.
