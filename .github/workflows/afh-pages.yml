@@ -44,6 +44,7 @@ on:
       - 'library/**'
       - 'deploy-static.py'
       - 'hire/**'
+      - 'hire-v2/**'
   schedule:
     - cron: '15 */12 * * *'
   workflow_dispatch:
