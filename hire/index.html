@@ -52,7 +52,67 @@
 </style>
 
 <style id="automation-redesign">#projects .project.automation-compact{grid-column:auto;display:flex;flex-direction:column;gap:0;background:#f8f4ef;border:1px solid #e1d7d1;padding:14px;border-radius:24px;overflow:hidden;--card:#f8f4ef}#projects .project.automation-compact[hidden]{display:none!important}.automation-cover{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:235px;padding:23px;overflow:hidden;border-radius:15px;background:radial-gradient(ellipse at 85% 40%,#7f161f 0%,#400b12 45%,#170d12 100%);color:#fff!important;text-decoration:none!important}.automation-cover:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #e75c6466;border-radius:50%;right:-48px;top:-65px;box-shadow:0 0 0 32px #f5686810,0 0 0 70px #f5686808;pointer-events:none}.automation-kicker,.automation-cover-foot{position:relative;z-index:1;font:700 10px monospace;letter-spacing:.12em;color:#ffb7ad}.automation-cover strong{position:relative;z-index:1;font-size:clamp(30px,3vw,44px);line-height:.95;letter-spacing:-.06em;color:#fff}.automation-cover strong span{color:#ff746b}.automation-symbol{position:absolute;right:16%;top:35%;width:95px;height:95px;border:1px solid #ff989777;border-radius:50%;box-shadow:0 0 50px #ff343a45}.automation-symbol i{position:absolute;width:10px;height:10px;border-radius:50%;background:#ff7d73;box-shadow:0 0 15px #ff807a}.automation-symbol i:nth-child(1){left:43px;top:43px;width:14px;height:14px;background:#fff}.automation-symbol i:nth-child(2){left:-5px;top:43px}.automation-symbol i:nth-child(3){right:-5px;top:43px}.automation-symbol i:nth-child(4){left:43px;top:-5px}.automation-symbol i:nth-child(5){left:43px;bottom:-5px}.automation-summary{display:flex;flex-direction:column;gap:12px;padding:17px 5px 5px}.automation-summary h3{margin:0;font-size:clamp(25px,2.5vw,34px);letter-spacing:-.05em}.automation-summary p{margin:0;color:#554b4c;line-height:1.65;font-size:13px}.automation-summary .project-stack{margin:0}.automation-summary .project-footer{margin:3px 0 0}.automation-summary .project-footer a{background:#22181b;color:#fff;border-radius:9px}.automation-summary small{color:#756a6c;font-size:11px}@media(max-width:600px){.automation-cover{min-height:215px}.automation-symbol{right:12%;opacity:.65}}</style>
-</head>
+<style id="project-motion-3d">
+/* Per-project interactive motion objects; visuals remain decorative and accessible. */
+#projects .project{position:relative;isolation:isolate;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
+#projects .project:hover{transform:translateY(-7px);box-shadow:0 24px 48px #1b10272a}
+#projects .project .project-visual,#projects .project .wallet-cover,#projects .project .automation-cover{position:relative;overflow:hidden;isolation:isolate}
+#projects .project .motion-stage{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2;perspective:650px}
+#projects .project .motion-object{position:absolute;right:11%;top:18%;width:clamp(65px,10vw,135px);height:clamp(65px,10vw,135px);transform-style:preserve-3d;filter:drop-shadow(0 18px 22px #12082044);animation:motion-bob 5s ease-in-out infinite}
+#projects .project .motion-object:before,#projects .project .motion-object:after{content:"";position:absolute;inset:12%;border-radius:25%;border:2px solid var(--motion-accent,#ff7a70);background:linear-gradient(135deg,#ffffff80,#ffffff0b 48%,#00000022);box-shadow:inset 0 0 30px #ffffff44,0 0 30px var(--motion-glow,#ff6e6240);transform:rotateX(58deg) rotateZ(42deg)}
+#projects .project .motion-object:after{inset:25%;transform:translateZ(42px) rotateX(58deg) rotateZ(42deg);border-radius:50%;background:var(--motion-glow,#ff6e6240)}
+#projects .project .motion-ring{position:absolute;right:6%;top:8%;width:clamp(105px,16vw,225px);aspect-ratio:1;border:1px solid var(--motion-accent,#ff8a83);border-radius:50%;opacity:.65;transform:rotateX(64deg) rotateZ(-25deg);animation:motion-spin 13s linear infinite}
+#projects .project .motion-ring.second{right:9%;top:12%;width:clamp(85px,14vw,190px);animation-direction:reverse;animation-duration:18s;opacity:.35}
+#projects .project .motion-spark{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--motion-accent,#ff8a83);box-shadow:0 0 14px var(--motion-accent,#ff8a83);animation:motion-spark 3.5s ease-in-out infinite}
+#projects .project .motion-spark.s1{right:9%;top:16%}#projects .project .motion-spark.s2{right:33%;top:49%;animation-delay:1.1s}#projects .project .motion-spark.s3{right:19%;top:76%;animation-delay:2.2s}
+#projects .project[data-kind=ai]{--motion-accent:#ff7d75;--motion-glow:#f13c5b55}
+#projects .project[data-kind=software]{--motion-accent:#8cf1e3;--motion-glow:#58b9ed55}
+#projects .project[data-kind=design]{--motion-accent:#f8d6ff;--motion-glow:#ae7afa55}
+#projects .project[data-kind=research]{--motion-accent:#ffd37a;--motion-glow:#d8a85255}
+#projects .project.automation-compact{--motion-accent:#ffb1a4;--motion-glow:#ed555855}
+#projects .project .motion-stage{opacity:.78;transition:opacity .3s}
+#projects .project:hover .motion-stage{opacity:1}
+#projects .project .motion-stage~*{position:relative}
+#projects .project .motion-stage .motion-object{animation-delay:var(--motion-delay,0s)}
+#projects .project:nth-child(3n) .motion-object:before{border-radius:50%;transform:rotateX(65deg) rotateY(28deg)}
+#projects .project:nth-child(4n) .motion-object:before{border-radius:8%;transform:rotateX(48deg) rotateZ(36deg)}
+#projects .project:nth-child(5n) .motion-object:after{border-radius:8%;transform:translateZ(52px) rotateY(42deg)}
+#projects .project .motion-stage{mix-blend-mode:screen}
+#projects .project .motion-stage{mask-image:linear-gradient(to right,transparent 0%,#000 50%)}
+#projects .project .motion-stage{contain:layout paint}
+#projects .project .motion-stage{transform:translateZ(0)}
+#projects .project .motion-stage .motion-object{will-change:transform}
+#projects .project .motion-stage .motion-ring{will-change:transform}
+#projects .project .motion-stage{user-select:none}
+#projects .project .motion-stage{touch-action:pan-y}
+#projects .project .motion-stage{backface-visibility:hidden}
+#projects .project .motion-stage{border-radius:inherit}
+#projects .project .motion-stage{color:var(--motion-accent)}
+#projects .project .motion-stage{--motion-delay:-1s}
+#projects .project .motion-stage .motion-object{right:12%}
+#projects .project .motion-stage .motion-ring{right:7%}
+#projects .project .motion-stage .motion-ring.second{right:11%}
+#projects .project .motion-stage .motion-object{top:24%}
+#projects .project .motion-stage .motion-spark.s2{top:57%}
+#projects .project .motion-stage .motion-spark.s3{top:81%}
+#projects .project .motion-stage .motion-ring{top:16%}
+#projects .project .motion-stage .motion-ring.second{top:21%}
+#projects .project .motion-stage .motion-spark.s1{top:20%}
+#projects .project .motion-stage .motion-spark{opacity:.85}
+#projects .project .motion-stage .motion-object:before{backdrop-filter:blur(2px)}
+#projects .project .motion-stage .motion-object:after{backdrop-filter:blur(3px)}
+#projects .project .motion-stage .motion-ring{box-shadow:0 0 18px var(--motion-glow)}
+#projects .project .motion-stage .motion-ring.second{border-style:dashed}
+#projects .project .motion-stage .motion-object{animation-duration:6.2s}
+#projects .project:nth-child(even) .motion-object{animation-duration:7.4s;animation-direction:reverse}
+#projects .project .motion-stage .motion-ring{animation-duration:16s}
+#projects .project .motion-stage .motion-ring.second{animation-duration:22s}
+@keyframes motion-bob{0%,100%{transform:translateY(0) rotateY(-12deg) rotateZ(-10deg)}50%{transform:translateY(-18px) rotateY(24deg) rotateZ(13deg)}}
+@keyframes motion-spin{to{transform:rotateX(64deg) rotateZ(335deg)}}
+@keyframes motion-spark{0%,100%{opacity:.2;transform:scale(.55)}50%{opacity:1;transform:scale(1.5)}}
+@media(max-width:700px){#projects .project .motion-stage{opacity:.58}#projects .project .motion-object{width:74px;height:74px;right:7%}#projects .project .motion-ring{width:125px;right:4%}}
+@media(prefers-reduced-motion:reduce){#projects .project,#projects .project .motion-object,#projects .project .motion-ring,#projects .project .motion-spark{animation:none!important;transition:none!important}#projects .project:hover{transform:none}}
+</style></head>
 <body>
   <a href="#main" class="skip">Skip to portfolio</a>
   <div class="scroll-meter" aria-hidden="true"></div><div class="site">
@@ -149,5 +209,5 @@
     </main>
     <footer><span>ALBERTH FARRELL HARTIMIN © 2026</span><span>WEB DEVELOPMENT · AI AUTOMATION</span><a href="#main">BACK TO TOP ↑</a></footer>
   </div>
-</body>
+<script id="project-motion-script">(function(){const init=()=>{document.querySelectorAll('#projects article.project').forEach((card,i)=>{const visual=card.querySelector('.project-visual,.wallet-cover,.automation-cover');if(!visual||visual.querySelector('.motion-stage'))return;const stage=document.createElement('span');stage.className='motion-stage';stage.setAttribute('aria-hidden','true');stage.innerHTML='<span class="motion-ring"></span><span class="motion-ring second"></span><span class="motion-object"></span><span class="motion-spark s1"></span><span class="motion-spark s2"></span><span class="motion-spark s3"></span>';stage.style.setProperty('--motion-delay',(-i*.47)+'s');visual.appendChild(stage);});};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();})();</script></body>
 </html>
