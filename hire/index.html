@@ -131,8 +131,20 @@
 @media(max-width:1050px){.showcase-kinetic{right:0;opacity:.43;top:10px}.connect-kinetic{left:50%;opacity:.26}}
 @media(max-width:700px){.showcase-kinetic{position:relative;width:240px;height:240px;right:auto;top:auto;margin:-5px auto 14px;opacity:1}.kinetic-cube{width:110px;height:110px}.cube-face.front{transform:translateZ(55px)}.cube-face.back{transform:rotateY(180deg) translateZ(55px)}.cube-face.right{transform:rotateY(90deg) translateZ(55px)}.cube-face.left{transform:rotateY(-90deg) translateZ(55px)}.cube-face.top{transform:rotateX(90deg) translateZ(55px)}.cube-face.bottom{transform:rotateX(-90deg) translateZ(55px)}.kinetic-caption{font-size:8px}#instagram .connect-kinetic{left:50%;top:46%;opacity:.18}}
 @media(prefers-reduced-motion:reduce){.showcase-kinetic *, .connect-kinetic *{animation:none!important}}
+</style><style id="intro-cinematic-css">
+#hire-intro{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;overflow:hidden;background:#110d13;color:#fff;pointer-events:none;animation:intro-dismiss .48s cubic-bezier(.65,0,.2,1) 1.55s both}
+#hire-intro .intro-panel{position:absolute;inset:0;background:linear-gradient(115deg,#160d13,#2e0e19 52%,#110c15);clip-path:inset(0 0 0 0);animation:intro-split 0.55s cubic-bezier(.72,0,.2,1) 1.15s both}
+#hire-intro .intro-ambient{position:absolute;width:65vmax;height:65vmax;border-radius:50%;background:radial-gradient(circle,#f44c5352,transparent 65%);filter:blur(40px);transform:scale(.5);animation:intro-bloom 1.2s ease-out both}
+#hire-intro .intro-content{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:13px;animation:intro-content-out .35s ease-in 1.13s both}
+#hire-intro .intro-mark{font:900 clamp(95px,18vw,240px)/.85 Arial,sans-serif;letter-spacing:-.13em;transform:translateY(24px) scale(.88);opacity:0;animation:intro-mark-in .65s cubic-bezier(.2,.9,.2,1) .08s forwards}
+#hire-intro .intro-mark span{color:#dafa83}
+#hire-intro .intro-line{width:0;height:2px;background:linear-gradient(90deg,#e64b58,#f5a1ac,#dafa83);animation:intro-line .65s ease-out .3s forwards}
+#hire-intro .intro-sub{font:700 clamp(10px,1.2vw,14px)/1.5 monospace;letter-spacing:.28em;color:#eadde1;opacity:0;transform:translateY(12px);animation:intro-sub .55s ease-out .42s forwards}
+#hire-intro .intro-corner{position:absolute;bottom:35px;left:40px;font:11px monospace;letter-spacing:.16em;color:#a9959b;animation:intro-content-out .25s ease-in 1.1s both}
+@keyframes intro-mark-in{to{opacity:1;transform:translateY(0) scale(1)}}@keyframes intro-line{to{width:min(360px,64vw)}}@keyframes intro-sub{to{opacity:1;transform:translateY(0)}}@keyframes intro-bloom{to{transform:scale(1.2)}}@keyframes intro-content-out{to{opacity:0;transform:translateY(-25px)}}@keyframes intro-split{to{clip-path:inset(0 0 100% 0)}}@keyframes intro-dismiss{0%,95%{visibility:visible;opacity:1}100%{visibility:hidden;opacity:0}}
+@media(prefers-reduced-motion:reduce){#hire-intro{display:none}}
 </style></head>
-<body>
+<body><div id="hire-intro" aria-hidden="true"><div class="intro-panel"></div><div class="intro-ambient"></div><div class="intro-content"><div class="intro-mark">A<span>.</span></div><div class="intro-line"></div><div class="intro-sub">ALBERTH / DIGITAL PLAYGROUND</div></div><div class="intro-corner">DESIGN · BUILD · EXPLORE</div></div>
   <a href="#main" class="skip">Skip to portfolio</a>
   <div class="scroll-meter" aria-hidden="true"></div><div class="site">
     <header class="site-header">
