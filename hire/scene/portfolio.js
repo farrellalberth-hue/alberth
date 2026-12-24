@@ -80,7 +80,7 @@ new ResizeObserver(()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(cosmos,
 const names=['Cortex','Andromeda','Genome','Oracle','Singularity'];
 const universe=$('#universe'),viewer=$('#theater');
 const state={mode:0,spin:false,motion:!reduced.matches,explode:false,zoom:1,reset:0,born:0,tour:0,rate:1,focus:false,keys:[],active:0};
-let api,mode=0,filmTime=0,first=true,prior,automatic=!reduced.matches;
+let api,mode=0,filmTime=0,prior,automatic=!reduced.matches;
 const withIcons=(btn,on,label,offLabel)=>{
  const name=on?label:offLabel;
  btn.setAttribute('aria-label',name);btn.title=name;
@@ -177,6 +177,7 @@ async function init(){
   if(automatic&&!state.focus){state.rate=1.38;state.tour=1}
   api=startSpace(universe,state,data,tick,()=>{if(state.focus&&state.tour===1)changeMotion();else if(!state.focus&&automatic)setMode(0)});
   if(state.focus)api.seek(filmTime);
+  watchMap(data);
   sync();
  }catch(e){
   universe.classList.add('offline');
@@ -185,4 +186,174 @@ async function init(){
   console.warn(e);
  }
 }
-sync();init();
+sync();
+
+// Keep case studies and outgoing links in the HTML so they remain crawlable.
+const projects=$$('.project');
+const filters=$$('[data-filter]');
+function showSet(value){
+ let count=0;
+ projects.forEach(p=>{
+  const hit=value==='all'||(value==='featured'?p.classList.contains('large'):p.dataset.type.split(' ').includes(value));
+  p.hidden=!hit;if(hit)count++;
+ });
+ for(const b of filters)b.setAttribute('aria-pressed',b.dataset.filter===value);
+ $('.ai-link').hidden=value!=='ai';
+ $('#projects-title').innerHTML=({featured:'Selected work',web:'Web apps',ai:'AI projects',design:'UI/UX design',all:'All projects'})[value]+'<span>.</span>';
+ $('#result-count').textContent=count+' projects shown'+(value==='ai'?', plus VIEL in the spotlight':'');
+ $('#browse').innerHTML=(value==='all'?'Back to featured':'View all 11 projects')+icon('down');
+ $('#browse').dataset.next=value==='all'?'featured':'all';
+}
+filters.forEach(b=>b.onclick=()=>showSet(b.dataset.filter));
+$('#browse').onclick=e=>{
+ const more=e.currentTarget.dataset.next==='all',fromFeatured=$('[data-filter=featured]').getAttribute('aria-pressed')==='true';
+ showSet(more?'all':'featured');
+ const dest=more&&fromFeatured?$('.project.row'):$('#projects');
+ dest.scrollIntoView({block:'start'});
+ $(more&&fromFeatured?'h3 a':'.filter button',dest).focus({preventScroll:true});
+};
+function restoreLink(){
+ const target=document.getElementById(location.hash.slice(1))?.closest('.project');
+ if(target){if(target.hidden)showSet('all');target.scrollIntoView({block:'center',behavior:'instant'})}
+}
+showSet('featured');restoreLink();addEventListener('hashchange',restoreLink);
+for(const p of projects){
+ const panel=$('.case',p);
+ $('.details',p).onclick=()=>panel.showModal();
+ $('.dismiss',p).onclick=()=>panel.close();
+ panel.onclick=e=>{
+  if(e.target!==panel)return;
+  const r=panel.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)panel.close();
+ };
+}
+for(const art of $$('.cover-art')){
+ art.addEventListener('pointermove',e=>{
+  if(e.pointerType==='touch'||reduced.matches)return;
+  const r=art.getBoundingClientRect(),x=(e.clientX-r.x)/r.width,y=(e.clientY-r.y)/r.height;
+  art.style.setProperty('--px',x*100+'%');art.style.setProperty('--py',y*100+'%');
+  art.style.setProperty('--rx',(y-.5)*-13+'deg');art.style.setProperty('--ry',(x-.5)*16+'deg');
+ });
+ art.onpointerleave=()=>art.removeAttribute('style');
+}
+const enter=new IntersectionObserver(events=>{
+ for(const {target,isIntersecting} of events)if(isIntersecting){
+  target.classList.add('arriving');enter.unobserve(target);
+ }
+},{threshold:.06});
+$$('.project.large,.v-window,.v-heading,.about-grid,.connect').forEach(el=>enter.observe(el));
+
+// The visual demo shares only geometry with the private workspace.
+const examples=[
+ ['VIEL · Planning','Turn the website launch into a checklist.','Check mobile navigation, test sharing permissions, then publish the release.'],
+ ['Nova · Creative direction','How should the portfolio open?','Start with three rotating rings. Let the light resolve into a brain, with the project link visible throughout.'],
+ ['Atlas · Research','What should we measure after launch?','Compare how often visitors open a demo on mobile and desktop. Check for slow loads before changing the layout.']
+];
+const miniState={...state,mode:1,tour:0,rate:1,focus:true,motion:!reduced.matches};
+let mini;
+function miniScene(i){
+ miniState.mode=i;miniState.reset++;miniState.zoom=1;
+ $$('.mini-forms button').forEach((b,k)=>b.setAttribute('aria-pressed',i===k));
+}
+function miniMotion(){withIcons($('#mini-toggle'),miniState.motion,'Pause map','Resume map')}
+$('#mini-toggle').onclick=()=>{miniState.motion=!miniState.motion;miniMotion()};
+$('#mini .skyTouch').addEventListener('playtoggle',()=>$('#mini-toggle').click());
+$('#enlarge').onclick=()=>theater(false,miniState.mode);
+$('[data-film]').onclick=()=>theater(true);
+$$('[data-agent]').forEach(b=>b.onclick=()=>{
+ const k=+b.dataset.agent,ex=examples[k];
+ $('#agent-heading').textContent=ex[0];$('#example').textContent='“'+ex[1]+'”';$('#response').textContent=ex[2];
+ $$('[data-agent]').forEach(a=>a.setAttribute('aria-pressed',a===b));
+ miniScene([1,3,2][k]);
+});
+names.forEach((n,i)=>{
+ const b=document.createElement('button');b.textContent=n;b.onclick=()=>miniScene(i);$('.mini-forms').append(b);
+});
+miniScene(1);miniMotion();
+function watchMap(buffer){
+ const loadMap=new IntersectionObserver(entries=>{
+  if(!entries[0].isIntersecting)return;
+  loadMap.disconnect();
+  mini=startSpace($('#mini'),miniState,buffer,()=>{},()=>{});
+ },{rootMargin:'160px'});
+ loadMap.observe($('#map'));
+}
+reduced.addEventListener('change',()=>{if(reduced.matches){miniState.motion=false;miniMotion()}});
+$$('[data-panel]').forEach(b=>b.onclick=()=>{
+ for(const a of $$('[data-panel]')){
+  a.setAttribute('aria-pressed',a===b);$('#'+a.dataset.panel).hidden=a!==b;
+ }
+ $('#enlarge').hidden=b.dataset.panel!=='map';
+ if(b.dataset.panel==='map')mini?.refresh();
+});
+for(const [id,values] of [
+ ['tasks',['Check mobile navigation','Test sharing permissions','Publish the release']],
+ ['memory',['Use a dark canvas and ice-blue accents.','Keep the projects link visible during the intro.']]
+]){
+ const root=$('#'+id),list=$('ul',root),form=$('form',root),input=$('input',form);
+ const count=()=>{if(id==='tasks')$('#completed').textContent=$$('input:checked',list).length+' / '+list.children.length+' done'};
+ function append(text,checked=false){
+  const row=document.createElement('li'),item=document.createElement(id==='tasks'?'label':'div'),close=document.createElement('button');
+  if(id==='tasks'){
+   const check=document.createElement('input');check.type='checkbox';check.checked=checked;check.onchange=count;item.append(check);
+  }
+  item.append(document.createTextNode(text));
+  close.innerHTML=icon('close');close.setAttribute('aria-label','Remove '+text);
+  close.onclick=()=>{row.remove();count();input.focus({preventScroll:true})};
+  row.append(item,close);list.append(row);count();
+ }
+ values.forEach((v,i)=>append(v,i===0));
+ form.onsubmit=e=>{
+  e.preventDefault();const val=input.value.trim();if(!val){input.focus();return}
+  append(val);input.value='';list.scrollTop=list.scrollHeight;input.focus({preventScroll:true});
+ };
+}
+const summary='Alberth Farrell Hartimin · Web Developer & AI Builder · Medan, Indonesia · Open to remote roles and freelance projects. Portfolio: https://alberth-portfolio-one.vercel.app/hire/ · LinkedIn: https://www.linkedin.com/in/alberth-farrell-02aa16364/';
+$('#copy-summary').onclick=async()=>{
+ const note=$('#copy-message');
+ try{await navigator.clipboard.writeText(summary);note.textContent='Profile copied';setTimeout(()=>note.textContent='',2600)}
+ catch{note.textContent=summary;const r=document.createRange();r.selectNodeContents(note);const s=window.getSelection();s.removeAllRanges();s.addRange(r)}
+};
+
+// Translucent voice waveform on the wallet screen.
+function drawVoice(){
+ const canvas=$('.voice-glass'),c=canvas.getContext('2d');canvas.width=canvas.height=480;
+ c.translate(240,240);c.globalCompositeOperation='lighter';
+ const {PI,sin,cos}=Math;
+ for(let i=0;i<155;i++){
+  let u=i/155*PI*2;
+  c.beginPath();
+  for(let j=0;j<=200;j++){
+   let t=j/200*PI*2,r=126+33*cos(t*3+u+.4)+24*cos(u*2-2*t);
+   c.lineTo(r*cos(t)+23*sin(u),r*.96*sin(t)+14*cos(u));
+  }
+  c.lineWidth=1.6;c.strokeStyle='hsla('+(244+48*cos(u*2))+' 95% 69% / .27)';c.stroke();
+ }
+}
+drawVoice();
+
+// Curved particle horizon in the contact area. Static until it scrolls into view.
+function horizon(){
+ const canvas=$('#horizon'),c=canvas.getContext('2d'),{sin,cos,PI,max,min}=Math;
+ const w=canvas.clientWidth,h=canvas.clientHeight,d=min(devicePixelRatio,1.6);
+ canvas.width=w*d;canvas.height=h*d;c.scale(d,d);
+ let seed=10;const random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+ const r=max(w*.79,h*.97),y=h*.79+r;
+ const glow=c.createRadialGradient(w/2,y,r-h*.21,w/2,y,r+h*.32);
+ for(const [f,color] of [[0,'#06173200'],[.32,'#1a59ab73'],[.385,'#4899ffd0'],[.393,'#9ed6ff'],[.4,'#3376cac7'],[.55,'#2c64d15c'],[1,'#0f1f4400']])glow.addColorStop(f,color);
+ c.fillStyle=glow;c.fillRect(0,0,w,h);
+ for(let i=0;i<w*3;i++){
+  let x=random()*w,Y=random()*h;
+  c.fillStyle='rgba(164,208,255,'+(random()*.57*(.22+Math.abs(x/w-.5)))+')';c.fillRect(x,Y,random()*1.8,1.2);
+ }
+ for(let i=0;i<64;i++){
+  for(let j=0;j<w/4;j++){
+   let a=j*4/w-.5,mag=i*.001+1,theta=a*w/r,z=.28*sin(14*a+i/10);
+   const x=w/2+sin(theta)*r*mag,Y=y-cos(theta)*r*mag*(1-i*.002)+z*i*.36;
+   if(Y>h)continue;
+   c.fillStyle='rgba(140,206,255,'+((1-i/64)*(.2+random()*.44))+')';c.fillRect(x,Y,1.25,1.1);
+  }
+ }
+}
+new ResizeObserver(horizon).observe($('#contact'));
+init();

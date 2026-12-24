@@ -464,7 +464,7 @@ function startSpace(parent, state, packet, onTick, onDrag) {
     pyTarget = 0;
   };
   const wheel = (e) => {
-    if (!state.focus) return;
+    if (!state.focus || !state.tour) return;
     e.preventDefault();
     onZoom(clamp(state.zoom * Math.exp(-e.deltaY * 13e-4), 0.5, 3));
     dirty = true;
