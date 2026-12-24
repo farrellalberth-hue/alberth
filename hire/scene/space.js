@@ -1,3 +1,5 @@
+// VIEL visual engine. See credits.txt for the underlying surface data.
+// Coordinates in world units (Y up). All pointer coordinates are CSS pixels.
 const tau = Math.PI * 2, { sin, cos, pow, sqrt, abs, exp, min, max, floor } = Math;
 function random(seed) {
   return () => (seed = Math.imul(seed, 1664525) + 1013904223 >>> 0) / 4294967296;
@@ -377,7 +379,7 @@ function startSpace(parent, state, packet, onTick, onDrag) {
   let clock = 0, at = 0, frame = 0, lastTick = -1, demo = false, wasPaused = false, prevZoom = 0, packed = state.density;
   let zoom = state.zoom, pxTarget = 0, pyTarget = 0, hoverX = 0, hoverY = 0, prevActive = state.active;
   let lastTouch = 0, prevN = 0, hasRings = false, settling = 0, visible = true;
-  const drag = /* @__PURE__ */ new Map(), targets = [];
+  const drag = new Map();
   const io = new IntersectionObserver((entries) => {
     visible = entries[0].isIntersecting;
     if (visible) dirty = true;
@@ -429,7 +431,7 @@ function startSpace(parent, state, packet, onTick, onDrag) {
       const rect = parent.getBoundingClientRect();
       pxTarget = (e.clientX - rect.x) / w - 0.5;
       pyTarget = (e.clientY - rect.y) / h - 0.5;
-      stage.style.cursor = targets.some((t) => Math.hypot(t.x + rect.x - e.clientX, t.y + rect.y - e.clientY) < 15) ? "pointer" : "grab";
+      
       return;
     }
     if (!ignoreClick && Math.hypot(clickX - e.clientX, clickY - e.clientY) > 4) {
@@ -453,9 +455,7 @@ function startSpace(parent, state, packet, onTick, onDrag) {
     drag.delete(e.pointerId);
     down = drag.size > 0;
     if (!ignoreClick && e.type === "pointerup") {
-      const r = parent.getBoundingClientRect();
-      const hit = false;
-      if (!hit) stage.dispatchEvent(new Event("playtoggle"));
+      stage.dispatchEvent(new Event("playtoggle"));
     }
     lastTouch = clock;
   };
@@ -485,7 +485,8 @@ function startSpace(parent, state, packet, onTick, onDrag) {
       if (settling) clock = 0;
       demo = false;
       dirty = true;
-      oldMode = stageMode = state.mode;
+      const frameAtExit = camera(at);
+      oldMode = stageMode = state.focus ? state.mode : frameAtExit[frameAtExit[3] < 0.5 ? 1 : 2];
       blend = 1;
       turn = 0;
       tilt = 0;
@@ -506,7 +507,7 @@ function startSpace(parent, state, packet, onTick, onDrag) {
     const paused = state.tour === 2;
     if (state.motion && !paused || state.tour === 1) clock += dt;
     if (state.tour === 1) {
-      at = min(duration, at + (elapsed > 1.25 ? 0 : elapsed) * state.rate);
+      at = min(duration, at + (elapsed > 1.25 ? 0.15 : min(elapsed,.32)) * state.rate);
       dirty = true;
     }
     if (state.reset !== prevReset) {
@@ -529,7 +530,7 @@ function startSpace(parent, state, packet, onTick, onDrag) {
       tilt = 0;
       vturn = vtilt = 0;
     }
-    if (!dirty && stageMode === state.mode && wasPaused === paused && (paused || !state.motion) && prevZoom === state.zoom && prevN === state.keys.length && Math.abs(split - Number(state.explode)) < 2e-3 && prevActive === state.active && packed === state.density && prevSpin === state.spin && Math.abs(zoom - state.zoom) < 1e-3 && Math.abs(split - Number(state.explode)) < 1e-3 && birth <= 0) return;
+    if (!dirty && wasPaused === paused && (paused || !state.motion) && prevZoom === state.zoom && prevN === state.keys.length && Math.abs(split - Number(state.explode)) < 2e-3 && prevActive === state.active && packed === state.density && prevSpin === state.spin && Math.abs(zoom - state.zoom) < 1e-3 && Math.abs(split - Number(state.explode)) < 1e-3 && birth <= 0) return;
     dirty = false;
     prevZoom = state.zoom;
     prevActive = state.active;
@@ -569,21 +570,21 @@ function startSpace(parent, state, packet, onTick, onDrag) {
       from = p[v[1]];
       to = p[mode];
       f = v[3];
-      mult = v[4];
+      mult = state.focus || at < 1.9 ? v[4] : 1 + (v[4]-1)*.55;
       yaw = v[5] + turn;
       pitch = v[6] + tilt;
       roll = v[7];
       ring = v[8];
       arc = v[9];
       baseCortex = (v[1] === 0 ? 1 - f : 0) + (v[2] === 0 ? f : 0);
-      if (at >= duration || at < lastTick || at - lastTick > 0.066) {
+      if ((at >= duration && at !== lastTick) || at < lastTick || at - lastTick > 0.05) {
         lastTick = at;
         onTick(at, f < 0.5 ? v[1] : mode, at >= duration);
       }
     }
-    const mobile = w <= 700;
+    
     const fit = (index) => [1, 2, 4].includes(index) ? 0.86 : 1;
-    const padding = demo ? fit(from === p[0] ? 0 : from === p[1] ? 1 : from === p[2] ? 2 : from === p[3] ? 3 : 4) * (1 - f) + fit(mode) * f : fit(mode);
+    const padding = fit(demo ? p.indexOf(from) : oldMode) * (1 - f) + fit(mode) * f;
     const settle = ease(settling);
     const filmScale = min(w / 252, h / 212);
     const world = demo ? filmScale * mult * zoom * padding : (s + (filmScale - s) * settle) * zoom * (1 + arc * 0.07) * padding;
@@ -768,7 +769,7 @@ function startSpace(parent, state, packet, onTick, onDrag) {
     if (baseCortex > 0.22 && arc < 0.44 && opening > 0.1) {
       ctx.save();
       const groups = [new Path2D(), new Path2D(), new Path2D()];
-      for (let k = 0; k < ridges.length; k += 6) {
+      for (let k = 0; k < ridges.length; k += coarse && state.motion ? 12 : 6) {
         const x = ridges[k] / 300, y = ridges[k + 1] / 300, z = ridges[k + 2] / 300;
         const Z = zx * x + zy * y + zz * z;
         if (Z < 7) continue;

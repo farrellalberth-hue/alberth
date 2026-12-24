@@ -17,7 +17,8 @@ nav.onfocusout=e=>{if(e.relatedTarget&&!nav.contains(e.relatedTarget))menuOpen(f
 const anchors=$$('#nav a');
 function mark(){
  nav.classList.toggle('pinned',scrollY>22);
- const current=anchors.filter(a=>$(a.hash)?.getBoundingClientRect().top<innerHeight*.39).at(-1);
+ const here=scrollY+innerHeight>=document.documentElement.scrollHeight-5;
+ const current=here?null:anchors.filter(a=>$(a.hash)?.getBoundingClientRect().top<innerHeight*.39).at(-1);
  anchors.forEach(a=>a===current?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'));
 }
 addEventListener('scroll',mark,{passive:true});mark();
@@ -102,7 +103,13 @@ function preview(t){
 }
 function tick(t,index,end){
  if(!state.focus){
-  if(automatic&&t>=chapters[0]){state.tour=0;automatic=false;sync()}
+  if(automatic){
+   // Hold the title composition, play the five chapters once, then return to Cortex.
+   const linger=Math.abs(t-chapters[index]);
+   state.rate=linger < .42 ? (index===0 ? .145 : .38) : 1;
+   if(index!==mode){mode=index;sync()}
+   if(end){automatic=false;state.tour=0;mode=state.mode=0;sync()}
+  }
   return;
  }
  preview(t);
@@ -124,13 +131,16 @@ function changeMotion(){
 function theater(play=false,scene=mode){
  if(!viewer.open){
   prior={mode:mode,motion:state.motion};automatic=false;viewer.showModal();
-  $('#screen').append(universe);state.focus=true;state.motion=true;
+  $('#screen').append(universe);state.focus=true;state.motion=true;miniState.hidden=true;
+  const screen=$('#filmStars');
+  if(screen.width!==$('#cosmos').width){screen.width=$('#cosmos').width;screen.height=$('#cosmos').height}
+  screen.getContext('2d').drawImage($('#cosmos'),0,0,screen.width,screen.height);
  }
  seek(play?0:chapters[scene],play);
  api?.refresh();
 }
 function closeTheater(){
- $('#berth').append(universe);state.focus=false;state.motion=prior.motion;
+ $('#berth').append(universe);state.focus=false;miniState.hidden=false;state.motion=prior.motion;
  setMode(prior.mode);api?.refresh();
 }
 viewer.onclose=closeTheater;
@@ -157,13 +167,13 @@ const touch=$('.skyTouch');
 touch.addEventListener('playtoggle',changeMotion);
 touch.addEventListener('keydown',e=>{
  const moves={ArrowRight:[.22,0],ArrowLeft:[-.22,0],ArrowUp:[0,-.22],ArrowDown:[0,.22]};
- if(e.key in moves){e.preventDefault();if(state.tour===1)changeMotion();api?.turn(...moves[e.key])}
+ if(e.key in moves){e.preventDefault();if(state.tour===1){if(state.focus)changeMotion();else setMode(mode)}api?.turn(...moves[e.key])}
  if(e.key==='r'||e.key==='R')$('#reset').click();
  if(e.code==='Space'||e.code==='Enter'){e.preventDefault();changeMotion()}
 });
 viewer.addEventListener('keydown',e=>{
  if(e.key>='1'&&e.key<='5')seek(chapters[+e.key-1],false);
- if(e.code==='Space'&&e.target===viewer){e.preventDefault();changeMotion()}
+ if(e.code==='Space'&&(e.target===viewer||e.target===$('#scrub'))){e.preventDefault();changeMotion()}
 });
 reduced.addEventListener('change',()=>{
  if(reduced.matches){state.motion=false;if(state.focus)state.tour=2;else setMode(mode);sync()}
@@ -174,15 +184,18 @@ async function init(){
   if(!result.ok)throw Error('Missing sculpture');
   const data=await result.arrayBuffer();
   if(data.byteLength!==462750)throw Error('Incomplete sculpture');
-  if(automatic&&!state.focus){state.rate=1.38;state.tour=1}
-  api=startSpace(universe,state,data,tick,()=>{if(state.focus&&state.tour===1)changeMotion();else if(!state.focus&&automatic)setMode(0)});
+  if(automatic&&!state.focus){state.rate=1;state.tour=state.motion?1:2}
+  api=startSpace(universe,state,data,tick,()=>{if(state.focus&&state.tour===1)changeMotion();else if(!state.focus&&automatic)setMode(mode)});
+  universe.classList.add('ready');
   if(state.focus)api.seek(filmTime);
   watchMap(data);
   sync();
  }catch(e){
+  if(viewer.open)viewer.close();
   universe.classList.add('offline');
   $('.hint').textContent='3D scene unavailable';
-  $('.transport').hidden=true;$$('[data-film],[data-scene]').forEach(b=>b.hidden=true);
+  $$('.transport,[data-film],#enlarge,.v-bar').forEach(b=>b.hidden=true);
+  $('#mini').classList.add('offline');
   console.warn(e);
  }
 }
@@ -338,7 +351,7 @@ function horizon(){
  const w=canvas.clientWidth,h=canvas.clientHeight,d=min(devicePixelRatio,1.6);
  canvas.width=w*d;canvas.height=h*d;c.scale(d,d);
  let seed=10;const random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
- const r=max(w*.79,h*.97),y=h*.79+r;
+ const r=max(w*.79,h*.97),y=h*.758+r;
  const glow=c.createRadialGradient(w/2,y,r-h*.21,w/2,y,r+h*.32);
  for(const [f,color] of [[0,'#06173200'],[.32,'#1a59ab73'],[.385,'#4899ffd0'],[.393,'#9ed6ff'],[.4,'#3376cac7'],[.55,'#2c64d15c'],[1,'#0f1f4400']])glow.addColorStop(f,color);
  c.fillStyle=glow;c.fillRect(0,0,w,h);
