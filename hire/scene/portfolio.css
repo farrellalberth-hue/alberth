@@ -36,7 +36,7 @@ nav a[aria-current]:after{transform:none}
 .button:hover,.icon-button:hover{border-color:#83baffac;background:#679eff24;transform:translateY(-2px)}
 .button:hover svg{transform:translate(2px,-2px)}
 .button:active,.icon-button:active{transform:scale(.96)}
-.primary,.primary:hover{color:#040e20;background:linear-gradient(112deg,#fff 15%,#dcefff 80%,#c5e1ff);border-color:#fff;box-shadow:inset 0 0 4px white,0 3px 25px #467de920}
+.primary,.primary:hover{color:#040e20;background:#e8f4ff linear-gradient(112deg,#fff 15%,#dcefff 80%,#c5e1ff);border-color:#fff;box-shadow:inset 0 0 4px white,0 3px 25px #467de920}
 .primary:hover{background:white;box-shadow:0 4px 28px #669eff55}
 .primary:hover svg{transform:translateY(3px)}
 .talk{height:clamp(44px,3.35vw,54px);gap:18px;font-size:clamp(14px,1vw,17px);padding:0 clamp(20px,1.65vw,32px);border-color:#bcdbff64}
@@ -174,7 +174,32 @@ dialog::backdrop{background:rgba(0,3,10,.78);backdrop-filter:blur(14px)}
  .zoom{top:auto;right:auto;left:50%;transform:translateX(-50%);bottom:135px;display:flex}
  .zoom .icon-button{width:36px;height:36px}
 }
-@media(max-width:365px){.transport .expand{display:none}.cover{--intro-h:274px}.cta .button{padding-inline:15px;gap:9px}}
+@media(max-width:365px){.cover{--intro-h:274px}.cta .button{padding-inline:15px;gap:9px}}
+@media(max-width:1160px){.scroll{display:none}}
+@media(min-width:721px) and (max-height:690px){
+ :root{--nav:72px}
+ .cover{min-height:540px}
+ .cover h1{margin-block:clamp(15px,3.25vh,22px)}
+ .cover .cta{margin-top:clamp(22px,4.3vh,30px)}
+ .cover .cta .button{height:49px}
+ .cover .tagline{font-size:clamp(18px,min(2vw,4vh),27px)}
+ .foot{height:74px}
+ .hint{bottom:14%}
+}
+@media(max-width:720px) and (min-height:541px) and (max-height:724px){
+ :root{--nav:63px}
+ .cover{min-height:560px;padding-top:calc(var(--nav) + 18px);--intro-h:calc(127px + 18svh)}
+ .cover h1{font-size:min(19vw,9.7svh);margin-block:13px}
+ .cover .cta{margin-top:17px}
+ .cover .cta .button{height:43px}
+ #berth{top:calc(var(--nav) + 18px + var(--intro-h) - 2%)}
+ .foot{height:65px}
+}
+@media(max-width:393px){
+ .transport .ticks{display:none}
+ .caption{margin-right:auto;min-width:0}
+ .transport .icon-button{width:39px;height:40px}
+}
 @media(max-height:540px) and (orientation:landscape){
  :root{--nav:61px}
  .cover{min-height:454px;display:flex;align-items:center;padding:0}
