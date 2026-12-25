@@ -30,3 +30,11 @@ HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT
 LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY
 OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
 SUCH DAMAGE.
+
+Alberth Farrell · HIRE
+Geist and Instrument Serif, via Fontsource. Font licenses in this directory.
+Interactive Earth uses the maps from three-globe 2.45.7, copyright Vasco Asturiano (MIT). See three-globe-LICENSE.txt.
+Source maps: https://github.com/vasturiano/three-globe/tree/master/example/img
+Blue Marble, NASA Visible Earth. https://science.nasa.gov/resource/blue-marble/
+Clouds: https://github.com/turban/webgl-earth via three-globe.
+Project covers are conceptual illustrations. The walkthroughs use sample data.
