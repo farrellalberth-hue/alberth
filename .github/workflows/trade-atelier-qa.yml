@@ -30,6 +30,8 @@ jobs:
             page.on('pageerror',e=>errors.push(e.message));
             await page.goto('http://127.0.0.1:8765/hire/wealth/');
             await page.locator('[data-view="journal"]').click();
+            console.log('JOURNAL_DEBUG',JSON.stringify(await page.evaluate(()=>({hidden:document.querySelector('#journal').hidden,errors:window.__qaErrors||[],visibility:getComputedStyle(document.querySelector('#setupPair')).display,html:document.querySelector('#journal').outerHTML.slice(0,130)}))));
+            if(errors.length)throw Error('Startup browser JS errors: '+errors.join(' | '));
             await page.locator('#setupPair').fill('TESTQA');
             await page.locator('#setupReason').fill('fibo deviation resistance');
             await page.locator('#setupOutcome').selectOption('win');
