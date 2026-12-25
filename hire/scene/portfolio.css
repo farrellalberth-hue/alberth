@@ -409,10 +409,6 @@ h3{font-size:clamp(22px,2vw,34px);font-weight:510;letter-spacing:-.045em;line-he
 @media(max-width:345px){.v-bar .mini-forms button{font-size:9.4px;padding:0 1px}}
 /* Type & composition */
 :root{--ink:#04060b;--ice:#b3d3fe;--muted:#acb7c9;--blue:#98c1f7;--hair:#adcbff28;--gate:cubic-bezier(.22,.74,.16,1);background:var(--ink)}
-@view-transition{navigation:auto}
-::view-transition-old(root){animation:exiting .23s ease both}
-::view-transition-new(root){animation:entering .54s var(--gate) both}
-@keyframes exiting{to{opacity:0;transform:translateY(-12px)}}
 @keyframes entering{from{opacity:0;transform:translateY(18px)}}
 body{letter-spacing:-.012em}
 em{font:italic 400 1.22em/.82 Instrument,Georgia,serif;letter-spacing:-.04em;color:#c7deff}
@@ -656,7 +652,13 @@ nav a{font-weight:460}
  .arc{overflow:auto;scrollbar-width:thin}.rail{transform:none}.rail a{transform:none}
  #berth,.cover .foot,.cover .hint,.intro{opacity:1;scale:1;translate:none}
  .globe{--lift:0%!important}
- ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
 }
 .topbar:after{content:'';position:absolute;bottom:0;inset-inline:0;height:1px;pointer-events:none;background:linear-gradient(to right,#649cff88,#cce4ff);transform:scaleX(var(--read,0));transform-origin:left}
-@media(prefers-reduced-motion:reduce){.topbar:after{display:none}::view-transition-old(root),::view-transition-new(root){animation:none}}
+@media(prefers-reduced-motion:reduce){.topbar:after{display:none}}
+
+@media(prefers-reduced-motion:no-preference){
+ .catalogue .work-grid,.story .tech,.breadcrumbs{animation:appear .55s var(--gate) both}
+ .case-art .plate{animation:unveil 1.05s var(--gate) backwards}
+ @keyframes appear{from{opacity:0}to{opacity:1}}
+ @keyframes unveil{from{transform:scale(1.09)}to{transform:scale(1)}}
+}
