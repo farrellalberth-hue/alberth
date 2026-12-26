@@ -39,7 +39,8 @@ try{
  await page.locator('#beforeEvaluation').fill('expected confirmation');
  await page.locator('#afterEvaluation').fill('new learning after');
  await page.locator('#setupLearning').fill('overall lesson');
- for(const which of ['before','after']){await page.locator('#'+which+'File').setInputFiles({name:'chart.png',mimeType:'image/png',buffer:png});await page.locator('#'+which+'Preview').waitFor({state:'visible'});}
+ await page.locator('#beforeFile').setInputFiles({name:'chart.png',mimeType:'image/png',buffer:png});await page.locator('#beforePreview').waitFor({state:'visible'});
+ await page.locator('#afterZone').focus();await page.evaluate(bytes=>{const data=new DataTransfer();data.items.add(new File([new Uint8Array(bytes)],'pasted.png',{type:'image/png'}));document.querySelector('#afterZone').dispatchEvent(new ClipboardEvent('paste',{clipboardData:data,bubbles:true,cancelable:true}));},Array.from(png));await page.locator('#afterPreview').waitFor({state:'visible'});
  await page.locator('#setupOutcome').selectOption('win');
  await page.locator('#setupSubmit').click();
  await page.locator('.setup-card').filter({hasText:'BTCUSDT'}).waitFor();
@@ -56,7 +57,7 @@ try{
  await page.locator('[data-view="journal"]').click();await card.locator('[data-edit-setup]').click();assert.equal(await page.locator('#beforeEvaluation').inputValue(),'expected confirmation');assert.equal(await page.locator('#afterEvaluation').inputValue(),'new learning after');assert.equal(await page.locator('#setupLearning').inputValue(),'overall lesson');
  await page.locator('#afterEvaluation').fill('updated lesson');await page.locator('#setupOutcome').selectOption('loss');await page.locator('#setupSubmit').click();
  await page.locator('[data-view="analytics"]').click();await rate('fibonacci','0.0');await rate('resistance','0.0');await rate('deviation','50.0');await rate('deviation (only)','100.0');await rate('custom alpha + deviation + fibonacci + resistance + vwap','0.0');await assertWidth();
- await page.screenshot({path:'qa-artifacts/candidate-analytics-'+name+'.png',fullPage:true});
+ assert(await page.locator('#strategyWinRates').evaluate(el=>el.scrollWidth<=el.clientWidth+2),'strategy table must fit mobile viewport');await page.screenshot({path:'qa-artifacts/candidate-analytics-'+name+'.png',fullPage:true});
  await page.reload();await page.locator('[data-view="analytics"]').click();await rate('deviation','50.0');await rate('fibonacci','0.0');
  const saved=await page.evaluate(k=>JSON.parse(localStorage.getItem(k)),key);assert.deepEqual(saved.find(x=>x.id===old.id),old);const newer=saved.find(x=>x.pair==='BTCUSDT');assert.equal(newer.afterEvaluation,'updated lesson');assert(newer.before.startsWith('data:image/jpeg'));assert(newer.after.startsWith('data:image/jpeg'));
  await page.locator('[data-view="journal"]').click();await tab('Fibonacci').click();assert.equal(await count(),'1 SETUPS');await card.locator('[data-edit-setup]').click();await page.locator('#setupOutcome').selectOption('breakeven');await page.locator('#setupSubmit').click();await page.locator('[data-view="analytics"]').click();await rate('deviation','100.0');assert.equal(await rows.filter({has:page.getByRole('cell',{name:'fibonacci',exact:true})}).count(),0);
