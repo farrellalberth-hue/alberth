@@ -46,7 +46,7 @@ const projects=[
   },
   {
     "slug": "workflow-ai",
-    "name": "Workflow AI",
+    "name": "Alberth Invoice Desk",
     "categories": [
       "ai"
     ],
@@ -182,11 +182,11 @@ function setup(){
    sample(2,choice?'“What would you like to test first?”':'“How many seats do you need?”','Draft only. No message sent.');
    output('quote',q);
   }else if(id==='career-ai'){
-   sample(0,'Project experience','Built a responsive portfolio with React.');
-   sample(1,choice?'React':'Keyboard access',choice?'The project names this skill.':'No keyboard test is mentioned.',choice?'Found':'Missing');
-   output('evidence',choice?'React appears in the project description.':'A responsive layout alone doesn’t show keyboard support.');
-   sample(2,choice?'Show the component':'Describe a test','Only use an example you can verify.');
-   output('change',choice?'What did you build with React?':'Which controls did you check with Tab?');
+   sample(0,choice?'CV B · React and TypeScript':'CV A · React','Built a checkout with '+(choice?'React and TypeScript.':'React.'));
+   sample(1,choice?'70 / 100':'35 / 100',choice?'React 35 + TypeScript 35':'React 35. No TypeScript evidence.',choice?'Priority':'Below cutoff');
+   output('evidence',choice?'Both terms are in the project description.':'Check the original for other relevant experience.');
+   sample(2,choice?'Priority review':'Below cutoff','A recruiter decides the next step.');
+   output('change',choice?'Verify what they built in TypeScript.':'Review related project work before deciding.');
   }else if(id==='medical'){
    const name='Label '+String.fromCharCode(65+choice);
    sample(0,'Sample '+name.slice(-1),'Select one of the seven packages.');

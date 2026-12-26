@@ -428,6 +428,7 @@ export function mountObjects(root=document){
     for(const item of active){
       const {node,slug,frame,ctx}=item
       if(!node.isConnected){active.delete(item); continue}
+      if(item.parent.classList.contains('artboard') && !item.parent.matches('.in-hand,:hover') && !item.parent.closest('a:focus-visible'))continue
       if(item.dirty){
         const w=node.clientWidth,h=node.clientHeight
         if(!w||!h)continue

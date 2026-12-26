@@ -16,7 +16,7 @@ const timeZone=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Jakarta',hour:'2-
 function localTime(){$$('.clock').forEach(n=>n.textContent=timeZone.format(new Date())+' WIB')}
 localTime();setInterval(localTime,15000);
 
-const summary='Alberth Farrell Hartimin · Web Developer & AI Builder · Medan, Indonesia · Open to remote roles and freelance projects. Portfolio: https://alberth-portfolio-one.vercel.app/hire/ · LinkedIn: https://www.linkedin.com/in/alberth-farrell-02aa16364/';
+const summary='Alberth Farrell Hartimin · Web Developer, AI Builder, Investor & Trader · Medan, Indonesia · Open to remote roles and freelance projects. Portfolio: https://alberth-portfolio-one.vercel.app/hire/ · LinkedIn: https://www.linkedin.com/in/alberth-farrell-02aa16364/';
 $('#copy-summary').onclick=async()=>{
  const note=$('#copy-message');
  try{await navigator.clipboard.writeText(summary);note.textContent='Profile copied';setTimeout(()=>note.textContent='',2600)}
@@ -143,3 +143,11 @@ for(const el of $$('.artboard,.case-art')){
 
 import {mountObjects} from './objects.js';
 if(document.readyState==='complete')mountObjects();else document.addEventListener('DOMContentLoaded',()=>mountObjects(),{once:true});
+
+// Touchscreens use the same alternate view as hovering a card.
+if(!reduced.matches&&matchMedia('(hover:none)').matches&&'IntersectionObserver' in window){
+ const focusCard=new IntersectionObserver(changes=>{
+  for(const entry of changes)entry.target.classList.toggle('in-hand',entry.isIntersecting);
+ },{rootMargin:'-36% 0px -36% 0px'});
+ for(const el of $$('.artboard'))focusCard.observe(el);
+}

@@ -370,6 +370,13 @@ function startSpace(parent, state, packet, onTick, onDrag) {
     dirty = true;
   }).catch(() => {
   });
+  // Each point has 10 bytes. Sample across the full surface on smaller devices.
+  const perPoint=matchMedia('(pointer:coarse)').matches||innerWidth<780||navigator.hardwareConcurrency<5?2:1;
+  if(perPoint>1){
+    const n=Math.floor(packet.byteLength/(10*perPoint)),a=new Uint8Array(packet),small=new Uint8Array(n*10);
+    for(let i=0;i<n;i++){const k=i*perPoint*10;small.set(a.subarray(k,k+10),i*10)}
+    packet=small.buffer;
+  }
   const width = packet.byteLength / 10, { p, normals, light, seed, tint } = shapes(packet, width);
   const drawData = new Float32Array(width * 6), src = new Float32Array(width * 3);
   const lum = new Float32Array(width);
@@ -394,7 +401,7 @@ function startSpace(parent, state, packet, onTick, onDrag) {
     cx = w * 0.5;
     cy = h * 0.5;
     s = min(w / 252, h / 212);
-    px = clamp(devicePixelRatio || 1, 1, coarse ? 1.6 : 1.65);
+    px = clamp(devicePixelRatio || 1, 1, coarse ? 1.2 : 1.5);
     for (const canvas of [points, effects, rings]) {
       canvas.width = Math.round(w * px);
       canvas.height = Math.round(h * px);
@@ -477,7 +484,7 @@ function startSpace(parent, state, packet, onTick, onDrag) {
       return;
     }
     const elapsed = last ? (stamp - last) / 1e3 : 0;
-    if (last && elapsed < 1 / (coarse ? 31 : 46)) return;
+    if (last && elapsed < 0.94 / (coarse ? 32 : 60)) return;
     const dt = min(0.26, elapsed);
     last = stamp;
     if (state.tour === 0 && demo) {
@@ -597,8 +604,8 @@ function startSpace(parent, state, packet, onTick, onDrag) {
     const yx = g * a + e * d * b, yy = e * c, yz = g * b - e * d * a;
     const zx = -b * c, zy = d, zz = a * c;
     const tw = demo ? at : clock, phase = sin(tw * 1.53), swirl = cos(tw * 1.53);
-    const opening = demo ? ease(clamp((at - 0.49) / 0.99)) : 1;
-    const sharp = clamp(s / 3, 0.54, 1.64), exposure = (state.density ? 0.81 : 1) * (1 - 0.52 * min(1, arc)) * (9e-3 + 0.991 * opening);
+    const opening = demo ? 0.62 + 0.38 * ease(clamp(at / 0.62)) : 1;
+    const sharp = clamp(s / 3, 0.54, 1.64), exposure = Math.sqrt(perPoint) * (state.density ? 0.81 : 1) * (1 - 0.52 * min(1, arc)) * (9e-3 + 0.991 * opening);
     const cool = demo ? 0.08 * opening : 0;
     const sizeFactor = (state.density ? 0.87 : 1) * sharp * (1 + min(1, mult - 1) * 0.78 + max(0, zoom - 1) * 0.35);
     const scatter = arc * 43 + birth * 4;

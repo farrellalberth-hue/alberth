@@ -674,3 +674,42 @@ nav a{font-weight:460}
 #mini #mini-toggle,.mini-control #mini-toggle,button#mini-toggle{display:none!important}
 
 .peek{position:relative;isolation:isolate;overflow:hidden}
+
+/* Portfolio materials */
+.wealth-cover{background:radial-gradient(ellipse at 45% 49%,#fed380,#613f1f 49%,#180e05);background-size:100%}
+.wealth-cover:before{content:"";position:absolute;inset:17%;background:url(logos/wealth.svg) center/contain no-repeat;transform:perspective(320px) rotateX(14deg) rotateY(-22deg) rotateZ(7deg)}
+.artboard [data-object]:not([data-object=wealth]):not([data-object=viel]){opacity:0;transition:opacity .48s var(--gate)}
+.card-link:is(:hover,:focus-visible) .artboard [data-object]:not([data-object=wealth]):not([data-object=viel]),.artboard.in-hand [data-object]:not([data-object=wealth]):not([data-object=viel]){opacity:1}
+@media(prefers-reduced-motion:no-preference){
+ .artboard.in-hand{--rx:1.6deg;--ry:-2deg}
+ .card-link:hover .view{opacity:1;transform:translateZ(4px)}
+}
+@media(prefers-reduced-motion:reduce){.artboard [data-object]:not([data-object=wealth]){display:none}}
+
+/* Keep the site usable immediately. Only the incoming page moves. */
+@view-transition{navigation:auto}
+@media(prefers-reduced-motion:no-preference){
+ ::view-transition-old(root){animation:afOut .16s ease both}
+ ::view-transition-new(root){animation:afIn .34s cubic-bezier(.17,.77,.26,1) both}
+ .reveal.shown{transition:opacity .48s ease,translate .63s var(--gate)}
+ .reveal.wait{translate:0 16px}
+ .stage:not([hidden]){animation:afIn .42s cubic-bezier(.17,.77,.26,1) both}
+}
+@keyframes afIn{from{opacity:.45;transform:translateY(11px) scale(.996)}to{opacity:1;transform:none}}
+@keyframes afOut{to{opacity:0;transform:translateY(-4px)}}
+.case-title>p strong,.case-example strong,.work-card p strong,.roles strong{font-weight:610;color:color-mix(in srgb,var(--tint,#b7d5ff) 54%,white)}
+.story .case-example{font-size:clamp(18px,1.53vw,25px);margin:-.7em 0 2em;max-width:74ch;line-height:1.55;color:#bac5db;letter-spacing:-.025em;text-wrap:pretty}
+#about .about-grid{align-items:start}#about-title{font-size:clamp(52px,5.4vw,106px);line-height:1.01;letter-spacing:-.062em;font-weight:490}#about-title em{display:inline-block;font-family:Instrument,Georgia,serif;font-size:1.16em;font-weight:400;letter-spacing:-.033em;color:#dae6ff}
+#about .bio{font-size:clamp(18px,1.42vw,25px);font-weight:410;line-height:1.63;max-width:47ch}
+#about .roles>div{padding-block:clamp(22px,2.1vw,38px)}
+.market-sculpture{position:relative;display:grid;place-items:center;height:135px;max-width:280px;perspective:530px;margin:14px 0 30px;background:radial-gradient(ellipse,#3e84fa30,transparent 69%)}
+.market-sculpture>div{display:flex;gap:11px;align-items:center;transform:rotateX(-15deg) rotateY(-25deg);transform-style:preserve-3d}
+.market-sculpture i{position:relative;height:var(--h);width:14px;background:linear-gradient(110deg,#f1fbff,#67a9ff 64%,#6286f3);border-radius:2px;box-shadow:0 8px 22px #628eff2d;transform:translateY(var(--y));transform-style:preserve-3d}
+.market-sculpture i:nth-child(3n){background:linear-gradient(120deg,#fae7c7,#bc9273)}
+.market-sculpture i:before,.market-sculpture i:after{content:"";position:absolute;display:block}
+.market-sculpture i:before{left:6px;width:2px;inset-block:-12px;background:#c9e4ff;transform:translateZ(-5px)}
+.market-sculpture i:after{inset:0;background:linear-gradient(#7e9ada,#26447d);transform-origin:right;transform:rotateY(90deg)}
+@media(prefers-reduced-motion:no-preference){.market-sculpture>div{animation:market-turn 9s ease-in-out infinite alternate}.market-sculpture i{animation:market-bar 3.4s ease-in-out infinite alternate;animation-delay:calc(var(--n)*-.46s)}}
+@keyframes market-turn{to{transform:rotateX(9deg) rotateY(22deg)}}@keyframes market-bar{to{transform:translateY(calc(var(--y) - 6px)) scaleY(1.19)}}
+@media(max-width:700px){.market-sculpture{margin:8px 0 12px;scale:.87;transform-origin:left}#about-title{font-size:clamp(40px,10.9vw,68px)}.story .case-example{margin:.8em 0 1.4em}}
+@media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none!important}}

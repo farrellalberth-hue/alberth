@@ -19,11 +19,11 @@ function cosmos(){
  }
  function fb(x,y){
   let f=0,a=.55;
-  for(let i=0;i<7;i++){f+=a*n(x,y);const old=x;x=1.72*x+1.32*y+13;y=1.72*y-1.32*old+9;a*=.52}
+  for(let i=0;i<5;i++){f+=a*n(x,y);const old=x;x=1.72*x+1.32*y+13;y=1.72*y-1.32*old+9;a*=.52}
   return f;
  }
  const {exp,sin,max,min,pow}=Math;
- const field=document.createElement('canvas');field.width=min(860,Math.round(w*.7));field.height=Math.round(field.width*h/w);
+ const field=document.createElement('canvas');field.width=min(620,Math.round(w*.52));field.height=Math.round(field.width*h/w);
  const g=field.getContext('2d'),im=g.createImageData(field.width,field.height);
  const centerX=small?.5:.715,centerY=small?.70:.475,scale=small?.58:.42;
  for(let j=0,k=0;j<field.height;j++)for(let i=0;i<field.width;i++){
@@ -159,7 +159,7 @@ reduced.addEventListener('change',()=>{
 });
 async function init(){
  try{
-  const result=await fetch(new URL('cortex.bin',import.meta.url));
+  const result=await fetch(new URL('cortex.bin',import.meta.url),{priority:'high'});
   if(!result.ok)throw Error('Missing sculpture');
   const data=await result.arrayBuffer();
   if(data.byteLength!==462750)throw Error('Incomplete sculpture');

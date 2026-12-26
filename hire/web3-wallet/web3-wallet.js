@@ -49,7 +49,7 @@ function stream(v){
  }catch{}
 }
 async function start(){
- const v=++version;clearInterval(poll);clearTimeout(again);socket?.close();pair=$('pair').value;bars=[];last=0;spot=0;hover=-1;pending=true;
+ const v=++version;clearInterval(poll);clearTimeout(again);socket?.close();pair=$('pair').value;$('coin').src='https://alberth-web3-wallet.vercel.app/assets/'+pair.split('-')[0].toLowerCase()+'.png';bars=[];last=0;spot=0;hover=-1;pending=true;
  $('price').textContent='—';$('change').textContent='USD';$('source').href='https://exchange.coinbase.com/trade/'+pair;$('readout').textContent='Candles · '+(sec<3600?sec/60+' minute':sec/3600+' hour')+' intervals';status();plot();
  stream(v);
  const tick=async()=>{if(v!==version||document.hidden||Date.now()-last<12000)return;try{const r=await get(pair+'/ticker');if(v===version)trade(+r.price,Date.parse(r.time),'Latest trade')}catch{}};
@@ -61,48 +61,7 @@ async function start(){
  bars=[...map.values()].sort((a,b)=>a[0]-b[0]).slice(-span())
  }catch{}finally{if(v===version){pending=false;plot();status()}}
 }
+const initialMarket=new URLSearchParams(location.search).get('asset');if([...$('pair').options].some(o=>o.value===initialMarket+'-USD'))$('pair').value=initialMarket+'-USD';
 $('period').onclick=e=>{if(!e.target.dataset.seconds)return;sec=+e.target.dataset.seconds;for(const b of $('period').children)b.setAttribute('aria-pressed',+b.dataset.seconds===sec);start()};
 $('pair').onchange=$('retry').onclick=start;setInterval(status,3000);start();
-const address=s=>/^0x[a-f\d]{40}$/i.test(s)&&!/^0x0{40}$/i.test(s),sepolia='0xaa36a7';
-const eth=n=>{let s=n.toString().padStart(19,'0');return (s.slice(0,-18)+'.'+s.slice(-18)).replace(/\.?0+$/,'')||'0'};
-function units(s){if(!/^(?:0|[1-9]\d{0,10})(?:\.\d{1,18})?$/.test(s))throw Error('Use a positive amount with up to 18 decimals.');let [a,b='']=s.split('.');return BigInt(a+b.padEnd(18,'0'))}
-let wallet,acct='',chain='',available=0n,draft=null,session=0;
-function resetReview(){draft=null;$('reviewBox').hidden=true;$('confirm').disabled=false}
-function clear(){
- session++;acct='';chain='';available=0n;resetReview();$('account').textContent='Connect a browser wallet to view your balance.';$('network').textContent='Disconnected';$('balance').textContent='';$('connect').textContent='Connect wallet';$('send').hidden=$('refresh').hidden=$('receive').hidden=true;$('send').reset();$('receipt').textContent='';
- wallet?.removeListener?.('chainChanged',changed);wallet?.removeListener?.('accountsChanged',changed);wallet?.removeListener?.('disconnect',clear);wallet=null
-}
-const changed=()=>{clear();notify('Network or account changed. Reconnect to continue.')};
-async function connect(explicit){
- const w=window.ethereum;if(!w?.request)return notify('Open this page in a wallet browser or install an Ethereum browser wallet.');
- const n=++session;$('connect').disabled=true;resetReview();
- try{
- const [account]=await w.request({method:explicit?'eth_requestAccounts':'eth_accounts'});
- if(!address(account))throw Error();const network=await w.request({method:'eth_chainId'});const bal=BigInt(await w.request({method:'eth_getBalance',params:[account,'latest']}));
- if(n!==session)return;
- if(!wallet){wallet=w;w.on?.('accountsChanged',changed);w.on?.('chainChanged',changed);w.on?.('disconnect',clear)}
- acct=account;available=bal;chain=network;$('network').textContent=network===sepolia?'Sepolia':network==='0x1'?'Ethereum':'Chain '+BigInt(network);
- $('account').textContent=account;$('balance').textContent=eth(bal)+(network===sepolia?' test ETH':network==='0x1'?' ETH':' native units · 18 decimals');
- $('send').hidden=network!==sepolia;$('refresh').hidden=$('receive').hidden=false;$('connect').textContent='Disconnect'
- }catch(e){if(n===session){clear();notify(e.code===4001?'Connection cancelled.':'Unable to read the selected account.')}}finally{$('connect').disabled=false}
-}
-$('connect').onclick=()=>acct?clear():connect(true);$('refresh').onclick=()=>connect(false);$('receive').onclick=()=>copy(acct);
-$('send').oninput=resetReview;$('cancel').onclick=resetReview;
-$('send').onsubmit=e=>{e.preventDefault();resetReview();if(!acct||chain!==sepolia)return;try{
- const to=$('to').value.trim(),v=units($('amount').value.trim());
- if(!address(to)||to.toLowerCase()===acct.toLowerCase())throw Error('Enter another valid Sepolia address.');
- if(v<=0n||v>=available)throw Error('Check amount and leave room for the network fee.');
- draft={to,from:acct,value:'0x'+v.toString(16),chainId:sepolia};
- $('review').textContent='From '+acct+'\nTo '+to+'\nAmount '+eth(v)+' Sepolia ETH\nReview the fee in your wallet.';$('reviewBox').hidden=false
- }catch(err){notify(err.message)}};
-$('confirm').onclick=async()=>{
- const d=draft,w=wallet;if(!d||!w)return;$('confirm').disabled=true;
- try{
- const [net,[a]]=await Promise.all([w.request({method:'eth_chainId'}),w.request({method:'eth_accounts'})]);
- if(net!==sepolia||d!==draft||w!==wallet||a!==d.from)throw Error();
- const hash=await w.request({method:'eth_sendTransaction',params:[d]});if(w!==wallet)return;
- if(!/^0x[a-f0-9]{64}$/i.test(hash))throw Error();
- const link=document.createElement('a');link.textContent='Submitted · Check confirmation on Sepolia Etherscan';link.href='https://sepolia.etherscan.io/tx/'+hash;link.target='_blank';link.rel='noopener';$('receipt').replaceChildren(link);$('send').reset()
- }catch(e){notify(e.code===4001?'Request declined.':'Transfer not confirmed. Check your wallet history before retrying.')}finally{resetReview()}
-};
 })();
