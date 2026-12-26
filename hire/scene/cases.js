@@ -14,7 +14,9 @@ const projects=[
     "slug": "web3-wallet",
     "name": "Alberth Web3 Wallet",
     "categories": [
-      "design"
+      "design",
+      "web",
+      "finance"
     ],
     "cover": 0
   },
@@ -31,7 +33,8 @@ const projects=[
     "name": "Trade Atelier",
     "categories": [
       "web",
-      "design"
+      "design",
+      "finance"
     ],
     "cover": 2
   },
@@ -40,7 +43,8 @@ const projects=[
     "name": "Alberth Wealth",
     "categories": [
       "web",
-      "design"
+      "design",
+      "finance"
     ],
     "cover": 2
   },
@@ -48,7 +52,9 @@ const projects=[
     "slug": "workflow-ai",
     "name": "Alberth Invoice Desk",
     "categories": [
-      "ai"
+      "ai",
+      "web",
+      "finance"
     ],
     "cover": 3
   },
@@ -56,7 +62,8 @@ const projects=[
     "slug": "sales-ai",
     "name": "Alberth.AI",
     "categories": [
-      "ai"
+      "ai",
+      "web"
     ],
     "cover": 4
   },
@@ -64,7 +71,8 @@ const projects=[
     "slug": "career-ai",
     "name": "Career AI",
     "categories": [
-      "ai"
+      "ai",
+      "web"
     ],
     "cover": 5
   },
@@ -81,7 +89,8 @@ const projects=[
     "slug": "transaction-lab",
     "name": "Transaction Lab",
     "categories": [
-      "web"
+      "web",
+      "finance"
     ],
     "cover": 7
   },
@@ -105,7 +114,7 @@ const projects=[
 const $=(s,p=document)=>p.querySelector(s), $$=(s,p=document)=>[...p.querySelectorAll(s)];
 const id=$('.story').dataset.project;
 const filter=new URL(location.href).searchParams.get('from');
-const labels={ai:'AI',web:'Web',design:'UI/UX'};
+const labels={ai:'AI & automation',web:'Web',design:'UI/UX',finance:'Finance'};
 const subset=projects.filter(p=>p.categories.includes(filter));
 if(subset.some(p=>p.slug===id)){
  const num=subset.findIndex(p=>p.slug===id);
