@@ -1,0 +1,1 @@
+{"crons":[{"path":"/api/viel","schedule":"0 0 * * *"}],"functions":{"api/viel.js":{"maxDuration":60}}}
