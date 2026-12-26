@@ -1,18 +1,22 @@
 const db=vault('recruit'),pipe=relay('hr'),settingsKey='career-role-v1';
 let rules=JSON.parse(localStorage.getItem(settingsKey)||'null')||{title:'Frontend developer',cutoff:70,items:[['React, Next.js',35],['JavaScript, TypeScript',35],['Accessibility, WCAG, a11y',15],['Testing, Playwright, Jest',15]]};
 let people=[],view='all',page=0,shown=[],busy=false,ruleChange=0;
+const scores=new WeakMap();
 function assess(a){
+ const prior=scores.get(a);
+ if(prior?.rules===rules)return {...a,...prior.result};
+ const lines=a.text.split(/[\n\r]+/);
  let pts=0;const proof=[];
  for(let [keywords,weight] of rules.items){
   const keys=keywords.split(',').map(s=>s.trim().toLowerCase()).filter(Boolean);
-  let line=a.text.split(/[\n\r]+/).find(l=>keys.some(k=>{
+  let line=lines.find(l=>keys.some(k=>{
    const s=l.toLowerCase();let i=s.indexOf(k);
    while(i>=0){if(!/[\p{L}\d]/u.test(s[i-1]||' ')&&!/[\p{L}\d]/u.test(s[i+k.length]||' ')&&!/(?:\bno|never|without|lack of|not familiar with|belum|tidak)\s+(?:experience (?:in|with) )?$/i.test(s.slice(0,i)))return true;i=s.indexOf(k,i+1)}
    return false
   }));
   if(line)pts+=weight;proof.push({keywords,weight,line:line?.trim().slice(0,360)})
  }
- const group=a.issue?'check':pts>=rules.cutoff?'priority':'below';return {...a,proof,pts,group}
+ const group=a.issue?'check':pts>=rules.cutoff?'priority':'below';const result={proof,pts,group};scores.set(a,{rules,result});return {...a,...result}
 }
 function render(){
  const all=people.map(assess).sort((a,b)=>b.pts-a.pts||b.at-a.at);
@@ -60,9 +64,12 @@ function csv(s){
  return rows.map(r=>row(r[n],r[t],'CSV',undefined,/^https?:\/\//.test(r[t])?'This row contains a link. Import the actual file.':''))
 }
 $('batch').onchange=async e=>{
- if(busy)return;let files=Array.from(e.target.files),count=0,buffer=[];busy=true;$('batch').disabled=true;
+ if(busy)return;let files=Array.from(e.target.files),count=0,buffer=[];const known=new Set(people.map(x=>x.id.split('-').slice(0,2).join('-')));busy=true;$('batch').disabled=true;
  try{for(let f of files){
-  let key='file-'+Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(f.name+'/'+f.size+'/'+f.lastModified))),v=>v.toString(16).padStart(2,'0')).join('');
+  const keyFor=async bytes=>'file-'+Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),v=>v.toString(16).padStart(2,'0')).join('');
+  const legacy=await keyFor(new TextEncoder().encode(f.name+'/'+f.size+'/'+f.lastModified));
+  let key=f.size>12000000?legacy:await keyFor(await f.arrayBuffer());
+  if(known.has(legacy)||known.has(key))continue;
   if(f.size>12000000)buffer.push(row(f.name,'','Upload',key,'Exceeds 12 MB. Review separately.'));
   else if(/\.csv$/i.test(f.name)){let records=csv(await f.text());buffer.push(...records.map((a,i)=>({...a,id:key+'-'+i})))}
   else{try{if(!/\.(txt|pdf)$/i.test(f.name))throw Error('Unsupported file.');let txt=/\.pdf$/i.test(f.name)?await readDocument(f):await f.text();buffer.push(row(f.name,txt,'Upload',key,txt.length>60000?'Long CV. Review the original.':''))}catch{buffer.push(row(f.name,'','Upload',key,'Scanned, locked or unsupported file. Review the original.'))}}
@@ -73,14 +80,20 @@ $('batch').onchange=async e=>{
 };
 $('rows').onclick=e=>{
  const a=shown.find(v=>v.id===e.target.closest('[data-person]')?.dataset.person);if(!a)return;
- modal(a.name,'<div class="bar"><h2>'+(a.issue?'Manual review':a.pts+' / 100')+'</h2><span class="tag">'+esc(a.source)+'</span></div><p>'+esc(a.issue||'A keyword match is a lead to verify. Read the original before making a decision.')+'</p>'+a.proof.map(p=>'<div class="proof"><b>'+esc(p.keywords)+' · '+(p.line?p.weight:0)+' / '+p.weight+'</b><p class="wraptext">'+esc(p.line||'No direct match')+'</p></div>').join('')+'<details><summary>Extracted text</summary><pre>'+esc(a.text)+'</pre></details><form class="stack" style="margin-top:18px" id="decision"><label>Reviewer note<textarea id="memo" maxlength="2000">'+esc(a.memo)+'</textarea></label><label>Human decision<select id="decide">'+['','Shortlisted','Hold','Declined'].map(x=>'<option value="'+x+'" '+(a.decision===x?'selected':'')+'>'+(x||'Awaiting review')+'</option>').join('')+'</select></label><div class="bar"><button type="button" class="bad" id="delete">Delete record</button><button class="go">Save review</button></div></form>');
+ modal(a.name,'<div class="bar"><h2>'+(a.issue?'Manual review':a.pts+' / 100')+'</h2><span class="tag">'+esc(a.source)+'</span></div><p>'+esc(a.issue||'A keyword match is a lead to verify. Read the original before making a decision.')+'</p>'+a.proof.map(p=>'<div class="proof"><b>'+esc(p.keywords)+' · '+(p.line?p.weight:0)+' / '+p.weight+'</b><p class="wraptext">'+esc(p.line||'No direct match')+'</p></div>').join('')+'<details><summary>Extracted text</summary><pre>'+esc(a.text)+'</pre></details>'+(a.issue?'<button id="repair">Enter verified text</button>':'')+'<form class="stack" style="margin-top:18px" id="decision"><label>Reviewer note<textarea id="memo" maxlength="2000">'+esc(a.memo)+'</textarea></label><label>Human decision<select id="decide">'+['','Shortlisted','Hold','Declined'].map(x=>'<option value="'+x+'" '+(a.decision===x?'selected':'')+'>'+(x||'Awaiting review')+'</option>').join('')+'</select></label><div class="bar"><button type="button" class="bad" id="delete">Delete record</button><button class="go">Save review</button></div></form>');
+ if($('repair'))$('repair').onclick=()=>{
+  modal('Correct extracted text','<form id="correct" class="stack"><label>Copy the text from the original CV<textarea rows="12" maxlength="60000" required id="copycv"></textarea></label><small>Saving recalculates the score and reopens human review. Your note will be retained.</small><button class="go">Save and rescore</button></form>');
+  $('correct').onsubmit=async e=>{e.preventDefault();let cv=$('copycv').value.trim();if(!cv)return;
+   const before=people.find(p=>p.id===a.id),next={...before,text:cv,issue:'',decision:'',reviewed:'',source:before.source+' · corrected'};await db.put([next]);people=people.map(p=>p.id===a.id?next:p);$('dialog').close();select('all');toast('Text updated. Score '+assess(next).pts+' / 100.')
+  }
+ };
  $('decision').onsubmit=async e=>{e.preventDefault();let v=people.find(x=>x.id===a.id);const next={...v,memo:$('memo').value,decision:$('decide').value,reviewed:new Date().toISOString()};await db.put([next]);Object.assign(v,next);$('dialog').close();render()};
  $('delete').onclick=async()=>{if(confirm('Delete this applicant from this device?')){await db.remove(a.id);people=people.filter(x=>x.id!==a.id);$('dialog').close();render()}}
 };
 $('download').onclick=()=>exportCSV('applicants.csv',[['Applicant','Source','Role','Score','Group','Decision','Notes','Reviewed',...rules.items.map(([rule,w])=>rule+' ('+w+'%)')],...shown.map(a=>[a.name,a.source,rules.title,a.issue?'':a.pts,a.group,a.decision,a.memo,a.reviewed,...a.proof.map(x=>x.line)])]);
 $('erase').onclick=async()=>{if(people.length&&confirm('Delete all '+people.length+' applications from this browser? Export any records you need first.')){await db.clear();people=[];select('all')}};
-function sources(){modal('Intake sources','<div class="stack"><b>From your computer</b><p>Import multiple PDFs or text files. For spreadsheet submissions use CSV columns <b>name</b> and <b>text</b> containing the résumé text. Unreadable files stay in manual review.</p><b>Gmail and Google Forms</b><p>Use a private Google Apps Script project. Only label recruitment mail <b>CareerIntake</b>. The script reads PDF and TXT attachments and, optionally, files from a form you own. You must authorize Google access. Check quotas before a large batch.</p><p>Enabling creates a private ingestion URL. CV text and filenames pass through an encrypted queue until received or up to about eight days. Only enable with permission to process candidate data. Keep this browser storage and script private.</p><button class="go" id="install">'+(pipe.on()?'Replace intake key and download script':'Enable and download Google script')+'</button><div id="installed"></div><a href="https://script.google.com/home" target="_blank" rel="noopener">Open Google Apps Script ↗</a>'+(pipe.on()?'<button class="bad" id="disable">Disable and clear pending inbox</button>':'')+'</div>');
- $('install').onclick=async()=>{let btn=$('install');btn.disabled=true;try{const r=await fetch('intake.gs');if(!r.ok)throw Error('Script unavailable');const script=await r.text(),secret=rand(),url=await pipe.setup({channel:'Applications',secret});download('CareerIntake.gs',script.replace('YOUR_ENDPOINT',url).replace('YOUR_INGEST_TOKEN',secret));$('installed').innerHTML='<b>Finish in your Google account</b><ol><li>Paste the downloaded script into a new private project.</li><li>Enable Drive API under Services. For Forms set FORM_ID and use a file upload question.</li><li>Run install once and grant permissions. Label application threads CareerIntake. The script checks every 10 minutes.</li><li>Open this workspace to collect and score CVs. Verify unreadable files manually.</li></ol>';render()}catch(e){$('installed').textContent=e.message}finally{btn.disabled=false}};
+function sources(){modal('Intake sources','<div class="stack"><b>From your computer</b><p>Import multiple PDFs or text files. For spreadsheet submissions use CSV columns <b>name</b> and <b>text</b> containing the résumé text. Unreadable files stay in manual review.</p><b>Gmail and Google Forms</b><p>Use a private Google Apps Script project. Only label recruitment mail <b>CareerIntake</b>. The script reads PDF, DOCX and TXT attachments and, optionally, CV uploads from a form you own. It includes the sender or respondent email when available. You must authorize Google access. Check quotas before a large batch.</p><p>Enabling creates a private ingestion URL. CV text, contact details and filenames pass through an encrypted queue until received or up to about eight days. Only enable with permission to process candidate data. Keep this browser storage and script private.</p><button class="go" id="install">'+(pipe.on()?'Replace intake key and download script':'Enable and download Google script')+'</button><div id="installed"></div><a href="https://script.google.com/home" target="_blank" rel="noopener">Open Google Apps Script ↗</a>'+(pipe.on()?'<button class="bad" id="disable">Disable and clear pending inbox</button>':'')+'</div>');
+ $('install').onclick=async()=>{let btn=$('install');btn.disabled=true;try{if(pipe.on()&&!confirm('Rotate the intake key? Your old Google script will stop delivering until you update it.'))return;const r=await fetch('intake.gs');if(!r.ok)throw Error('Script unavailable');const script=await r.text(),secret=rand(),url=await pipe.setup({channel:'Applications',secret});download('CareerIntake.gs',script.replace('YOUR_ENDPOINT',url).replace('YOUR_INGEST_TOKEN',secret));$('installed').innerHTML='<b>Finish in your Google account</b><ol><li>Paste the downloaded script into a new private project.</li><li>Enable Drive API under Services. For Forms set FORM_ID and set CV_QUESTION to the exact title of your CV upload question.</li><li>Run install once and grant permissions. Label application threads CareerIntake. The script checks every 10 minutes.</li><li>Open this workspace to collect and score CVs. Verify unreadable files manually.</li></ol>';render()}catch(e){$('installed').textContent=e.message}finally{btn.disabled=false}};
  if($('disable'))$('disable').onclick=pipe.remove}
 $('link').onclick=sources;
 const sync=manual=>pipe.sync(async list=>{await append(list.map(x=>row(x.name,x.text,x.source,x.event)));render()},manual);

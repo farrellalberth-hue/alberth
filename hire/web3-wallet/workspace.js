@@ -1,6 +1,6 @@
 const baseToken='https://alberth-web3-wallet.vercel.app/assets/',logo=s=>'<img class="token" width="28" height="28" alt="'+s+'" src="'+baseToken+s.toLowerCase()+'.png">';
 const main='0x1',test='0xaa36a7',contracts={ETH:'0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2',USDT:'0xdac17f958d2ee523a2206206994597c13d831ec7',USDC:'0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48'},coins=Object.keys(contracts);
-const decimals=s=>s==='ETH'?18:6,hex=n=>'0x'+n.toString(16),word=x=>(typeof x==='bigint'?x.toString(16):x.replace(/^0x/,'')).padStart(64,'0'),addr=x=>/^0x[a-f\d]{40}$/i.test(x)&&!/^0x0{40}$/i.test(x);
+const decimals=s=>s==='ETH'?18:6,hex=n=>'0x'+n.toString(16),word=x=>(typeof x==='bigint'?x.toString(16):x.replace(/^0x/,'')).padStart(64,'0'),addr=x=>/^0x[a-fA-F\d]{40}$/.test(x)&&!/^0x0{40}$/i.test(x);
 function units(value,s){const d=decimals(s);if(!/^(0|[1-9]\d{0,11})(\.\d{1,18})?$/.test(value))throw Error('Enter a positive decimal amount.');const [a,b='']=value.split('.');if(b.length>d)throw Error(s+' allows '+d+' decimal places.');const n=BigInt(a+b.padEnd(d,'0'));if(!n)throw Error('Enter a positive amount.');return n}
 function format(n,s){if(n==null)return '—';const d=decimals(s),a=n.toString().padStart(d+1,'0');return (a.slice(0,-d)+'.'+a.slice(-d)).replace(/\.?0+$/,'')||'0'}
 let provider,account='',chain='',balance={},mode='swap',from='ETH',to='USDT',amount='',epoch=0,ticket=0,pending=false;
@@ -42,11 +42,11 @@ function bucket(incoming){
 function ticketView(){
  ticket++;for(const b of $('modes').children)b.classList.toggle('act',b.dataset.mode===mode);
  if(mode==='receive'){
-  $('order').innerHTML=!account?'<button class="go" id="get">Connect wallet</button>':![main,test].includes(chain)?'<p>Switch network first.</p>':'<span class="tag">'+network()+'</span><strong>'+account+'</strong><small>Only receive '+(chain===test?'Sepolia test ETH':'ETH and Ethereum ERC-20 tokens')+' here. Never send native BTC or Solana to this address.</small><button class="go" id="get">Copy address</button>';
-  if($('get'))$('get').onclick=()=>account?copyText(account):connect();return
+  $('order').innerHTML=!account?'<button class="go" id="get">Connect wallet</button>':![main,test].includes(chain)?'<p>Switch network first.</p>':'<div class="qrTag"><span class="tag">'+network()+'</span><small>Address only</small></div><canvas id="addressQR" aria-label="Wallet address QR code"></canvas><strong class="address">'+account+'</strong><small>Verify the network and address after scanning. Only receive '+(chain===test?'Sepolia test ETH':'ETH and Ethereum ERC-20 tokens')+' here. Never send native BTC or Solana to this address.</small><button class="go" id="get">Copy address</button>';
+  if($('addressQR')){if(window.addressQR)addressQR($('addressQR'),account);else $('addressQR').hidden=true}if($('get'))$('get').onclick=()=>account?copyText(account):connect();return
  }
  if(mode==='send'&&chain===test){from='ETH';to='USDT'}
- $('order').innerHTML=bucket(false)+(mode==='swap'?'<button id="flip" aria-label="Reverse pair">'+ic('arrow-down-up')+'</button>'+bucket(true)+'<button class="go" id="quoteNow">'+(account?'Get on-chain quote':'Connect to quote')+'</button><button id="dex">Continue to Uniswap ↗</button><small id="quoteNote">Ethereum mainnet. Check the final rate, slippage and fees on Uniswap before signing. Rates can change.</small>':'<label>Recipient<input id="recipient" placeholder="0x…" maxlength="42" autocomplete="off"></label><button class="go" id="transfer">'+(account?'Review transfer':'Connect wallet')+'</button><small>Confirm the exact network and address. Mainnet transfers use real assets and cannot be reversed.</small>')+'<small class="danger" id="issue" role="alert"></small>';
+ $('order').innerHTML=bucket(false)+(mode==='swap'?'<button id="flip" aria-label="Reverse pair">'+ic('arrow-down-up')+'</button>'+bucket(true)+'<button class="go" id="quoteNow">'+(account?'Get on-chain quote':'Connect to quote')+'</button><button id="dex">Continue to Uniswap ↗</button><small id="quoteNote">Ethereum mainnet. Check the final rate, slippage and fees on Uniswap before signing. Rates can change.</small>':'<label>Recipient<input id="recipient" placeholder="0x…" autocapitalize="none" spellcheck="false" autocomplete="off"></label><button class="go" id="transfer">'+(account?'Review transfer':'Connect wallet')+'</button><small>Confirm the exact network and address. Mainnet transfers use real assets and cannot be reversed.</small>')+'<small class="danger" id="issue" role="alert"></small>';
  $('qty').oninput=()=>{ticket++;amount=$('qty').value.trim();$('issue').textContent='';if($('estimate')){$('estimate').value='';$('quoteNote').textContent='Request a new quote for this amount.';$('quoteNow').disabled=false}};
  $('inCoin').onchange=()=>{let next=$('inCoin').value;if(next===to)to=from;from=next;ticketView()};
  if(mode==='send'){$('transfer').onclick=review;return}
@@ -89,19 +89,36 @@ async function review(){
  if(funds.ETH<fee+(s==='ETH'?n:0n))throw Error('Insufficient ETH for estimated network fee.');
  if(stamp!==ticket||epoch!==id||$('recipient').value.trim()!==recipient)return;
  modal(c===main?'Real transfer · Mainnet':'Test transfer · Sepolia','<div class="stack"><h2 class="flex">'+logo(s)+format(n,s)+' '+s+'</h2><div>Recipient<br><strong>'+recipient+'</strong></div><small>From '+a+'</small><p>Estimated fee '+format(fee,'ETH')+' ETH. Final fees appear in your wallet. Check every character of the address.</p><label class="flex"><input type="checkbox" id="approved">I verified the amount, recipient and network.</label><button class="go" id="sign" disabled>Confirm in wallet</button><small id="report"></small></div>');
- const deadline=Date.now()+45000;$('approved').onchange=()=>$('sign').disabled=!$('approved').checked;
+ const deadline=Date.now()+45000;const originalSign=$('sign');setTimeout(()=>{if($('sign')===originalSign&&$('dialog').open&&!pending){originalSign.disabled=true;$('approved').disabled=true;$('report').textContent='Review expired. Close this panel and refresh the fee estimate.'}},45001);$('approved').onchange=()=>$('sign').disabled=!$('approved').checked;
  $('sign').onclick=async e=>{if(pending||!$('approved').checked)return;pending=true;e.currentTarget.disabled=true;$('approved').disabled=true;
  try{await sameAccount(a,c,id);if(stamp!==ticket||deadline<Date.now()||!$('dialog').open)throw Error();
  const hash=await rpc('eth_sendTransaction',[tx]);if(!/^0x[0-9a-f]{64}$/i.test(hash))throw Error();
- if(epoch===id){$('dialog').close();$('receipt').innerHTML='<a href="'+explorer()+'/tx/'+hash+'" target="_blank" rel="noopener">Submitted · Check receipt ↗</a>';amount='';ticketView();$('assets').scrollIntoView({block:'center'})}
+ if(epoch===id){$('dialog').close();$('receipt').innerHTML='<a href="'+explorer()+'/tx/'+hash+'" target="_blank" rel="noopener">Submitted · Check receipt ↗</a>';amount='';ticketView();$('assets').scrollIntoView({block:'center'});track(hash,id,c)}
  }catch{if($('report'))$('report').textContent='No confirmed result. Check wallet activity before retrying.'}finally{pending=false}}
  }catch(e){issue.textContent=e.code?'Wallet could not simulate this transfer. Verify funds, recipient and network.':e.message}finally{btn.disabled=false}
+}
+async function track(hash,id,c){
+ const link=$('receipt').querySelector('a');
+ for(let i=0;i<30;i++){
+  await new Promise(resolve=>setTimeout(resolve,6000));
+  if(epoch!==id||chain!==c||!link.isConnected)return;
+  try{
+   const r=await rpc('eth_getTransactionReceipt',[hash]);
+   if(!r||epoch!==id||!link.isConnected||r.transactionHash?.toLowerCase()!==hash.toLowerCase())continue;
+   if(r.status!=='0x0'&&r.status!=='0x1')continue;
+   link.textContent=(r.status==='0x1'?'Included in block':'Failed on-chain')+' · View receipt ↗';
+   const latest=await readFunds(account,c);
+   if(epoch===id&&chain===c){balance=latest;funds()}
+   return
+  }catch{}
+ }
+ if(epoch===id&&link.isConnected)link.textContent='Status unknown · Check explorer before retrying ↗'
 }
 $('modes').onclick=e=>{if(e.target.dataset.mode){mode=e.target.dataset.mode;amount='';ticketView()}};
 $('speak').onclick=()=>{
  const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
  if(!Speech)return $('transcript').textContent='Speech unavailable. Enter the amount and tokens in the ticket.';
- const mic=new Speech();mic.lang='en-US';mic.onstart=()=>$('transcript').textContent='Listening for amount and pair…';mic.onerror=()=>$('transcript').textContent='Microphone unavailable. Enter the swap manually.';
- mic.onresult=e=>{let t=e.results[0][0].transcript.toUpperCase().replace(/ETHEREUM|ETHER\b/g,'ETH').replace(/TETHER/g,'USDT').replace(/U\s*S\s*D\s*([TC])/g,'USD$1');let m=t.match(/^(?:SWAP )?(\d+(?:\.\d+)?) (ETH|USDT|USDC) (?:TO|FOR|INTO) (ETH|USDT|USDC)[.?!]?$/);if(!m||m[2]===m[3])return $('transcript').textContent='Use the example format. No order was placed.';mode='swap';amount=m[1];from=m[2];to=m[3];ticketView();$('transcript').textContent=t+' · Review the amount before continuing.'};mic.start()
+ const mic=new Speech();$('speak').disabled=true;mic.onend=()=>$('speak').disabled=false;mic.lang='en-US';mic.onstart=()=>$('transcript').textContent='Listening for amount and pair…';mic.onerror=()=>$('transcript').textContent='Microphone unavailable. Enter the swap manually.';
+ mic.onresult=e=>{let t=e.results[0][0].transcript.toUpperCase().replace(/\bTETHER\b/g,'USDT').replace(/\b(?:ETHEREUM|ETHER|E\s*T\s*H)\b/g,'ETH').replace(/\bUSD COIN\b/g,'USDC').replace(/\bU\s*S\s*D\s*([TC])\b/g,'USD$1').replace(/\s+/g,' ').trim();let m=t.match(/^(?:SWAP )?(\d+(?:\.\d+)?) (ETH|USDT|USDC) (?:TO|FOR|INTO) (ETH|USDT|USDC)[.?!]?$/);if(!m||m[2]===m[3])return $('transcript').textContent='Use the example format. No order was placed.';mode='swap';amount=m[1];from=m[2];to=m[3];ticketView();$('transcript').textContent=t+' · Review the amount before continuing.'};try{mic.start()}catch{$('speak').disabled=false;$('transcript').textContent='Speech unavailable. Type your amount instead.'}
 };
 funds();ticketView();
