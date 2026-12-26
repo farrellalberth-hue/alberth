@@ -1,0 +1,239 @@
+// Only project metadata is shared between pages. Examples run in memory.
+const projects=[
+ {
+  "slug": "viel",
+  "name": "VIEL",
+  "categories": [
+   "ai",
+   "web",
+   "design"
+  ],
+  "cover": 10
+ },
+ {
+  "slug": "web3-wallet",
+  "name": "Alberth Web3 Wallet",
+  "categories": [
+   "design"
+  ],
+  "cover": 0
+ },
+ {
+  "slug": "alberth-docs",
+  "name": "Alberth Docs",
+  "categories": [
+   "web"
+  ],
+  "cover": 1
+ },
+ {
+  "slug": "trade-atelier",
+  "name": "Trade Atelier",
+  "categories": [
+   "web",
+   "design"
+  ],
+  "cover": 2
+ },
+ {
+  "slug": "workflow-ai",
+  "name": "Workflow AI",
+  "categories": [
+   "ai"
+  ],
+  "cover": 3
+ },
+ {
+  "slug": "sales-ai",
+  "name": "Alberth.AI",
+  "categories": [
+   "ai"
+  ],
+  "cover": 4
+ },
+ {
+  "slug": "career-ai",
+  "name": "Career AI",
+  "categories": [
+   "ai"
+  ],
+  "cover": 5
+ },
+ {
+  "slug": "medical",
+  "name": "Alberth Medical",
+  "categories": [
+   "design",
+   "web"
+  ],
+  "cover": 6
+ },
+ {
+  "slug": "transaction-lab",
+  "name": "Transaction Lab",
+  "categories": [
+   "web"
+  ],
+  "cover": 7
+ },
+ {
+  "slug": "alberth-erp",
+  "name": "Alberth ERP",
+  "categories": [
+   "web"
+  ],
+  "cover": 8
+ },
+ {
+  "slug": "learning-journey",
+  "name": "Learning Journey",
+  "categories": [
+   "design"
+  ],
+  "cover": 9
+ }
+];
+const $=(s,p=document)=>p.querySelector(s), $$=(s,p=document)=>[...p.querySelectorAll(s)];
+const id=$('.story').dataset.project;
+const filter=new URL(location.href).searchParams.get('from');
+const labels={ai:'AI',web:'Web',design:'UI/UX'};
+const subset=projects.filter(p=>p.categories.includes(filter));
+if(subset.some(p=>p.slug===id)){
+ const num=subset.findIndex(p=>p.slug===id);
+ const prev=subset.at(num-1),next=subset[(num+1)%subset.length];
+ const back='../?show='+filter+'#'+id;
+ const source=$('.trail'),end=$('.end-links .text-link');
+ source.href=end.href=back;
+ $('span',source).textContent=end.textContent=labels[filter]+' projects';
+ const targets=$$('.pager a');
+ for(const [i,p] of [prev,next].entries()){
+   targets[i].href='../'+p.slug+'/?from='+filter;
+   targets[i].setAttribute('aria-label',(i?'Next':'Previous')+' project, '+p.name);
+ }
+ const two=n=>String(n).padStart(2,'0');
+ $('.pager span').innerHTML=two(num+1)+' <i>/</i> '+two(subset.length);
+ $('.next-case').href=targets[1].href;
+ $('.next-case b').textContent=next.name;
+ $('.peek .plate').className='plate f'+Math.floor(next.cover/4)+' q'+(next.cover%4)
+}
+if($('.walk')) setup();
+function setup(){
+ const tabs=$$('[data-step]'),stages=$$('.stage'),manual=$$('.manual'),pickers=$$('[data-choice]');
+ const changed=(el,value)=>{if(el.textContent!==String(value))el.textContent=value};
+ const output=(key,value)=>$$('[data-out="'+key+'"]').forEach(el=>changed(el,value));
+ function sample(step,focus,sub,tag){
+   const el=stages[step];
+   if(focus!==null)changed($('.sample-text strong',el),focus);
+   if(sub!==null)changed($('.sample-text p',el),sub);
+   if(tag)changed($('.mini-top small',el),tag)
+ }
+ const usd=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'});
+ const action=name=>$('[data-act="'+name+'"]');
+ const stock=id==='alberth-erp'?12:8;
+ let choice=0,qty=stock===12?3:2,approved=false,issued=0;
+ function update(){
+  for(const b of pickers)b.setAttribute('aria-pressed',Number(b.dataset.choice)===choice);
+  if(id==='web3-wallet'){
+   const amount=manual[0].valueAsNumber;
+   const valid=Number.isFinite(amount)&&manual[0].validity.valid;
+   sample(0,'“Swap '+['0.5','1','2'][choice]+' ETH to USDC”','Transcript ready');
+   sample(1,valid?amount+' ETH':'Check the amount',valid?'Receive in USDC':'Enter 0.01 to 99 ETH');
+   sample(2,valid?amount+' ETH → USDC':'Amount needed',valid?'Simulation only. No funds move.':'Return to Edit and check the amount.',valid?'Preview':'Edit');
+  }else if(id==='alberth-docs'){
+   const title=manual[0].value.trim()||'Untitled';
+   sample(0,'Launch checklist','Headings · Lists · Emphasis','Draft');
+   sample(1,title,choice?'Mia can read this draft.':'Mia can edit this draft.',choice?'View only':'Can edit');
+   sample(2,'Word copy',choice?'Mia keeps viewer access.':'Mia keeps editor access.','Preview');
+   output('filename',title+'.docx');
+  }else if(id==='trade-atelier'){
+   sample(0,choice?'BTC · Short':'BTC · Long','Reason · Breakout retest');
+   const value=Number($('[type="range"]').value);
+   $('.trade-plot').style.setProperty('--split',value+'%');
+   sample(1,choice?'Short setup':'Long setup',value<55?'Slide right to see the next candles.':'Compare the move with your entry.',value<55?'Before':'After');
+   sample(2,manual[0].value.trim()||'What did you notice?',choice?'BTC · Short · Breakout':'BTC · Long · Breakout','Reflection');
+  }else if(id==='workflow-ai'){
+   const ref=choice?'002':'001',total=choice?840:1250;
+   const entered=manual[0].valueAsNumber,valid=Number.isFinite(entered)&&manual[0].validity.valid,matched=valid&&entered===total;
+   sample(0,'Invoice '+ref,(choice?'Field Goods':'Studio Supply')+' · '+usd.format(total));
+   sample(1,'Original '+usd.format(total),matched?'The extracted total matches.':'Correct the amount to match the original.',matched?'Matched':'Check');
+   sample(2,'Invoice '+ref,approved?'1 sample record ready for export.':matched?usd.format(total)+' · Ready for review':'Return to Check to resolve the mismatch.',approved?'Approved':matched?'Review':'On hold');
+   const b=action('approve');b.disabled=!matched||approved;changed(b,approved?'Sample approved':'Approve sample');
+  }else if(id==='sales-ai'){
+   const q=choice?'“Can we try it before buying?”':'“Do you offer a team plan?”';
+   sample(0,q,'Example conversation');
+   sample(1,choice?'Trial request':'Team pricing',choice?'Open question · What to test':'Open question · Seat count');
+   sample(2,choice?'“What would you like to test first?”':'“How many seats do you need?”','Draft only. No message sent.');
+   output('quote',q);
+  }else if(id==='career-ai'){
+   sample(0,'Project experience','Built a responsive portfolio with React.');
+   sample(1,choice?'React':'Keyboard access',choice?'The project names this skill.':'No keyboard test is mentioned.',choice?'Found':'Missing');
+   output('evidence',choice?'React appears in the project description.':'A responsive layout alone doesn’t show keyboard support.');
+   sample(2,choice?'Show the component':'Describe a test','Only use an example you can verify.');
+   output('change',choice?'What did you build with React?':'Which controls did you check with Tab?');
+  }else if(id==='medical'){
+   const name='Label '+String.fromCharCode(65+choice);
+   sample(0,'Sample '+name.slice(-1),'Select one of the seven packages.');
+   sample(1,name,'Choose a label to change the selection.');
+   sample(2,name,'Open the full catalog for source links.','Education');
+  }else if(id==='transaction-lab'||id==='alberth-erp'){
+   const left=stock-qty;
+   output('qty',qty);action('minus').disabled=qty<=1;action('plus').disabled=qty>=stock;
+   $$('.stock-units').forEach((track,j)=>{
+     const count=id==='alberth-erp'&&j===0?stock:left;
+     $$('i',track).forEach((b,i)=>b.classList.toggle('spent',i>=count));
+   });
+   if(id==='transaction-lab'){
+     sample(0,qty+' × $12.00','Available stock · 8 units');
+     sample(1,left+(left===1?' unit':' units')+' left','Order total · '+usd.format(qty*12));
+     sample(2,issued?'1 invoice':'Ready to issue',issued>1?'Same order, same invoice · INV-001':issued?'INV-001 · '+usd.format(qty*12):'Order total · '+usd.format(qty*12),issued?'Issued':'Preview');
+     changed(action('invoice'),issued?'Request again':'Issue sample invoice');
+   }else{
+     sample(1,qty+(qty===1?' unit':' units')+' sold','House blend · 12 in stock');
+     sample(2,left+(left===1?' unit':' units')+' left','12 received · '+qty+' sold');
+   }
+  }else if(id==='learning-journey'){
+   const topic=choice?'Interface design':'Finance',related=choice?'Typography':'Statistics';
+   sample(0,topic,'Choose a starting subject.');
+   sample(1,choice?'Visual hierarchy':'Risk and return',choice?'Compare a heading with body text.':'Compare two samples with equal averages.');
+   output('read',choice?'Which line do you read first?':'How widely do the values vary?');
+   sample(2,related,choice?'Type size and contrast':'Variance and standard deviation');
+   output('topic',topic);output('related',related);
+  }
+ }
+ function switchStep(index){
+  tabs.forEach((t,i)=>t.setAttribute('aria-pressed',i===index));
+  stages.forEach((s,i)=>s.hidden=i!==index);
+  update()
+ }
+ function reset(){
+  qty=stock===12?3:2;choice=issued=0;approved=false;
+  for(const el of [...manual,...$$('.sample-tools input[type="range"]')]){
+    if(el.tagName==='SELECT')el.selectedIndex=0;else el.value=el.defaultValue
+  }
+ }
+ for(const b of pickers)b.onclick=()=>{
+  choice=+b.dataset.choice;approved=false;
+  if(id==='web3-wallet')manual[0].value=[.5,1,2][choice];
+  if(id==='workflow-ai')manual[0].value=choice?480:1250;
+  if(id==='medical')manual[0].selectedIndex=choice;
+  update()
+ };
+ for(const el of $$('.sample-tools input,.sample-tools select'))el.oninput=()=>{
+  if(id==='medical')choice=el.selectedIndex;
+  approved=false;update()
+ };
+ for(const el of $$('[data-act]'))el.onclick=()=>{
+  if(['plus','minus'].includes(el.dataset.act)){qty=Math.max(1,Math.min(stock,qty+(el.dataset.act==='plus'?1:-1)));issued=0}
+  else if(el.dataset.act==='invoice')issued++;
+  else if(el.dataset.act==='approve')approved=true;
+  update()
+ };
+ tabs.forEach((b,i)=>b.onclick=()=>switchStep(i));
+ $$('.advance').forEach((btn,i)=>btn.onclick=()=>{
+   const next=(i+1)%tabs.length;if(next===0)reset();
+   switchStep(next);tabs[next].focus({preventScroll:true});
+   const top=$('.story-controls').getBoundingClientRect().top;
+   if(top<$('#topbar').getBoundingClientRect().bottom)$('.story-controls').scrollIntoView({block:'start'});
+ });
+ update()
+}

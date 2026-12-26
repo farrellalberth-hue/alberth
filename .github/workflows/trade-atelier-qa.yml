@@ -10,50 +10,21 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
       - run: npm install --no-save playwright@1.58.2
       - run: npx playwright install --with-deps chromium
-      - name: Browser smoke and persistence test
+      - name: Desktop and mobile regression + production baseline
         run: |
           python3 -m http.server 8765 --bind 127.0.0.1 &
-          node <<'JS'
-          const {chromium}=require('playwright');
-          (async()=>{
-            const browser=await chromium.launch({headless:true});
-            const page=await browser.newPage();
-            const errors=[];
-            page.on('pageerror',e=>errors.push(e.message));
-            await page.goto('http://127.0.0.1:8765/hire/wealth/');
-            await page.locator('[data-view="journal"]').click();
-            console.log('JOURNAL_DEBUG',JSON.stringify(await page.evaluate(()=>({hidden:document.querySelector('#journal').hidden,errors:window.__qaErrors||[],visibility:getComputedStyle(document.querySelector('#setupPair')).display,html:document.querySelector('#journal').outerHTML.slice(0,130)}))));
-            if(errors.length)throw Error('Startup browser JS errors: '+errors.join(' | '));
-            await page.locator('#setupPair').fill('TESTQA');
-            await page.locator('#setupReason').fill('fibo deviation resistance');
-            await page.locator('#setupOutcome').selectOption('win');
-            await page.locator('#setupForm button[type=submit]').click();
-            await page.locator('[data-edit-setup]').first().waitFor();
-            await page.locator('[data-view="analytics"]').click();
-            const analytics=page.locator('#strategyWinRates');
-            if(!((await analytics.innerText()).includes('100.0%')))throw Error('TP win rate missing');
-            await page.locator('[data-view="journal"]').click();
-            await page.locator('[data-edit-setup]').first().click();
-            await page.locator('#setupOutcome').selectOption('loss');
-            await page.locator('#setupReason').fill('fibo deviation resistance retest');
-            await page.locator('#setupForm button[type=submit]').click();
-            await page.locator('[data-view="analytics"]').click();
-            if(!((await analytics.innerText()).includes('0.0%')))throw Error('SL update missing');
-            await page.reload();
-            await page.locator('[data-view="analytics"]').click();
-            if(!((await analytics.innerText()).includes('0.0%')))throw Error('Persistence failed');
-            await page.locator('[data-view="journal"]').click();
-            if(!((await page.locator('#strategyTabs').innerText()).toLowerCase().includes('fibonacci')))throw Error('Fibonacci auto tab missing');
-            if(errors.length)throw Error('Browser JS errors: '+errors.join(' | '));
-            console.log('PASS: create, TP, edit SL, analytics, refresh, automatic strategy tab, no JS errors');
-            await browser.close();
-          })().catch(e=>{console.error(e);process.exit(1)});
-          JS
+          node tests/trade-atelier-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: trade-atelier-screenshots
+          path: qa-artifacts/
+          retention-days: 3
