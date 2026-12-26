@@ -662,3 +662,15 @@ nav a{font-weight:460}
  @keyframes appear{from{opacity:0}to{opacity:1}}
  @keyframes unveil{from{transform:scale(1.09)}to{transform:scale(1)}}
 }
+
+.logo img{object-fit:contain;transition:filter .3s,transform .4s var(--gate)}.logo:hover img{filter:drop-shadow(0 0 9px #6198ff99);transform:scale(1.08)}
+[data-object]{pointer-events:none;position:absolute;inset:0;display:block;contain:strict;overflow:hidden;border-radius:inherit}
+[data-object] canvas{display:block;width:100%;height:100%}
+.case-title .app-mark{width:39px;height:39px;margin-right:15px;vertical-align:middle}.case-title .kicker:has(.app-mark):before{display:none}
+.cover .foot{pointer-events:none}.foot a{pointer-events:auto}.cover .hint{bottom:9%}
+@media(max-width:760px) and (orientation:portrait){.cover #berth{bottom:2%}.case-title .app-mark{width:32px;height:32px;margin-right:10px}}
+@media(prefers-reduced-motion:no-preference){.work-card:not([hidden]) .legend{animation:entering .6s var(--gate)}.story .stage:not([hidden]){animation:afstage .38s var(--gate)}@keyframes afstage{from{opacity:.55;translate:14px 0;filter:blur(2px)}}}
+
+#mini #mini-toggle,.mini-control #mini-toggle,button#mini-toggle{display:none!important}
+
+.peek{position:relative;isolation:isolate;overflow:hidden}

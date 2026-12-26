@@ -67,10 +67,10 @@ const withIcons=(btn,on,label,offLabel)=>{
  $('use',btn).setAttribute('href',on?'#pause':'#play');
 };
 function sync(){
- $('#number').textContent='0'+(mode+1);
- $('#chapter').textContent=names[mode];
- for(const group of ['.ticks','.chapters'])$$('button',$(group)).forEach((b,i)=>b.setAttribute('aria-pressed',mode===i));
- withIcons($('.motion'),state.motion,'Pause motion','Resume motion');
+
+
+ for(const group of ['.chapters'])$$('button',$(group)).forEach((b,i)=>b.setAttribute('aria-pressed',mode===i));
+
  withIcons($('.film-play'),state.tour===1,'Pause sequence','Play sequence');
 }
 function setMode(i){
@@ -85,7 +85,7 @@ function tick(t,index,end){
   if(automatic){
    // Hold the title composition, play the five chapters once, then return to Cortex.
    const linger=Math.abs(t-chapters[index]);
-   state.rate=linger < .42 ? (index===0 ? .145 : .38) : 1;
+   state.rate=linger < .25 ? .82 : 1.18;
    if(index!==mode){mode=index;sync()}
    if(end){automatic=false;state.tour=0;mode=state.mode=0;sync()}
   }
@@ -124,16 +124,16 @@ function closeTheater(){
 }
 viewer.onclose=closeTheater;
 $('.close-view').onclick=()=>viewer.close();
-$('.expand').onclick=()=>theater(false);
-$('.motion').onclick=$('.film-play').onclick=changeMotion;
-$('.prev').onclick=()=>setMode(mode-1);
-$('.next').onclick=()=>setMode(mode+1);
+
+$('.film-play').onclick=changeMotion;
+
+
 $('#scrub').oninput=e=>seek(+e.target.value,false);
 $('.replay').onclick=()=>seek(0,true);
 $('#closer').onclick=()=>state.zoom=Math.min(3,state.zoom*1.2);
 $('#further').onclick=()=>state.zoom=Math.max(.5,state.zoom/1.2);
 $('#reset').onclick=()=>{state.zoom=1;state.reset++};
-for(const g of ['.ticks','.chapters']){
+for(const g of ['.chapters']){
  names.forEach((name,i)=>{
   const b=document.createElement('button');
   b.title=name;b.setAttribute('aria-label',name);
@@ -173,7 +173,7 @@ async function init(){
   if(viewer.open)viewer.close();
   universe.classList.add('offline');
   $('.hint').textContent='3D scene unavailable';
-  $$('.transport,[data-film],#enlarge,.v-bar').forEach(b=>b.hidden=true);
+  $$('[data-film],#enlarge,.v-bar').forEach(b=>b.hidden=true);
   $('#mini')?.classList.add('offline');
   console.warn(e);
  }

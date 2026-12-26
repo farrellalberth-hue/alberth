@@ -1,97 +1,106 @@
 // Only project metadata is shared between pages. Examples run in memory.
 const projects=[
- {
-  "slug": "viel",
-  "name": "VIEL",
-  "categories": [
-   "ai",
-   "web",
-   "design"
-  ],
-  "cover": 10
- },
- {
-  "slug": "web3-wallet",
-  "name": "Alberth Web3 Wallet",
-  "categories": [
-   "design"
-  ],
-  "cover": 0
- },
- {
-  "slug": "alberth-docs",
-  "name": "Alberth Docs",
-  "categories": [
-   "web"
-  ],
-  "cover": 1
- },
- {
-  "slug": "trade-atelier",
-  "name": "Trade Atelier",
-  "categories": [
-   "web",
-   "design"
-  ],
-  "cover": 2
- },
- {
-  "slug": "workflow-ai",
-  "name": "Workflow AI",
-  "categories": [
-   "ai"
-  ],
-  "cover": 3
- },
- {
-  "slug": "sales-ai",
-  "name": "Alberth.AI",
-  "categories": [
-   "ai"
-  ],
-  "cover": 4
- },
- {
-  "slug": "career-ai",
-  "name": "Career AI",
-  "categories": [
-   "ai"
-  ],
-  "cover": 5
- },
- {
-  "slug": "medical",
-  "name": "Alberth Medical",
-  "categories": [
-   "design",
-   "web"
-  ],
-  "cover": 6
- },
- {
-  "slug": "transaction-lab",
-  "name": "Transaction Lab",
-  "categories": [
-   "web"
-  ],
-  "cover": 7
- },
- {
-  "slug": "alberth-erp",
-  "name": "Alberth ERP",
-  "categories": [
-   "web"
-  ],
-  "cover": 8
- },
- {
-  "slug": "learning-journey",
-  "name": "Learning Journey",
-  "categories": [
-   "design"
-  ],
-  "cover": 9
- }
+  {
+    "slug": "viel",
+    "name": "VIEL",
+    "categories": [
+      "ai",
+      "web",
+      "design"
+    ],
+    "cover": 10
+  },
+  {
+    "slug": "web3-wallet",
+    "name": "Alberth Web3 Wallet",
+    "categories": [
+      "design"
+    ],
+    "cover": 0
+  },
+  {
+    "slug": "alberth-docs",
+    "name": "Alberth Docs",
+    "categories": [
+      "web"
+    ],
+    "cover": 1
+  },
+  {
+    "slug": "trade-atelier",
+    "name": "Trade Atelier",
+    "categories": [
+      "web",
+      "design"
+    ],
+    "cover": 2
+  },
+  {
+    "slug": "wealth",
+    "name": "Alberth Wealth",
+    "categories": [
+      "web",
+      "design"
+    ],
+    "cover": 2
+  },
+  {
+    "slug": "workflow-ai",
+    "name": "Workflow AI",
+    "categories": [
+      "ai"
+    ],
+    "cover": 3
+  },
+  {
+    "slug": "sales-ai",
+    "name": "Alberth.AI",
+    "categories": [
+      "ai"
+    ],
+    "cover": 4
+  },
+  {
+    "slug": "career-ai",
+    "name": "Career AI",
+    "categories": [
+      "ai"
+    ],
+    "cover": 5
+  },
+  {
+    "slug": "medical",
+    "name": "Alberth Medical",
+    "categories": [
+      "design",
+      "web"
+    ],
+    "cover": 6
+  },
+  {
+    "slug": "transaction-lab",
+    "name": "Transaction Lab",
+    "categories": [
+      "web"
+    ],
+    "cover": 7
+  },
+  {
+    "slug": "alberth-erp",
+    "name": "Alberth ERP",
+    "categories": [
+      "web"
+    ],
+    "cover": 8
+  },
+  {
+    "slug": "learning-journey",
+    "name": "Learning Journey",
+    "categories": [
+      "design"
+    ],
+    "cover": 9
+  }
 ];
 const $=(s,p=document)=>p.querySelector(s), $$=(s,p=document)=>[...p.querySelectorAll(s)];
 const id=$('.story').dataset.project;
@@ -114,6 +123,7 @@ if(subset.some(p=>p.slug===id)){
  $('.pager span').innerHTML=two(num+1)+' <i>/</i> '+two(subset.length);
  $('.next-case').href=targets[1].href;
  $('.next-case b').textContent=next.name;
+ const art=$('.peek [data-object]');if(art)art.dataset.object=next.slug;
  $('.peek .plate').className='plate f'+Math.floor(next.cover/4)+' q'+(next.cover%4)
 }
 if($('.walk')) setup();
@@ -133,7 +143,14 @@ function setup(){
  let choice=0,qty=stock===12?3:2,approved=false,issued=0;
  function update(){
   for(const b of pickers)b.setAttribute('aria-pressed',Number(b.dataset.choice)===choice);
-  if(id==='web3-wallet'){
+  if(id==='wealth'){
+   const allocation=Number(manual[0].value)/100,shift=Number(manual[1].value)/100;
+   const delta=125000*allocation*shift,total=125000+delta;
+   sample(0,Math.round(allocation*100)+'% in BTC',usd.format(125000*allocation)+' of $125,000','Allocation');
+   sample(1,(shift>0?'+':'')+Math.round(shift*100)+'%',usd.format(100000*(1+shift))+' per BTC','What if');
+   sample(2,usd.format(total),(delta>0?'+':'')+usd.format(delta)+' overall · '+(100*delta/125000).toFixed(2)+'%','Scenario');
+   $('.allocation-ring').style.background='conic-gradient(var(--tint) '+(100*allocation)+'%,#223243 0)';
+  }else if(id==='web3-wallet'){
    const amount=manual[0].valueAsNumber;
    const valid=Number.isFinite(amount)&&manual[0].validity.valid;
    sample(0,'“Swap '+['0.5','1','2'][choice]+' ETH to USDC”','Transcript ready');

@@ -1,0 +1,50 @@
+@font-face{font-family:Geist;src:url(geist.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:Instrument;src:url(instrument.woff2) format('woff2');font-style:italic;font-display:swap}
+
+body,button,textarea,select,input,body :is(h1,h2,h3,h4,.brand,.logo,.title,.balance,.stat,.value,.eyebrow,.nav,.btn,.brand small){font-family:Geist,system-ui,sans-serif}
+body :is(h1,h2,h3){letter-spacing:-.05em;font-weight:550}
+body h1 em,.af-serif{font-family:Instrument,Georgia,serif;font-weight:400;font-style:italic;letter-spacing:-.022em}
+.af-logo{width:42px;height:42px;vertical-align:middle;margin-right:6px;object-fit:contain}
+.af-link{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:11px 16px;border-radius:99px;color:inherit;border:1px solid currentColor;text-decoration:none;font:540 14px Geist,sans-serif;margin:8px 0;max-width:100%}
+:focus-visible{outline:3px solid #527cff;outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){
+ html{scroll-behavior:smooth;scroll-padding-top:88px}
+ body :is(.product,.panel,.card,.cat,.metric,button,.btn,.af-link,.nav a){transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s,background-color .26s,border-color .26s}
+ button:active,.btn:active{scale:.98}
+ .page:not([hidden]),.view:not([hidden]),main:not([hidden]),[data-view]:is(section):not([hidden]){animation:afBring .48s cubic-bezier(.2,1,.3,1)}
+ @keyframes afBring{from{opacity:.74;translate:0 10px}}
+ .af-rise{animation:floatArt 6s ease infinite alternate}
+ @keyframes floatArt{to{transform:perspective(650px) rotateY(14deg) rotateX(6deg) translateY(-7px)}}
+}
+@media(prefers-reduced-motion:no-preference) and (hover:hover){
+ body :is(button:not(:disabled),.af-link,.btn):hover{transform:translateY(-2px)}
+ body :is(.product,.cat,.card:not(.hero),.metric):hover{transform:perspective(1200px) rotateX(1deg) translateY(-4px);box-shadow:0 15px 32px #1617350e}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+/* Keep tables and tab rails independently scrollable on small screens. */
+.shell>*{min-width:0}
+@media(max-width:950px){
+ .shell:has(.sidebar .nav){grid-template-columns:minmax(0,1fr)}
+ .shell :is(.nav,.side-nav){min-width:0;max-width:100%;scrollbar-width:none;scroll-padding:4px;overscroll-behavior-inline:contain}
+ .shell :is(.nav,.side-nav)::-webkit-scrollbar{display:none}
+ .shell :is(.grid,.layout,.columns,.card,.panel,.stack,.main,.stat,.metric,.two)>*{min-width:0}
+ .shell :is(input,textarea,select,svg){max-width:100%;min-width:0}
+ .shell .calendar{grid-template-columns:repeat(7,minmax(0,1fr))}
+ .shell :is(.intro,.top,.heading,.panelhead,.voice-feature-top){flex-wrap:wrap;gap:12px}
+ .shell .sidebar .nav{flex:1}
+}
+@media(max-width:900px){.shell:has(.side .nav){grid-template-columns:minmax(0,1fr)}}
+@media(max-width:850px){.shell:has(.side-nav){grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){
+ .shell :is(.layout,.grid,.columns,.stack,.two,.strategy-editor){grid-template-columns:minmax(0,1fr)}
+ .shell :is(.stats,.metrics){grid-template-columns:repeat(2,minmax(0,1fr))}
+ .shell :is(.card,.metric,.stats>div,.metrics>div){overflow-wrap:anywhere}
+ .shell .top{font-size:11px}
+ .shell .day{min-width:0;padding-inline:2px}
+ .shell .hero h2{font-size:clamp(26px,8vw,36px)}
+ .shell .panelhead{align-items:baseline}
+ .shell main .heading h1,.shell main .intro h1{font-size:clamp(30px,9vw,43px)}
+ .shell .top :is(.badge,.status){white-space:normal}
+ .shell .side-nav button{flex-shrink:0}
+ .shell :is(input,select,textarea){font-size:16px}
+}

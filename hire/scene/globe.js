@@ -156,7 +156,7 @@ function hardware(gl,maps){
  }};
 }
 export async function earth(box,reduce){
- let canvas=box.querySelector('canvas'),button=box.querySelector('button');
+ let canvas=box.querySelector('canvas');
  const maps=await Promise.all(['surface','weather'].map(async name=>{
     const img=new Image();img.src=new URL('art/'+name+'.webp',import.meta.url);await img.decode();return img;
  }));
@@ -186,19 +186,13 @@ export async function earth(box,reduce){
    const size=Math.min(accelerated?1440:760,Math.round(box.clientWidth*Math.min(window.devicePixelRatio,1.65)));
    if(!size||canvas.width===size&&canvas.height===size)return;instance.prepare(size);redraw()
  }
- function status(){
-   button.setAttribute('aria-label',spin?'Pause Earth rotation':'Rotate Earth');
-   button.querySelector('use').setAttribute('href',spin?'#pause':'#play');
-   last=0;redraw();
- }
- button.hidden=false;
- button.onclick=()=>{spin=!spin;status()};
+ function status(){last=0;redraw()}
  reduce.addEventListener('change',()=>{spin=!reduce.matches;status()});
  canvas.onpointerdown=e=>{held=true;x=e.clientX;canvas.setPointerCapture(e.pointerId)};
  canvas.onpointermove=e=>{if(held){a-=(e.clientX-x)/Math.max(1,canvas.clientWidth)*.56;x=e.clientX;redraw()}};
  canvas.onpointercancel=canvas.onlostpointercapture=canvas.onpointerup=()=>{held=false;last=0;redraw()};
  document.addEventListener('visibilitychange',()=>{last=0;redraw()});
  new IntersectionObserver(([o])=>{active=o.isIntersecting;last=0;redraw()}).observe(canvas);
- canvas.addEventListener('webglcontextlost',()=>{active=false;box.classList.remove('ready');button.hidden=true});
+ canvas.addEventListener('webglcontextlost',()=>{active=false;box.classList.remove('ready')});
  new ResizeObserver(resize).observe(box);resize();status();
 }

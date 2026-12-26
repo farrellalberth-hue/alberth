@@ -28,7 +28,7 @@ const changeView = (id) => {
   document.querySelectorAll('[data-tab]').forEach((button) => {
     button.setAttribute('aria-pressed', button.dataset.tab === id ? 'true' : 'false');
   });
-  const headings = { overview: ['Business, but make it fun.', 'Run a little business in your browser. Build an order, watch inventory move, and make your first invoice.'],
+  const headings = { overview: ['From order to invoice.', 'Build a basket, post a sale and verify its effect on stock and invoices.'],
     orders: ['Sales orders.', 'Every order and generated invoice in your current browser session.'],
     inventory: ['Inventory ledger.', 'Actual state changes computed by the business rule module.'],
     analytics: ['Numbers with personality.', 'Explore product performance, invoice coverage and stock health.'], audit: ['Event history.', 'A chronological trace of successful demo transactions.'] };
@@ -223,3 +223,10 @@ document.body.dataset.view='overview';
 
 renderAll();
 if (!persistenceAvailable) notify('Demo is running in memory only.', true);
+
+for(const [i,metric] of [...document.querySelectorAll('#view-overview .metrics article')].entries()){
+ const target=['analytics','orders','orders','inventory'][i];
+ if(!target)continue;metric.classList.add('metric-route');metric.tabIndex=0;metric.setAttribute('role','link');metric.title='Open '+target;
+ const open=()=>{changeView(target);if(i===2||i===1){$('#invoice-filter').value=i===2?'done':'all';$('#order-search').value='';applyFilters()}$('#page-title').tabIndex=-1;$('#page-title').focus({preventScroll:true});$('#main').scrollIntoView({block:'start'})};
+ metric.onclick=open;metric.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}}
+}

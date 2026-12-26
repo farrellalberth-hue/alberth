@@ -72,10 +72,10 @@ const startWorld=new IntersectionObserver(entries=>{
 if(home){
  // Project covers orbit once during the opening, then reassemble as a scrolling reel.
  const satellites=$$('[data-sat]');
- let duration=4520,start=0,complete=false;
+ let duration=3260,start=0,complete=false;
  function flight(t){
    if(!start)start=t;
-   if(complete||reduced.matches||scrollY>120||$('#theater').open||$('.motion').getAttribute('aria-label')==='Resume motion'){
+   if(complete||reduced.matches||scrollY>120||$('#theater').open){
     $('.satellites').hidden=true;complete=true;return
    }
    const u=clamp((t-start)/duration),fade=clamp((1-u)*4);
@@ -140,3 +140,6 @@ for(const el of $$('.artboard,.case-art')){
  };
  el.onpointerleave=()=>el.removeAttribute('style')
 }
+
+import {mountObjects} from './objects.js';
+if(document.readyState==='complete')mountObjects();else document.addEventListener('DOMContentLoaded',()=>mountObjects(),{once:true});

@@ -18,7 +18,7 @@
 <link rel="preload" href="../../scene/instrument.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../scene/portfolio.css">
 <script type="module" src="../../scene/portfolio.js"></script>
-<link rel="preload" href="../../scene/cortex.bin" as="fetch" crossorigin><script type="module" src="../../scene/experience.js"></script><noscript><style>.transport,.hint,.skyTouch,.filter,.scroll,.menu,.actors,.v-head,.v-bar,[data-film],#copy-summary,.team-switch,.story-controls,.globe button{display:none!important}.sample-tools{display:none!important}.walk [hidden]{display:block!important}.globe{opacity:1}</style></noscript><link rel="stylesheet" href="../../scene/cases.css"><script type="module" src="../../scene/cases.js"></script></head><body class="viel">
+<link rel="preload" href="../../scene/cortex.bin" as="fetch" crossorigin><script type="module" src="../../scene/experience.js"></script><noscript><style>.transport,.hint,.skyTouch,.filter,.scroll,.menu,.actors,.v-head,.v-bar,[data-film],#copy-summary,.team-switch,.story-controls,.globe button{display:none!important}.sample-tools{display:none!important}.walk [hidden]{display:block!important}.globe{opacity:1}</style></noscript><link rel="stylesheet" href="../../scene/cases.css"><script type="module" src="../../scene/cases.js"></script><script defer src="../../scene/move.js"></script></head><body class="viel">
 <a href="#main" class="skip">Skip to content</a>
 <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
  <symbol id="ne" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
@@ -49,11 +49,11 @@
  <div class="breadcrumbs"><a href="../#viel" class="trail"><svg aria-hidden="true"><use href="#right"/></svg> <span>All projects</span></a>
  <div class="pager" role="group" aria-label="Browse projects">
  <a href="../learning-journey/" aria-label="Previous project, Learning Journey"><svg aria-hidden="true"><use href="#right"/></svg></a>
- <span>01 <i>/</i> 11</span>
+ <span>01 <i>/</i> 12</span>
  <a href="../web3-wallet/" aria-label="Next project, Alberth Web3 Wallet"><svg aria-hidden="true"><use href="#right"/></svg></a></div></div>
  <section class="case-intro"><div class="case-title"><div class="kicker">Neural workspace · AI</div>
  <h1><img src="../../scene/viel.svg" alt=""> VIEL</h1>
- <p>Choose between 12 AI profiles on a 3D map, then turn conversations into tasks and notes.</p><div class="cta"><a href="#demo" class="button primary"><svg aria-hidden="true"><use href="#play"/></svg> Try the demo</a><a href="https://viel-home.devilth-0001.chatgpt.site/" class="text-link" rel="noopener noreferrer" target="_blank">Open private VIEL <svg aria-hidden="true"><use href="#ne"/></svg></a></div><p class="access">This public demo uses examples. Only the owner can open the connected workspace.</p></div><div class="case-art"><span class="plate f2 q2" aria-hidden="true"></span></div></section>
+ <p>Choose between 12 AI profiles on a 3D map, then turn conversations into tasks and notes.</p><div class="cta"><a href="#demo" class="button primary"><svg aria-hidden="true"><use href="#play"/></svg> Try the demo</a><a href="https://viel-home.devilth-0001.chatgpt.site/" class="text-link" rel="noopener noreferrer" target="_blank">Open private VIEL <svg aria-hidden="true"><use href="#ne"/></svg></a></div><p class="access">This public demo uses examples. Only the owner can open the connected workspace.</p></div><div class="case-art"><span class="plate f2 q2" aria-hidden="true"></span><span data-object="viel" aria-hidden="true"></span></div></section>
  <div class="tech"><span>React</span><i></i><span>TypeScript</span><i></i><span>WebGL</span><i></i><span>Cloudflare D1</span><i></i><span>MCP</span></div></div><section class="walkthrough wrap reveal" id="demo"><div class="kicker">Interactive demo</div><h2>Meet the <em>team.</em></h2><div class="v-layout">
    <div class="v-window">
     <div class="v-head"><img src="../../scene/viel.svg" width="25" alt=""><div role="group" aria-label="Try VIEL"><button data-panel="map" aria-pressed="true">Neural map</button><button data-panel="tasks" aria-pressed="false">Tasks</button><button data-panel="memory" aria-pressed="false">Memory</button></div>
@@ -86,10 +86,10 @@
     <p class="privacy">Examples and demo tasks stay in this tab. Opening the private workspace requires owner access.</p>
    </div>
   </div>
-</section><section class="wrap story-notes reveal"><div><div class="kicker">Behind the project</div><h2>A workspace you can explore in <em>3D.</em></h2></div><div><div class="note"><h3>Who it’s for</h3><p>For people who switch between planning, research and delivery and want to keep their context close.</p></div><div class="note"><h3>What I built</h3><p>I built VIEL to keep conversations, tasks and saved notes in one place. Pick a specialist on the map, ask a question and save the next step without switching tools.</p></div><div class="note"><h3>Design decision</h3><p>Twelve labels crowded the map. I grouped the profiles into four teams and show the three members of the selected team. Each profile uses a different instruction set with the same optional local model.</p></div><div class="sources"><p>In the private workspace, the optional local model handles open-ended questions. MCP tools let the owner manage tasks, notes and replies from ChatGPT.</p></div></div></section><div class="wrap end-links reveal"><a href="../" class="text-link">All projects</a><a href="../web3-wallet/" class="next-case"><div class="peek"><span class="plate f0 q0" aria-hidden="true"></span></div><div><span>Next project</span> <b>Alberth Web3 Wallet</b></div><svg aria-hidden="true"><use href="#right"/></svg></a></div></div><footer id="contact" aria-labelledby="contact-title">
+</section><section class="wrap story-notes reveal"><div><div class="kicker">Behind the project</div><h2>A workspace you can explore in <em>3D.</em></h2></div><div><div class="note"><h3>Who it’s for</h3><p>For people who switch between planning, research and delivery and want to keep their context close.</p></div><div class="note"><h3>What I built</h3><p>I built VIEL to keep conversations, tasks and saved notes in one place. Pick a specialist on the map, ask a question and save the next step without switching tools.</p></div><div class="note"><h3>Design decision</h3><p>Twelve labels crowded the map. I grouped the profiles into four teams and show the three members of the selected team. Each profile uses a different instruction set with the same optional local model.</p></div><div class="sources"><p>In the private workspace, the optional local model handles open-ended questions. MCP tools let the owner manage tasks, notes and replies from ChatGPT.</p></div></div></section><div class="wrap end-links reveal"><a href="../" class="text-link">All projects</a><a href="../web3-wallet/" class="next-case"><div class="peek"><span class="plate f0 q0" aria-hidden="true"></span><span data-object="web3-wallet" aria-hidden="true"></span></div><div><span>Next project</span> <b>Alberth Web3 Wallet</b></div><svg aria-hidden="true"><use href="#right"/></svg></a></div></div><footer id="contact" aria-labelledby="contact-title">
  
  <div class="wrap">
-  <div class="globe"><span class="earth-backup"><span class="plate f2 q3" aria-hidden="true"></span></span><canvas aria-label="Earth seen from orbit. Drag sideways to rotate." role="img"></canvas><button class="icon-button" aria-label="Pause Earth rotation" hidden><svg aria-hidden="true"><use href="#pause"/></svg></button></div><div id="instagram" class="connect reveal">
+  <div class="globe"><span class="earth-backup"><span class="plate f2 q3" aria-hidden="true"></span></span><canvas aria-label="Earth seen from orbit. Drag sideways to rotate." role="img"></canvas></div><div id="instagram" class="connect reveal">
     <div class="avail"><i></i>Open to remote roles and freelance work</div>
     <h2 id="contact-title">Let’s <em>talk.</em></h2>
     <p>Based in Medan, Indonesia <span>·</span> <time class="clock"></time></p><div class="cta"><a class="button primary" href="https://www.linkedin.com/in/alberth-farrell-02aa16364/" target="_blank" rel="noopener"><svg><use href="#linkedin"/></svg>LinkedIn <svg><use href="#ne"/></svg></a><a class="button secondary" href="https://www.instagram.com/alberth_farrell/" target="_blank" rel="noopener"><svg><use href="#instagram-icon"/></svg>Instagram <svg><use href="#ne"/></svg></a></div>
@@ -105,14 +105,7 @@
       <div class="skyTouch" tabindex="0" role="group" aria-label="VIEL 3D sculpture. Drag or use arrow keys to rotate. Use space to pause, R to reset."></div>
     </div>
   </div>
-<div class="transport" role="group" aria-label="VIEL scene controls">
-    <div class="caption"><span id="number">01</span> <i></i> <span id="chapter" aria-live="polite">Cortex</span></div>
-    <div class="ticks" aria-label="Choose a scene"></div>
-    <button class="icon-button prev" aria-label="Previous scene"><svg><use href="#right"/></svg></button>
-    <button class="icon-button next" aria-label="Next scene"><svg><use href="#right"/></svg></button>
-    <button class="icon-button motion" aria-label="Pause motion"><svg><use href="#pause"/></svg></button>
-    <button class="icon-button expand" aria-label="Open VIEL in full screen"><svg><use href="#expand"/></svg></button>
-   </div><span class="hint"></span></div><dialog id="theater" aria-label="VIEL 3D viewer">
+<span class="hint"></span></div><dialog id="theater" aria-label="VIEL 3D viewer">
  <canvas id="filmStars" aria-hidden="true"></canvas>
  <div class="viewer-head"><div class="viel-logo"><img src="../../scene/viel.svg" alt="">VIEL <small>Neural map</small></div>
  <button class="icon-button close-view" aria-label="Close viewer"><svg><use href="#close"/></svg></button></div>
