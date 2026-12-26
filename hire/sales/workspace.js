@@ -105,6 +105,17 @@ function connections(initial='Telegram'){
  function change(){
  const p=$('svc').value,aiService=providers.includes(p),bot=p==='Telegram',meta=['WhatsApp','Instagram'].includes(p);
  $('config').innerHTML=p==='Local'?'<button class="go" id="local">Use local suggestions</button>':'<form id="cfg" class="stack" autocomplete="off">'+(aiService?'<label>Model ID<input required id="model" value="'+(p==='OpenAI'?'gpt-4.1-mini':'claude-haiku-4-5')+'"></label><label>Merchant instructions and product details<textarea rows="3" id="facts" maxlength="950">'+esc(facts)+'</textarea></label>':bot?'':('<label>'+({'Instagram':'Instagram professional account ID','WhatsApp':'WhatsApp phone number ID','TikTok':'TikTok Business ID'})[p]+'<input id="target" maxlength="100" required value="'+esc(keys[p]?.target)+'"></label>'))+'<label>'+(aiService?'API key':bot?'Bot token for replies':'Access token for replies')+'<input id="token" type="password" autocomplete="new-password" maxlength="2048" '+(aiService?'required':'')+'></label>'+(aiService?'':('<label class="flex"><input type="checkbox" id="setup">Enable or rotate incoming webhook</label>'+(bot?'':'<label>App secret for webhook verification<input type="password" id="sign" autocomplete="new-password"></label>')))+'<button class="go">Save settings</button><div class="stack" id="info" role="status"></div></form>';
+ if(p!=='Local'){
+  const desc={
+   Telegram:'Use a dedicated Telegram bot for private messages. Generate an incoming URL below and register it with setWebhook using the matching secret token. Add the bot token for approved replies.',
+   WhatsApp:'Use your WhatsApp Business Platform phone number ID. Register the callback URL, verify token and messages subscription in the Meta app. A phone number alone cannot authorize a reply.',
+   Instagram:'Use Instagram Login with a professional account. Enable messaging permissions, register the callback and subscribe to messages. Replies use the scoped sender ID.',
+   TikTok:'Use an approved TikTok Business Messaging integration. Subscribe to inbox events using the generated URL. Save the conversation ID for replies.',
+   OpenAI:'Choose a model available to your account. Only request a draft when you have permission to share the recent conversation and merchant instructions. Review the result before sending.',
+   Anthropic:'Use a model ID enabled for your account. Recent chat and store details go to Anthropic when you request a draft. Review the result before sending.'
+  };
+  const help=document.createElement('small');help.textContent=desc[p];$('cfg').prepend(help);
+ }
  if(p==='Local'){$('local').onclick=()=>{ai='Local';$('dialog').close();render()};return}
  $('cfg').onsubmit=async e=>{e.preventDefault();let target=$('target')?.value.trim()||'',key=$('token').value.trim(),status=$('info');
  if(bot&&key&&!/^\d+:[\w-]{16,}$/.test(key)){status.textContent='Check your bot token.';return}if(meta&&!/^\d+$/.test(target)){status.textContent='Enter the numeric account ID.';return}if(!key&&!$('setup')?.checked){status.textContent='Provide a token or enable the incoming webhook.';return}
@@ -118,7 +129,7 @@ function connections(initial='Telegram'){
  }catch(err){status.textContent=err.message}finally{btn.disabled=false}}
  render()}
  }
- $('svc').onchange=change;change();$('forget').onclick=()=>{for(let k of Object.keys(keys))delete keys[k];facts='';ai='Local';$('dialog').close();render()};$('off').onclick=pipe.remove
+ pipe.diagnostic();$('svc').onchange=change;change();$('forget').onclick=()=>{for(let k of Object.keys(keys))delete keys[k];facts='';ai='Local';$('dialog').close();render()};$('off').onclick=pipe.remove
 }
 $('add').onclick=()=>newContact();$('connect').onclick=()=>connections();$('find').oninput=render;$('contacts').onclick=e=>{const b=e.target.closest('button');if(b){focus=b.dataset.key;render();if(innerWidth<650)$('chat').scrollIntoView({block:'start'})}};
 for(let id of ['all','crm','due'])$(id).onclick=()=>{filter=id;$('find').value='';$('whichChannel').value='';$('priority').setAttribute('aria-pressed','false');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('selected',b.id===id));render()};

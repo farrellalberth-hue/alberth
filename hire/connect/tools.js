@@ -28,6 +28,43 @@ function relay(app){
    if(received||manual)toast(received?received+' inbound records processed.':'No new records.')
   }catch(e){if(manual)toast(e.message)}finally{busy=false}
  }
- return {api,sync,on:()=>!!localStorage.getItem(k+'on'),setup:async cfg=>{const r=await api('setup',cfg);localStorage.setItem(k+'on','1');return r.url},remove:async()=>{if(confirm('Disable these webhooks and erase pending deliveries? Saved records on this device will stay.')){await api('revoke');localStorage.removeItem(k+'on');localStorage.removeItem(k);$('dialog').close();toast('Intake disabled.')}}}
+ // Use an isolated, throwaway mailbox. Never pull from the operator's real inbox.
+ async function probe(){
+  const space=rand(),secret=rand(),id=rand();
+  const send=async(path,body,token=space)=>{
+    const r=await fetch(base+path,{method:'POST',redirect:'error',credentials:'omit',cache:'no-store',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify(body),signal:AbortSignal.timeout(10000)});
+    if(!r.ok)throw Error('The connector could not complete the test.');
+    return r.json()
+  };
+  let created=false;
+  try{
+   const config=await send('setup',{channel:'Applications',secret});
+   created=true;
+   const endpoint=new URL(config.url);
+   if(endpoint.origin!==new URL(base).origin||!/^\/in\/[0-9a-f]{64}\/Applications$/.test(endpoint.pathname))throw Error('Unexpected connector URL.');
+   await send(endpoint.pathname.slice(1),{name:'Connection check',text:id,id,source:'Diagnostic'},secret);
+   const {items}=await send('pull',{});
+   if(items?.length!==1||items[0].text!==id||items[0].id!==id)throw Error('The test record was not received.');
+   await send('ack',{ids:[items[0].event]});
+   if((await send('pull',{})).items?.length!==0)throw Error('Delivery acknowledgement failed.');
+  }finally{if(created)await send('revoke',{})}
+ }
+ function diagnostic(){
+  const container=document.createElement('div');
+  container.className='stack';
+  container.innerHTML='<div class="bar"><b>Intake connector</b><button type="button" class="quiet">Test connection</button></div><small role="status">Check delivery with a temporary record. No account, messages or personal data required.</small>';
+  const button=container.querySelector('button'),status=container.querySelector('small');
+  button.onclick=async()=>{
+   button.disabled=true;status.textContent='Checking delivery in a separate test inbox…';
+   try{
+    await probe();
+    status.textContent='Connector working. The test record arrived and was cleared. '+(app==='hr'?'Test your Google script separately with a labeled CV.':'Verify each channel separately with a new incoming message.');
+   }catch{
+    status.textContent='Could not verify delivery. Check your connection and try again. '+(app==='hr'?'You can still import files directly.':'You can still log conversations manually.');
+   }finally{button.disabled=false}
+  };
+  $('panel').firstElementChild.prepend(container)
+ }
+ return {api,sync,diagnostic,on:()=>!!localStorage.getItem(k+'on'),setup:async cfg=>{const r=await api('setup',cfg);localStorage.setItem(k+'on','1');return r.url},remove:async()=>{if(confirm('Disable these webhooks and erase pending deliveries? Saved records on this device will stay.')){await api('revoke');localStorage.removeItem(k+'on');localStorage.removeItem(k);$('dialog').close();toast('Intake disabled.')}}}
 }
 window.addEventListener('unhandledrejection',e=>{toast(e.reason?.name==='QuotaExceededError'?'Device storage is full. Export your records before continuing.':e.reason?.message||'Action failed. Check your browser storage.')})
