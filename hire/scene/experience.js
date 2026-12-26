@@ -7,7 +7,7 @@ const icon = name=>'<svg aria-hidden="true"><use href="#'+name+'"/></svg>';
 // Seeded stardust with a wide, blue emission nebula behind the sculpture.
 function cosmos(){
  const sky=$('#cosmos'),c=sky.getContext('2d');
- const w=sky.clientWidth||1100,h=sky.clientHeight||740,d=Math.min(devicePixelRatio,1.7);
+ const w=sky.clientWidth||1100,h=sky.clientHeight||740,d=Math.min(devicePixelRatio,innerWidth<=800?1.1:1.4);
  sky.width=Math.round(w*d);sky.height=Math.round(h*d);c.scale(d,d);
  const small=w<=720&&h>=620;
  let z=71923;
@@ -23,7 +23,7 @@ function cosmos(){
   return f;
  }
  const {exp,sin,max,min,pow}=Math;
- const field=document.createElement('canvas');field.width=min(620,Math.round(w*.52));field.height=Math.round(field.width*h/w);
+ const field=document.createElement('canvas');field.width=min(385,Math.round(w*.38));field.height=Math.round(field.width*h/w);
  const g=field.getContext('2d'),im=g.createImageData(field.width,field.height);
  const centerX=small?.5:.715,centerY=small?.70:.475,scale=small?.58:.42;
  for(let j=0,k=0;j<field.height;j++)for(let i=0;i<field.width;i++){
@@ -36,7 +36,7 @@ function cosmos(){
   im.data[k++]=power*25;im.data[k++]=power*89;im.data[k++]=power*213;im.data[k++]=255;
  }
  g.putImageData(im,0,0);c.globalCompositeOperation='screen';c.drawImage(field,0,0,w,h);
- for(let i=0;i<w*h/318;i++){
+ for(let i=0;i<w*h/460;i++){
   const x=rng()*w,y=rng()*h,xu=(x/w-centerX)/scale,yu=(y/h-centerY)/(small?.31:.55);
   const strength=.105+.88*exp(-xu*xu*1.5-yu*yu*1.17);
   const r=.23+pow(rng(),6)*.88;
@@ -53,9 +53,13 @@ function cosmos(){
  }
  c.globalAlpha=1;
 }
-let resizeTimer;
+let resizeTimer,skySize='';
 if(!document.body.classList.contains('home'))cosmos();else 
-new ResizeObserver(()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(cosmos,110)}).observe($('#work'));
+new ResizeObserver(([entry])=>{
+ const next=[Math.round(entry.contentRect.width),Math.round(entry.contentRect.height/30)].join('/');
+ if(next===skySize)return;
+ skySize=next;clearTimeout(resizeTimer);resizeTimer=setTimeout(cosmos,90)
+}).observe($('#work'));
 
 const names=['Cortex','Andromeda','Genome','Oracle','Singularity'];
 const universe=$('#universe'),viewer=$('#theater');
@@ -257,7 +261,15 @@ for(const [id,values] of [
  ['memory',['Use a dark canvas and ice-blue accents.','Keep the projects link visible during the intro.']]
 ]){
  const root=$('#'+id),list=$('ul',root),form=$('form',root),input=$('input',form);
- const count=()=>{if(id==='tasks')$('#completed').textContent=$$('input:checked',list).length+' / '+list.children.length+' done'};
+ const key='af.planner.'+id+'.v1',help=$('small',root);
+ let loading=true;
+ const persist=()=>{
+  if(loading)return;
+  const records=[...list.children].map(li=>({text:li.firstChild.textContent,checked:!!$('input',li)?.checked}));
+  try{localStorage.setItem(key,JSON.stringify(records));help.textContent='Saved in this browser.'}
+  catch{help.textContent='Device storage unavailable. Changes are temporary.'}
+ };
+ const count=()=>{persist();if(id==='tasks')$('#completed').textContent=$$('input:checked',list).length+' / '+list.children.length+' done'};
  function append(text,checked=false){
   const row=document.createElement('li'),item=document.createElement(id==='tasks'?'label':'div'),close=document.createElement('button');
   if(id==='tasks'){
@@ -268,7 +280,17 @@ for(const [id,values] of [
   close.onclick=()=>{row.remove();count();input.focus({preventScroll:true})};
   row.append(item,close);list.append(row);count();
  }
- values.forEach((v,i)=>append(v,i===0));
+ let prior;
+ try{prior=JSON.parse(localStorage.getItem(key)||'null')}catch{}
+ if(Array.isArray(prior))prior.forEach(v=>{if(typeof v?.text==='string')append(v.text,v.checked)});
+ else values.forEach((v,i)=>append(v,i===0));
+ loading=false;
+ if(id==='tasks')$('#takeAction').onclick=()=>{
+  const text=$('#response').textContent;
+  if(![...list.children].some(li=>li.firstChild.textContent===text))append(text);
+  $('[data-panel="tasks"]').click();list.scrollTop=list.scrollHeight;
+  root.scrollIntoView({block:'nearest'})
+ };
  form.onsubmit=e=>{
   e.preventDefault();const val=input.value.trim();if(!val){input.focus();return}
   append(val);input.value='';list.scrollTop=list.scrollHeight;input.focus({preventScroll:true});

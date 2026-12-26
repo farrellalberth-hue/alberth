@@ -7,3 +7,16 @@ body{background:radial-gradient(ellipse 70% 50% at 47% -25%,#392854,transparent)
 #order .address{display:block;overflow-wrap:anywhere;line-height:1.52;font-family:monospace;letter-spacing:.02em;font-size:15px;user-select:all}
 #order .qrTag{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between}
 #receipt a{overflow-wrap:anywhere}
+:root{--bg:#0b0c10;--card:#14151b;--line:#2b2c34;--accent:#b9a3ff;--muted:#acaebf}
+body{background:radial-gradient(ellipse at 80% -10%,#211d39 0,transparent 43%),var(--bg)}
+.panel{border-radius:21px}.topline h1{font-weight:520}.ticket{background:linear-gradient(160deg,#1c1b26,#14151c 52%);border-color:#363343}
+#rail button{background:#ffffff03;border:1px solid #373744}#rail .active{background:#27243b;border-color:#8680b8}
+#quote{position:relative;overflow:hidden;background:linear-gradient(155deg,#181922 0,#121317 70%)}#pair{background:transparent}#pair option{background:var(--card)}
+#change[data-trend=up]{color:#6be7bd;background:#163630}#change[data-trend=down]{color:#ff90a8;background:#412332}
+#chart{background:linear-gradient(180deg,#0000,#9c96ff06);border-bottom:1px solid #ffffff09}
+.bucket{background:#23242e;border:1px solid transparent}.bucket:focus-within{border-color:#8982c9}.quick{display:flex;gap:6px;margin:12px 0 0}.quick button{flex:1;min-height:29px;color:#d9d3f5;background:#323140;padding:2px 5px;border-radius:9px;font-size:13px}
+#marketScope{font-size:14px;color:#f8d297;background:#382f21;border-radius:12px;padding:12px;margin-bottom:14px}
+#routeDetails:empty,#issue:empty,#activity:empty{display:none}.routebox{padding:16px;border:1px solid var(--line);border-radius:16px;font-size:14px;overflow-wrap:anywhere;gap:12px}.routebox select{width:auto;padding:8px 10px}
+#activity{margin-top:16px;border-top:1px solid var(--line);padding-top:16px}#activity a{font-size:14px;padding:12px 0;text-decoration:none}
+#activity a:hover{color:var(--accent)}#quote,#modes,#assets{scroll-margin:72px}.w-tabs{display:none}.asset>b{overflow-wrap:anywhere}
+@media(max-width:790px){.w-tabs{display:flex;position:sticky;top:6px;background:#262533f7;padding:4px;box-shadow:0 4px 16px #08081263;z-index:3;margin-bottom:14px;border-radius:16px;border:1px solid #373546}.w-tabs a{text-align:center;font-size:14px;text-decoration:none;padding:9px;flex:1;color:#dfd9ff}.w-tabs a:active{background:#403567;border-radius:12px}.topline h1{font-size:29px}.topline .label{display:none}#readout{min-height:58px}#rail button{padding:8px 11px}}

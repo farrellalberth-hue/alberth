@@ -3,3 +3,35 @@
 @media(max-width:1250px){.layout{grid-template-columns:190px minmax(0,1fr)}main{padding-inline:22px}.sheet{padding:16px}.rubric i{opacity:.35;right:0}.steps{gap:10px}.row{gap:8px}.find{max-width:175px}}
 @media(max-width:1000px){.layout{display:block}aside{padding:13px 20px}aside .navs{display:flex;gap:4px;flex-wrap:wrap;margin-top:10px}aside .navs button{width:auto;margin:0;padding:8px;min-height:36px;font-size:13px;gap:6px}aside .label,aside footer{display:none}.crumb{padding-bottom:5px}.title{margin-top:20px}.sheet .label{letter-spacing:.06em}}
 @media(max-width:720px){main{padding:10px 13px 38px}.steps{grid-template-columns:1fr 1fr;margin-bottom:15px}.sheet{padding:13px;gap:3px}.sheet small{font-size:12px}.title{gap:17px;margin-bottom:16px}.row{grid-template-columns:minmax(0,1fr) auto;padding:14px 4px}.row.label,.row>.glyph,.line{display:none}.row .tag{justify-self:end}.find{max-width:none;width:100%}#filters{gap:3px}.crumb{font-size:12px}.mainpanel{padding:12px}aside .navs{display:grid;grid-template-columns:1fr 1fr}aside{padding-inline:12px}.rule{grid-template-columns:minmax(0,1fr) 70px 34px}.rule input{padding:10px 7px}.rule button{padding:4px}.expl{font-size:12px}.crumb .quiet{padding:5px}}
+:root{--bg:#f6f7f3;--card:#fff;--ink:#192f2a;--muted:#586b64;--accent:#115946;--line:#dde3dc;--soft:#dff2e9}
+aside{background:radial-gradient(ellipse at 10% 106%,#2c5647,transparent 40%),#112e28}
+aside .brand{font-weight:550;letter-spacing:-.055em;font-size:23px}aside .brand img{width:34px;height:34px}
+main{padding-inline:clamp(22px,3.2vw,66px)}
+.title{margin:30px 0 24px}.title h1{font:italic 400 clamp(48px,5.2vw,80px)/.98 Instrument,Georgia,serif;letter-spacing:-.04em}
+.title p{color:var(--muted);margin:10px 0 0;font-size:15px;max-width:540px}.title .btn{padding:14px 19px}.title button{min-height:47px}
+.sheet{align-content:start;box-shadow:0 2px 3px #1d3c2804}.sheet strong{font-feature-settings:"tnum";font-weight:520}.sheet .label{font-size:12px;letter-spacing:.08em}
+.sheet sup{font-size:16px;letter-spacing:0;color:#c6ead1}.sheet.first{background:#e8efe3;border-color:#d4e0d1}.sheet.rubric{background:linear-gradient(130deg,#0b493a,#196451);border-color:transparent}.rubric i{top:32%;right:5%;opacity:.28}
+.steps{margin-bottom:18px}.mainpanel.empty{background:transparent;border:0;padding:0}
+.mainpanel.empty>.bar:first-child,.mainpanel.empty #paging,.mainpanel.empty+.below{display:none}.empty .expl{padding:0 3px 8px}
+.empty #rows{display:grid;grid-template-columns:1.55fr minmax(250px,1fr);gap:16px}
+.intake,.rubricSummary{border-radius:18px;background:white;padding:28px 22px;border:1px solid var(--line);min-width:0}
+.intake{display:flex;align-items:center;justify-content:center;text-align:center;flex-direction:column;background:radial-gradient(ellipse at 50% 0%,#e6f3eb,transparent 60%),#fff;border:1px dashed #93b2a7}
+.intake .tools{justify-content:center;margin:5px 0}.intake p{font-size:15px;max-width:380px;color:var(--muted)}.intake h2{font-size:clamp(23px,2vw,32px);font-weight:540}
+.rubricSummary .bar{padding:13px 0;flex-wrap:nowrap;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);font-size:14px}.rubricSummary span{overflow-wrap:anywhere}.rubricSummary .bar:first-child{font-size:18px;letter-spacing:-.04em;padding-top:0}
+.rubricSummary p{color:var(--muted);font-size:14px;margin:16px 0 0}.intake .quiet,.rubricSummary .quiet{color:var(--accent)}
+.papers{position:relative;width:72px;height:80px;margin:8px 0 24px}
+.papers>*{position:absolute;inset:0;border:1px solid #9ab69c;border-radius:12px;display:grid;place-items:center;transform-origin:bottom;transition:transform .45s}
+.papers i{background:#d6eec2;transform:rotate(-21deg)}.papers i+i{background:#80b399;transform:rotate(20deg)}
+.papers span{background:linear-gradient(-15deg,#eaf4ea,#fff);box-shadow:0 8px 24px #17433922;transform:rotate(3deg)}.papers .glyph{width:37px;height:37px;color:#267858}.intake:hover .papers span{transform:rotate(-2deg) translateY(-6px)}
+.mainpanel.over{outline:3px solid #549f7f;outline-offset:5px}
+.reviewStats{margin:0 0 17px;border-radius:14px;background:#fff;padding:13px 22px 16px;border:1px solid var(--line);font-size:14px}
+.flowbar,.distribution{display:flex;gap:3px;border-radius:6px;overflow:hidden;height:9px;margin:10px 0 13px}
+#flowlabels{justify-content:flex-start;gap:12px 25px;font-size:13px;color:var(--muted)}#flowlabels span{display:flex;align-items:center;gap:8px}#flowlabels b{color:var(--ink)}#flowlabels i{width:8px;height:8px;border-radius:100%}
+#blind{min-height:32px;padding:6px 11px;font-size:13px}#blind[aria-pressed=true]{background:var(--soft);color:var(--accent)}
+#rubric .distribution{margin:0}#rubric #projected{margin:0;color:var(--accent)}#projected:empty{display:none}
+@media(max-width:1100px){.sheet{padding:16px 13px}.sheet .label{letter-spacing:.045em}.title p{max-width:385px}}
+@media(max-width:820px){.empty #rows{grid-template-columns:1fr}.title h1{font-size:50px}}
+@media(max-width:720px){aside .brand{font-size:20px}aside .navs{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}aside .navs button{flex:none}aside .navs button .glyph{display:none}aside{padding-bottom:10px}main{padding-inline:14px}.title{margin:16px 0 19px;gap:14px}.title .tools{width:100%}.title .tools>*:not(input){flex:auto}.title p{font-size:14px}.sheet{padding:13px;gap:1px}.rubric i{opacity:.1}.sheet .label{font-size:11px;letter-spacing:.06em}.steps{gap:9px;margin-bottom:12px}.intake{padding:24px 12px}.intake button{padding-inline:10px}.papers{height:58px;width:50px}.papers .glyph{width:28px}.reviewStats{padding:12px}.reviewStats #flowlabels{display:grid;grid-template-columns:1fr 1fr;gap:8px}.row .tag{font-size:12px}.rubricSummary{padding:18px}}
+
+@media(max-width:560px){aside .navs{display:grid;grid-template-columns:1fr 1fr;gap:3px}aside .navs button{padding:6px 8px}aside .navs button .glyph{display:block}aside .brand img{width:30px;height:30px}.title h1{font-size:46px}.title p{font-size:13px;margin-top:6px}.sheet strong{font-size:29px}.sheet small{font-size:12px}.sheet{padding:11px 12px}.sheet .label{letter-spacing:.04em}.empty .expl{gap:0}.empty .expl span{font-size:12px}.empty .expl button{padding:4px 0;text-align:left;font-size:12px;min-height:30px}.intake .tools{flex-direction:column}.intake .tools button{width:100%}}
+@media(min-width:721px) and (max-width:1050px){.rubric i{opacity:.1}}

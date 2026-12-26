@@ -1,6 +1,6 @@
 const $=id=>document.getElementById(id),key='alberth-asset-ledger-v1',tokens=['BTC','ETH','SOL','USDT','ADA','XRP','AVAX','DOGE'],colors=['#eda447','#999aeb','#6fd5aa','#46a0a0','#7ca4cc','#fb9898','#bf7c88','#d9cc92','#e8d8bb'];
 let rates={},cc='USD',state=Object.assign({cash:0,idr:0,capital:0,rate:16000},JSON.parse(localStorage.getItem(key)||'{}')),busy=false;
-const icon=s=>'<span class="slug"><img src="https://alberth-web3-wallet.vercel.app/assets/'+s.toLowerCase()+'.png" alt="" width="30" height="30"><b>'+s+'</b></span>',money=n=>new Intl.NumberFormat(cc==='USD'?'en-US':'id-ID',{style:'currency',currency:cc,maximumFractionDigits:cc==='IDR'?0:Math.abs(n)<1?6:2}).format(n*(cc==='USD'?1:state.rate));
+const icon=s=>'<span class="slug"><img src="../scene/tokens/'+s.toLowerCase()+'.svg" alt="" width="30" height="30"><b>'+s+'</b></span>',money=n=>new Intl.NumberFormat(cc==='USD'?'en-US':'id-ID',{style:'currency',currency:cc,maximumFractionDigits:cc==='IDR'?0:Math.abs(n)<1?6:2}).format(n*(cc==='USD'?1:state.rate));
 const value=s=>Number(state[s]||0),quote=s=>rates[s]&&Date.now()-rates[s].at<180000?rates[s].price:0,price=s=>quote(s)||value(s+'price'),amount=s=>value(s)*price(s),cash=()=>state.cash+state.idr/state.rate;
 function view(v){
  if(!['overview','market','holdings','scenario'].includes(v))v='overview';

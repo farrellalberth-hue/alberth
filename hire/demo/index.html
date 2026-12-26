@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f52b3f">
-  <meta name="description" content="Interactive transaction lab: test an order, inventory updates, invoice generation and the audit log. Browser-only JavaScript demo.">
-  <title>ALBERTH® — Transaction Playground</title>
+  <meta name="description" content="Match your own invoices and payments in the browser. Test orders and inventory separately with a practice checkout.">
+  <title>Transaction Lab · Invoice reconciliation and checkout</title>
   <link rel="stylesheet" href="demo.css">
 
 <style>
@@ -20,20 +20,42 @@
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}@media print{dialog{border-radius:0;box-shadow:none}}
 </style>
 <link rel="icon" href="../scene/logos/transaction-lab.svg"><link rel="stylesheet" href="../scene/finish.css"><script defer src="../scene/move.js"></script><style>html{--primary:#ad2947}body{font-size:16px}.page-head{background:#302031;box-shadow:0 14px 46px #71103718}.page-head:before{background:radial-gradient(ellipse at 85% 21%,#fa8b70,transparent 46%),linear-gradient(105deg,#391635,#9a2b54 63%,#e57169)}.page-head h1{font:500 clamp(36px,4.2vw,68px)/1.02 Geist,sans-serif;letter-spacing:-.06em}.page-head p{font:440 16px/1.48 Geist,sans-serif}.page-head .hero-cube{filter:drop-shadow(0 18px 20px #280b2c80)}.metrics article,.panel{border:1px solid var(--edge);box-shadow:0 7px 28px #20183109}.metrics article strong{font-family:Geist,sans-serif;letter-spacing:-.05em;font-weight:560}.side-nav button{min-height:45px;font-family:Geist,sans-serif}.hero-cube i{border-color:#ffffffa8}.sidebar p,.section-label{line-height:1.5}.panel .panel-title h2,.catalog-head h2{letter-spacing:-.04em}.metric-route{cursor:pointer;transition:transform .3s,box-shadow .3s}.metric-route:hover{transform:translateY(-4px);box-shadow:0 16px 30px #2a19451c}.metric-route:focus-visible{outline-offset:4px}
-@media(max-width:560px){.page-head h1{font-size:clamp(31px,8.5vw,43px)}.page-head p{font-size:14px}.page-head{padding:22px 32% 34px 18px}.page-head .hero-art{right:-4%;scale:.82}.metrics article strong{overflow-wrap:anywhere}.topbar .brand img{width:30px;height:30px}.topbar .brand{gap:4px}}</style></head>
+@media(max-width:560px){.page-head h1{font-size:clamp(31px,8.5vw,43px)}.page-head p{font-size:14px}.page-head{padding:22px 32% 34px 18px}.page-head .hero-art{right:-4%;scale:.82}.metrics article strong{overflow-wrap:anywhere}.topbar .brand img{width:30px;height:30px}.topbar .brand{gap:4px}}#view-match .panel{margin-bottom:18px;min-width:0;padding:clamp(16px,2.6vw,38px)}
+#view-match p,#view-match small{color:var(--muted);line-height:1.65;max-width:82ch}
+#view-match .ledger-inputs,#match-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:22px 0}
+#view-match textarea{display:block;width:100%;min-height:132px;padding:15px;margin:10px 0;resize:vertical;line-height:1.65;background:var(--panel2);border:1px solid var(--edge);border-radius:12px;color:var(--text);font:14px/1.6 ui-monospace,monospace}
+#view-match input[type=file]{font-size:13px;max-width:100%;height:auto;cursor:pointer}
+#view-match .ledger-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:16px 0}
+#view-match .ledger-controls>*{width:auto;max-width:100%}
+#view-match .primary{min-height:44px;padding:0 20px;gap:22px;margin:0}
+#view-match .utility{min-height:40px;color:var(--text);background:var(--panel2);border:1px solid var(--edge);padding:10px 14px;border-radius:12px}
+#view-match .utility:disabled{opacity:.45}
+#view-match #match-message{overflow-wrap:anywhere;color:var(--primary);margin-bottom:0}
+#view-match .ledger-table{display:block;max-width:100%;overflow:auto}
+#view-match table{min-width:800px;width:100%}
+#view-match td{padding:16px 10px;font-variant-numeric:tabular-nums;max-width:215px;overflow-wrap:anywhere;white-space:normal}
+#view-match .attention{color:var(--primary);font-weight:600}
+#match-kpis{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#match-kpis>div{border-radius:15px;padding:15px;background:var(--panel2);border:1px solid var(--edge)}
+#match-kpis b{display:block;font-size:clamp(20px,2.1vw,34px);letter-spacing:-.04em;line-height:1.3;overflow-wrap:anywhere}
+body[data-view=match] .notice,body[data-view=match] .side-bottom,body[data-view=match] .alert{display:none}
+@media(max-width:760px){#view-match .ledger-inputs{grid-template-columns:1fr}#match-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}#view-match .panel-title{flex-wrap:wrap;gap:8px}#view-match .panel-title h2{font-size:23px}}
+
+</style><style>.page-head>div:first-child{padding-bottom:33px}.page-head{height:auto!important}.page-head .head-link{bottom:14px;margin:0}@media(max-width:650px){.page-head .head-link{bottom:18px}.page-head .hero-art{pointer-events:none}.page-head>div:first-child{padding-bottom:34px}}</style></head>
 <body>
   <a href="#main" class="skip">Skip to application</a>
   <header class="topbar">
     <a href="../" class="brand" aria-label="Return to recruiter portfolio"><img class="af-logo" alt="" src="../scene/logos/transaction-lab.svg"><span>Alberth<em> / Lab</em></span></a>
-    <div class="topright"><span class="status"><span class="status-dot"></span> LOCAL DEMO</span><button id="theme-toggle" class="utility" type="button" aria-pressed="false" aria-label="Toggle dark mode">◐ <span>Theme</span></button><a href="https://github.com/farrellalberth-hue/alberth/tree/main/hire/demo" target="_blank" rel="noopener noreferrer" class="source">VIEW SOURCE ↗</a></div>
+    <div class="topright"><span class="status"><span class="status-dot"></span> LOCAL TOOLS</span><button id="theme-toggle" class="utility" type="button" aria-pressed="false" aria-label="Toggle dark mode">◐ <span>Theme</span></button><a href="https://github.com/farrellalberth-hue/alberth/tree/main/hire/demo" target="_blank" rel="noopener noreferrer" class="source">VIEW SOURCE ↗</a></div>
   </header>
   <div class="shell">
     <aside class="sidebar" aria-label="Application navigation">
       <div class="side-overline">01 — WORKSPACE</div>
       <h2>Transactions</h2>
-      <p>Sales, stock and an audit trail.</p>
+      <p>Invoice matching, sales and stock.</p>
       <nav class="side-nav" aria-label="Modules">
         <button type="button" data-tab="overview" aria-pressed="true"><span>⌑</span> Overview</button>
+        <button type="button" data-tab="match" aria-pressed="false"><span>⇄</span> Reconcile CSV</button>
         <button type="button" data-tab="orders" aria-pressed="false"><span>▤</span> Sales orders</button>
         <button type="button" data-tab="inventory" aria-pressed="false"><span>▦</span> Inventory</button>
         <button type="button" data-tab="analytics" aria-pressed="false"><span>◈</span> Analytics</button><button type="button" data-tab="audit" aria-pressed="false"><span>◷</span> Event log</button>
@@ -41,10 +63,32 @@
       <div class="side-bottom"><span>SANDBOX MODE</span><p>Fictional data, stored on this device only. No backend, network database, real payments or shared accounts.</p><button type="button" id="reset" class="reset">↺ Reset sample data</button></div>
     </aside>
     <main id="main" class="main" tabindex="-1">
-      <div class="eyebrow"><span class="square"></span> TRANSACTION LAB <span class="slash">/</span> PRACTICE MODE</div>
-      <div class="page-head"><div><h1 id="page-title">From order to invoice.</h1><p id="page-subtitle">Build a basket, post a sale and verify its effect on stock and invoices.</p></div><div class="hero-art" aria-hidden="true"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="hero-cube"><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="hero-spark">✳</span><span class="hero-tag">PLAY / 002</span><span class="hero-sphere"></span></div><a href="../#evidence" class="head-link">HOW IT WORKS ↗</a></div>
-      <div class="notice" role="note"><span><strong>Start a practice sale</strong> Load the sample basket or add a product below.</span><button id="sample-order" type="button" class="utility">✦ Fill sample order</button><button id="quick-reset" type="button" class="utility">↺ Reset</button></div>
+      <div class="eyebrow"><span class="square"></span> TRANSACTION LAB <span class="slash">/</span> <span id="lab-mode">PRACTICE MODE</span></div>
+      <div class="page-head"><div><h1 id="page-title">From order to invoice.</h1><p id="page-subtitle">Build a basket, post a sale and verify its effect on stock and invoices.</p></div><div class="hero-art" aria-hidden="true"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="hero-cube"><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="hero-spark">✳</span><span class="hero-tag">PLAY / 002</span><span class="hero-sphere"></span></div><a href="../projects/transaction-lab/" class="head-link">HOW IT WORKS ↗</a></div>
+      <div class="notice" role="note"><span><strong>Start a practice sale</strong> or <button class="text-action" data-go="match">reconcile your CSVs ↗</button></span><button id="sample-order" type="button" class="utility">✦ Fill sample order</button><button id="quick-reset" type="button" class="utility">↺ Reset</button></div>
       <div id="alert" class="alert" role="status" aria-live="polite" hidden></div>
+            <section id="view-match" data-view="match" hidden>
+       <div class="panel">
+        <div class="panel-title"><h2>Compare two ledgers</h2><button class="utility" type="button" id="match-example">Fill example</button></div>
+        <p>Use whole rupiah without punctuation. Each invoice needs a unique ID. Split payments share the invoice ID and have different payment IDs. Enter a refund as a negative payment. References are case-sensitive.</p>
+        <form id="match-form" autocomplete="off">
+        <div class="ledger-inputs">
+         <div><label for="bill-text">01 &nbsp; Invoices</label><textarea id="bill-text" required spellcheck="false" placeholder="Invoice,Total IDR&#10;INV-08,142000"></textarea><input id="bill-file" aria-label="Import invoice CSV" type="file" accept=".csv,.tsv,.txt"></div>
+         <div><label for="paid-text">02 &nbsp; Payments</label><textarea id="paid-text" required spellcheck="false" placeholder="Invoice,Payment ID,Amount IDR&#10;INV-08,T-24,90000"></textarea><input id="paid-file" aria-label="Import payment CSV" type="file" accept=".csv,.tsv,.txt"></div>
+        </div>
+        <div class="ledger-controls"><button class="primary" id="match-run">Compare records ↗</button><button class="utility" type="reset">Clear inputs</button><small>Processed in this tab only. These records are never sent or saved.</small></div>
+        </form>
+        <p id="match-message" aria-live="polite"></p>
+       </div>
+       <div class="panel" id="match-result" hidden>
+        <div class="panel-title"><h2>Reconciliation</h2><button type="button" class="utility" id="match-export">Export CSV</button></div>
+        <div id="match-kpis"></div>
+        <div class="ledger-controls"><select aria-label="Match status" id="match-scope"><option>Exceptions</option><option>All</option><option>Matched</option><option>No invoice</option><option>No payment</option><option>Short</option><option>Overpaid</option></select><input type="search" aria-label="Find a reference" placeholder="Search by reference" id="match-search"></div>
+        <div class="ledger-table"><table><thead><tr><th>Invoice</th><th>Due</th><th>Paid</th><th>Due − paid</th><th>Status</th><th>Payment IDs</th></tr></thead><tbody id="match-table"></tbody></table></div>
+        <div class="ledger-controls"><button type="button" class="utility" id="match-prev">Previous</button><span id="match-count"></span><button type="button" class="utility" id="match-next">Next</button></div>
+       </div>
+      </section>
+
       <section id="view-overview" data-view="overview">
         <div class="metrics">
           <article><span>BOOKED REVENUE</span><strong id="metric-revenue">Rp0</strong><small>Demo order value</small></article>
@@ -71,7 +115,7 @@
       <section id="view-orders" data-view="orders" hidden><div class="panel"><div class="section-label">PERSISTED DATA / IN THIS BROWSER</div><div class="panel-title"><h2>Orders & invoices</h2><button data-go="overview" class="text-action">+ New order</button></div><div class="toolbar"><input id="order-search" type="search" placeholder="Search orders, customers, products…" aria-label="Search orders"><select id="invoice-filter" aria-label="Filter by invoice status"><option value="all">All invoices</option><option value="pending">Not invoiced</option><option value="done">Invoiced</option></select><button id="export-orders" class="utility" type="button">↓ CSV</button></div><div class="scroll-table"><table><thead><tr><th>ORDER</th><th>CUSTOMER</th><th>ITEMS</th><th>VALUE</th><th>INVOICE</th></tr></thead><tbody id="orders-body"></tbody></table></div><div id="orders-empty" class="empty-state" hidden>There are no orders yet. Create one in Overview.</div></div></section>
       <section id="view-inventory" data-view="inventory" hidden><div class="panel"><div class="section-label">BROWSER-LOCAL STATE / DATA INTEGRITY</div><div class="panel-title"><h2>Inventory ledger</h2><span class="flag">● SAMPLE DATA</span></div><div class="toolbar"><input id="inventory-search" type="search" placeholder="Search stock or SKU…" aria-label="Search inventory"><select id="stock-filter" aria-label="Filter stock"><option value="all">All stock</option><option value="low">Low stock (≤ 5)</option><option value="out">Out of stock</option></select><button id="export-stock" class="utility" type="button">↓ CSV</button></div><div class="scroll-table"><table><thead><tr><th>SKU</th><th>PRODUCT</th><th>UNIT PRICE</th><th>AVAILABLE</th></tr></thead><tbody id="inventory-body"></tbody></table></div></div></section>
       <section id="view-analytics" data-view="analytics" hidden><div class="analytics-grid"><article class="panel analytics-highlight"><span class="section-label">01 / STOCK VALUE</span><h2 id="stock-value">Rp0</h2><p>Remaining inventory at catalog selling prices (not accounting cost).</p></article><article class="panel"><span class="section-label">02 / INVOICE COVERAGE</span><h2 id="invoice-rate">0%</h2><div class="stock-bar"><div id="invoice-progress" class="stock-fill"></div></div><p id="invoice-detail"></p></article><article class="panel"><span class="section-label">03 / STOCK ALERTS</span><h2 id="low-count">0</h2><p>Products with five or fewer units available.</p><button data-go="inventory" class="text-action">Inspect inventory ↗</button></article></div><div class="columns"><section class="panel"><div class="section-label">04 / PERFORMANCE</div><div class="panel-title"><h2>Revenue by product</h2><button id="export-analytics" class="utility" type="button">↓ CSV</button></div><div id="revenue-chart"></div></section><section class="panel"><div class="section-label">05 / PRODUCT MIX</div><div class="panel-title"><h2>Units sold</h2></div><div id="units-chart"></div></section></div></section><section id="view-audit" data-view="audit" hidden><div class="panel"><div class="section-label">IMMUTABLE-STYLE EVENT HISTORY / DEMO</div><div class="panel-title"><h2>Audit events</h2><span class="flag">● APPEND-ONLY IN UI</span></div><div class="toolbar"><input id="audit-search" type="search" placeholder="Search events…" aria-label="Search events"><select id="event-filter" aria-label="Filter event type"><option value="all">All events</option><option value="ORDER_CREATED">Orders</option><option value="STOCK_DEDUCTED">Stock</option><option value="INVOICE_CREATED">Invoices</option></select><button id="export-audit" class="utility" type="button">↓ CSV</button></div><div id="audit-list" class="audit-list"></div><div id="audit-empty" class="empty-state" hidden>No events yet. Create an order to add the first event.</div></div></section>
-      <footer><span>ALBERTH® STUDIO / FICTIONAL DATA / V2</span><a href="../">← Back to recruiter portfolio</a></footer>
+      <footer><span>ALBERTH® STUDIO / TRANSACTION LAB</span><a href="../">← Back to recruiter portfolio</a></footer>
     </main>
   </div>
   <dialog id="invoice-dialog" aria-labelledby="invoice-title"><div class="invoice-head"><strong>ALBERTH / SAMPLE INVOICE</strong><button id="close-invoice" aria-label="Close invoice" type="button">✕</button></div><div class="invoice-body"><span class="section-label">FICTIONAL DOCUMENT</span><h2 id="invoice-title">Invoice</h2><p id="invoice-customer"></p><div id="invoice-lines"></div><div class="invoice-total"><span>TOTAL AMOUNT</span><strong id="invoice-total">Rp0</strong></div><p class="invoice-footnote">This document is for demonstration only. It is not a payable or tax invoice.</p></div><div class="invoice-actions"><button id="print-invoice" type="button" class="primary">Print / Save PDF</button></div></dialog>

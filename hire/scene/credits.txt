@@ -38,3 +38,10 @@ Source maps: https://github.com/vasturiano/three-globe/tree/master/example/img
 Blue Marble, NASA Visible Earth. https://science.nasa.gov/resource/blue-marble/
 Clouds: https://github.com/turban/webgl-earth via three-globe.
 Project covers are conceptual illustrations. The walkthroughs use sample data.
+
+Coin marks · Cryptocurrency Icons by SPOT, CC0 1.0
+https://github.com/spothq/cryptocurrency-icons/tree/master/svg/color
+Each symbol identifies the corresponding asset.
+Service marks · Simple Icons v13.19.0, CC0 1.0
+https://github.com/simple-icons/simple-icons/tree/13.19.0/icons
+Product trademarks belong to their respective owners.

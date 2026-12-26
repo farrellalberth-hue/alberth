@@ -365,13 +365,13 @@ function startSpace(parent, state, packet, onTick, onDrag) {
   const bloom = document.createElement("canvas"), soft = bloom.getContext("2d");
   let ridges = new Int16Array();
   const ctrl = new AbortController();
-  void fetch(new URL("gyri.bin", import.meta.url), { signal: ctrl.signal }).then((r) => r.ok ? r.arrayBuffer() : new ArrayBuffer(0)).then((b) => {
+  if(!navigator.connection?.saveData&&innerWidth>=720)void fetch(new URL("gyri.bin", import.meta.url), { signal: ctrl.signal }).then((r) => r.ok ? r.arrayBuffer() : new ArrayBuffer(0)).then((b) => {
     ridges = new Int16Array(b);
     dirty = true;
   }).catch(() => {
   });
   // Each point has 10 bytes. Sample across the full surface on smaller devices.
-  const perPoint=matchMedia('(pointer:coarse)').matches||innerWidth<780||navigator.hardwareConcurrency<5?2:1;
+  const perPoint=matchMedia('(pointer:coarse)').matches||innerWidth<780||navigator.hardwareConcurrency<5?3:2;
   if(perPoint>1){
     const n=Math.floor(packet.byteLength/(10*perPoint)),a=new Uint8Array(packet),small=new Uint8Array(n*10);
     for(let i=0;i<n;i++){const k=i*perPoint*10;small.set(a.subarray(k,k+10),i*10)}
@@ -385,6 +385,7 @@ function startSpace(parent, state, packet, onTick, onDrag) {
   let stageMode = 0, oldMode = 0, last = 0, blend = 1, birth = 0, split = 0, lastBorn = state.born;
   let clock = 0, at = 0, frame = 0, lastTick = -1, demo = false, wasPaused = false, prevZoom = 0, packed = state.density;
   let zoom = state.zoom, pxTarget = 0, pyTarget = 0, hoverX = 0, hoverY = 0, prevActive = state.active;
+  let renderCost = 0, drawnAt = 0;
   let lastTouch = 0, prevN = 0, hasRings = false, settling = 0, visible = true;
   const drag = new Map();
   const io = new IntersectionObserver((entries) => {
@@ -401,7 +402,7 @@ function startSpace(parent, state, packet, onTick, onDrag) {
     cx = w * 0.5;
     cy = h * 0.5;
     s = min(w / 252, h / 212);
-    px = clamp(devicePixelRatio || 1, 1, coarse ? 1.2 : 1.5);
+    px = clamp(devicePixelRatio || 1, 1, coarse ? 1.08 : 1.32);
     for (const canvas of [points, effects, rings]) {
       canvas.width = Math.round(w * px);
       canvas.height = Math.round(h * px);
@@ -483,8 +484,11 @@ function startSpace(parent, state, packet, onTick, onDrag) {
       last = 0;
       return;
     }
+    if(drawnAt){
+      renderCost=renderCost*.84+.16*Math.min(80,Math.max(0,performance.now()-drawnAt-16));drawnAt=0;
+    }
     const elapsed = last ? (stamp - last) / 1e3 : 0;
-    if (last && elapsed < 0.94 / (coarse ? 32 : 60)) return;
+    if (last && elapsed < 0.94 / (coarse||renderCost>26 ? 30 : 60)) return;
     const dt = min(0.26, elapsed);
     last = stamp;
     if (state.tour === 0 && demo) {
@@ -596,7 +600,7 @@ function startSpace(parent, state, packet, onTick, onDrag) {
     const filmScale = min(w / 252, h / 212);
     const world = demo ? filmScale * mult * zoom * padding : (s + (filmScale - s) * settle) * zoom * (1 + arc * 0.07) * padding;
     const origin = demo ? h * 0.5 : cy + (h * 0.5 - cy) * settle;
-    const N = width;
+    drawnAt=performance.now();const N = width;
     const bob = state.motion && !demo ? sin(clock * 0.89) * 1.9 : 0;
     const center = origin + bob;
     const a = cos(yaw), b = sin(yaw), c = cos(pitch), d = sin(pitch), e = cos(roll), g = sin(roll);

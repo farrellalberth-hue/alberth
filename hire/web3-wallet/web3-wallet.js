@@ -19,8 +19,9 @@ function draw(){
  if(hover>=0){const x=(hover+.5)*dx;ctx.strokeStyle='#e9e2fdaf';ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(x,4);ctx.lineTo(x,h-24);ctx.stroke()}
  let [t,l,high,o,c]=bars[Math.min(hover<0?bars.length-1:hover,bars.length-1)];
  $('readout').textContent=new Date(t*1000).toLocaleString()+'  ·  Open '+money(o)+'  ·  High '+money(high)+'  ·  Low '+money(l)+'  ·  Close '+money(c);
+ $('chart').setAttribute('aria-label',pair+' candles. Green indicates a rise, pink a fall. Use arrow keys for open, high, low and close.');
  const start=bars[0][3],p=spot||bars.at(-1)[4];$('price').textContent=money(p);
- $('change').textContent=(p>=start?'+':'')+((p/start-1)*100).toFixed(2)+'% · '+(bars.length<span()?'available data':'period')
+ $('change').dataset.trend=p>=start?'up':'down';$('change').textContent=(p>=start?'+':'')+((p/start-1)*100).toFixed(2)+'% · '+(bars.length<span()?'available data':'period')
 }
 function plot(){if(!raf)raf=requestAnimationFrame(draw)}
 function inspect(e){if(!bars.length)return;hover=Math.max(0,Math.min(bars.length-1,Math.floor((e.clientX-chart.getBoundingClientRect().left)/(chart.clientWidth-80)*bars.length)));plot()}
@@ -30,7 +31,7 @@ function status(){let age=Date.now()-last;
 }
 function trade(price,t,source){
  if(!Number.isFinite(price)||price<=0||!Number.isFinite(t)||t<last||t>Date.now()+90000)return;
- last=t;spot=price;via=source;const bucket=Math.floor(t/1000/sec)*sec,b=bars.at(-1);
+ last=t;spot=price;window.dispatchEvent(new CustomEvent('tradePrice',{detail:{pair,price,t}}));via=source;const bucket=Math.floor(t/1000/sec)*sec,b=bars.at(-1);
  if(!b||bucket>b[0])bars.push([bucket,price,price,price,price]);else if(b[0]===bucket){b[1]=Math.min(price,b[1]);b[2]=Math.max(price,b[2]);b[4]=price}
  bars=bars.slice(-span());status();plot()
 }
@@ -49,7 +50,7 @@ function stream(v){
  }catch{}
 }
 async function start(){
- const v=++version;clearInterval(poll);clearTimeout(again);socket?.close();pair=$('pair').value;$('coin').src='https://alberth-web3-wallet.vercel.app/assets/'+pair.split('-')[0].toLowerCase()+'.png';bars=[];last=0;spot=0;hover=-1;pending=true;
+ delete $('change').dataset.trend;const v=++version;clearInterval(poll);clearTimeout(again);socket?.close();pair=$('pair').value;$('coin').src='../scene/tokens/'+pair.split('-')[0].toLowerCase()+'.svg';bars=[];last=0;spot=0;hover=-1;pending=true;
  $('price').textContent='—';$('change').textContent='USD';$('source').href='https://exchange.coinbase.com/trade/'+pair;$('readout').textContent='Candles · '+(sec<3600?sec/60+' minute':sec/3600+' hour')+' intervals';status();plot();
  stream(v);
  const tick=async()=>{if(v!==version||document.hidden||Date.now()-last<12000)return;try{const r=await get(pair+'/ticker');if(v===version)trade(+r.price,Date.parse(r.time),'Latest trade')}catch{}};

@@ -72,7 +72,9 @@ const startWorld=new IntersectionObserver(entries=>{
 if(home){
  // Project covers orbit once during the opening, then reassemble as a scrolling reel.
  const satellites=$$('[data-sat]');
- let duration=3260,start=0,complete=false;
+ const lite=matchMedia('(pointer:coarse)').matches||navigator.connection?.saveData||innerWidth<780;
+ if(lite||reduced.matches)$('.satellites').hidden=true;
+ let duration=2160,start=0,complete=false;
  function flight(t){
    if(!start)start=t;
    if(complete||reduced.matches||scrollY>120||$('#theater').open){
@@ -92,7 +94,7 @@ if(home){
    }
    if(u<1)requestAnimationFrame(flight);else $('.satellites').hidden=true;
  }
- requestAnimationFrame(flight);
+ if(!lite&&!reduced.matches)requestAnimationFrame(flight);
  const switchOld=()=>{
    const target=location.hash.slice(1);
    if(target==='automation-agents'||target==='viel')location.replace('projects/viel/');
@@ -141,8 +143,22 @@ for(const el of $$('.artboard,.case-art')){
  el.onpointerleave=()=>el.removeAttribute('style')
 }
 
-import {mountObjects} from './objects.js';
-if(document.readyState==='complete')mountObjects();else document.addEventListener('DOMContentLoaded',()=>mountObjects(),{once:true});
+const firstModel=$('[data-object]');
+if(firstModel){
+ const watcher=new IntersectionObserver(entries=>{
+  if(!entries.some(x=>x.isIntersecting))return;
+  watcher.disconnect();import('./objects.js').then(m=>m.mountObjects()).catch(()=>{})
+ },{rootMargin:home?'235px':'460px'});
+ watcher.observe(firstModel)
+}
+const sculpture=$('.market-sculpture');
+if(sculpture){
+ let frame,x=0,y=0;
+ const aim=(a,b)=>{x=a;y=b;if(!frame)frame=requestAnimationFrame(()=>{frame=0;sculpture.style.setProperty('--lookX',x+'deg');sculpture.style.setProperty('--lookY',y+'deg')})};
+ sculpture.onpointermove=e=>{if(reduced.matches||e.pointerType==='touch')return;let r=sculpture.getBoundingClientRect();aim(((e.clientY-r.top)/r.height-.5)*-27,((e.clientX-r.left)/r.width-.5)*40)};
+ sculpture.onpointerleave=()=>aim(0,0);
+}
+
 
 // Touchscreens use the same alternate view as hovering a card.
 if(!reduced.matches&&matchMedia('(hover:none)').matches&&'IntersectionObserver' in window){

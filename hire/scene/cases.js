@@ -153,9 +153,9 @@ function setup(){
   }else if(id==='web3-wallet'){
    const amount=manual[0].valueAsNumber;
    const valid=Number.isFinite(amount)&&manual[0].validity.valid;
-   sample(0,'“Swap '+['0.5','1','2'][choice]+' ETH to USDC”','Transcript ready');
-   sample(1,valid?amount+' ETH':'Check the amount',valid?'Receive in USDC':'Enter 0.01 to 99 ETH');
-   sample(2,valid?amount+' ETH → USDC':'Amount needed',valid?'Simulation only. No funds move.':'Return to Edit and check the amount.',valid?'Preview':'Edit');
+   sample(0,'“Swap '+['0.5','1','2'][choice]+' ETH to USDT”','Transcript ready');
+   sample(1,valid?amount+' ETH':'Check the amount',valid?'Receive in USDT':'Enter 0.01 to 99 ETH');
+   sample(2,valid?amount+' ETH → USDT':'Amount needed',valid?'Simulation only. No funds move.':'Return to Edit and check the amount.',valid?'Preview':'Edit');
   }else if(id==='alberth-docs'){
    const title=manual[0].value.trim()||'Untitled';
    sample(0,'Launch checklist','Headings · Lists · Emphasis','Draft');
@@ -163,7 +163,7 @@ function setup(){
    sample(2,'Word copy',choice?'Mia keeps viewer access.':'Mia keeps editor access.','Preview');
    output('filename',title+'.docx');
   }else if(id==='trade-atelier'){
-   sample(0,choice?'BTC · Short':'BTC · Long','Reason · Breakout retest');
+   sample(0,choice?'BTC · Short':'BTC · Long','Reason · Breakout above resistance');
    const value=Number($('[type="range"]').value);
    $('.trade-plot').style.setProperty('--split',value+'%');
    sample(1,choice?'Short setup':'Long setup',value<55?'Slide right to see the next candles.':'Compare the move with your entry.',value<55?'Before':'After');
@@ -176,10 +176,10 @@ function setup(){
    sample(2,'Invoice '+ref,approved?'1 sample record ready for export.':matched?usd.format(total)+' · Ready for review':'Return to Check to resolve the mismatch.',approved?'Approved':matched?'Review':'On hold');
    const b=action('approve');b.disabled=!matched||approved;changed(b,approved?'Sample approved':'Approve sample');
   }else if(id==='sales-ai'){
-   const q=choice?'“Can we try it before buying?”':'“Do you offer a team plan?”';
+   const q=choice?'“Can we try it before buying?”':'“Can I order 20 for tomorrow?”';
    sample(0,q,'Example conversation');
-   sample(1,choice?'Trial request':'Team pricing',choice?'Open question · What to test':'Open question · Seat count');
-   sample(2,choice?'“What would you like to test first?”':'“How many seats do you need?”','Draft only. No message sent.');
+   sample(1,choice?'Trial request':'Order + timing',choice?'Open question · What to test':'Open question · Delivery city');
+   sample(2,choice?'“What would you like to test first?”':'“Which city should I check for tomorrow?”','Draft only. No message sent.');
    output('quote',q);
   }else if(id==='career-ai'){
    sample(0,choice?'CV B · React and TypeScript':'CV A · React','Built a checkout with '+(choice?'React and TypeScript.':'React.'));
@@ -188,23 +188,19 @@ function setup(){
    sample(2,choice?'Priority review':'Below cutoff','A recruiter decides the next step.');
    output('change',choice?'Verify what they built in TypeScript.':'Review related project work before deciding.');
   }else if(id==='medical'){
-   const name='Label '+String.fromCharCode(65+choice);
-   sample(0,'Sample '+name.slice(-1),'Select one of the seven packages.');
-   sample(1,name,'Choose a label to change the selection.');
-   sample(2,name,'Open the full catalog for source links.','Education');
-  }else if(id==='transaction-lab'||id==='alberth-erp'){
+   const [product,ingredient]=[['Tylenol Extra Strength','Acetaminophen'],['Advil Tablets','Ibuprofen'],['Claritin','Loratadine'],['Zyrtec Allergy','Cetirizine HCl'],['Mucinex 12 Hour','Guaifenesin'],['Pepcid AC','Famotidine'],['Imodium A-D','Loperamide HCl']][choice];
+   sample(0,product,'Choose one of seven packages.');
+   sample(1,ingredient,product);
+   sample(2,ingredient,'Compare this ingredient with your package.','US label');
+  }else if(id==='transaction-lab'){
+   const sum=90000+manual[0].valueAsNumber,diff=142000-sum,valid=manual[0].validity.valid;
+   const rp=n=>'Rp'+Math.abs(n).toLocaleString('en-US');
+   sample(1,valid?rp(sum):'Check the amount',valid?'Two transfers · INV-01':'Enter a positive whole amount.');
+   sample(2,!valid?'Check the amount':diff===0?'Matched':diff>0?'Short':'Overpaid',valid?rp(diff)+(diff<0?' excess':' outstanding'):'Return to Payments.');
+   output('balance',valid?'INV-01 · '+rp(sum)+' received':'Invalid payment');
+  }else if(id==='alberth-erp'){
    const left=stock-qty;
-   output('qty',qty);action('minus').disabled=qty<=1;action('plus').disabled=qty>=stock;
-   $$('.stock-units').forEach((track,j)=>{
-     const count=id==='alberth-erp'&&j===0?stock:left;
-     $$('i',track).forEach((b,i)=>b.classList.toggle('spent',i>=count));
-   });
-   if(id==='transaction-lab'){
-     sample(0,qty+' × $12.00','Available stock · 8 units');
-     sample(1,left+(left===1?' unit':' units')+' left','Order total · '+usd.format(qty*12));
-     sample(2,issued?'1 invoice':'Ready to issue',issued>1?'Same order, same invoice · INV-001':issued?'INV-001 · '+usd.format(qty*12):'Order total · '+usd.format(qty*12),issued?'Issued':'Preview');
-     changed(action('invoice'),issued?'Request again':'Issue sample invoice');
-   }else{
+   {
      sample(1,qty+(qty===1?' unit':' units')+' sold','House blend · 12 in stock');
      sample(2,left+(left===1?' unit':' units')+' left','12 received · '+qty+' sold');
    }
@@ -220,6 +216,7 @@ function setup(){
  function switchStep(index){
   tabs.forEach((t,i)=>t.setAttribute('aria-pressed',i===index));
   stages.forEach((s,i)=>s.hidden=i!==index);
+  if(matchMedia('(prefers-reduced-motion:no-preference)').matches)stages[index].animate([{opacity:.45,transform:'translate3d(14px,0,0)'},{opacity:1,transform:'none'}],{duration:360,easing:'cubic-bezier(.2,.8,.25,1)'});
   update()
  }
  function reset(){

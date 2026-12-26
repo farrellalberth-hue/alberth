@@ -5,3 +5,33 @@ body{background:radial-gradient(ellipse at top left,#eeeaff,transparent 50%),var
 
 .composer .intent{display:flex;gap:2px;margin-bottom:4px}.composer .intent button{min-height:31px;padding:4px 10px;border:0;background:transparent;color:var(--muted);border-radius:8px;font-weight:550}.composer .intent .current{color:var(--accent);background:var(--soft)}
 @media(max-width:430px){.composer .bar{display:flex;flex-wrap:wrap}.composer .bar>.tools{margin-left:auto}.composer .bar button{font-size:12px}.composer #suggest{padding:7px}}
+:root{--ink:#201f32;--bg:#f5f5fb;--muted:#65647a;--line:#e8e6f0;--accent:#5a46db;--radius:12px}
+body{background:linear-gradient(120deg,#f3f3fb,#f7f7fa 58%,#ededf9)}
+header.bar{padding:13px 2.3vw}.brand{font-size:23px}nav.tools{gap:4px}nav.tools button{border-radius:25px}nav .selected{box-shadow:inset 0 0 0 1px #5a46db1a}
+main{padding-inline:2.3vw}.workspace{border-radius:22px;box-shadow:0 6px 30px #31275808}
+#dueCount{display:grid;place-items:center;min-width:21px;height:21px;padding-inline:4px;border-radius:30px;background:#604ade;color:white;font-size:12px}
+.chats{padding:18px 14px}.segments{display:flex;gap:6px;margin-bottom:8px}.segments select,.segments button{font-size:13px;min-height:36px;padding:7px 9px}.segments select{flex:1}.segments .glyph{width:15px}.segments button[aria-pressed=true]{color:var(--accent);background:var(--soft)}
+#chat{background:linear-gradient(165deg,#f8f8fc,#f6f5fc);position:relative}.workspace:has(.firstChat) .segments,.workspace:has(.firstChat) .search{display:none}
+#chat:has(.firstChat){background:radial-gradient(ellipse at 55% 35%,#dbd4ff77,transparent 46%),radial-gradient(#e2e0ed 1px,transparent 1px) center/20px 20px,#fafafe}
+.services{padding:0 2px}.services h4{margin:12px 9px 14px;font-size:15px;letter-spacing:-.025em}.services h4:not(:first-child){margin-top:24px}
+.services button{width:100%;display:flex;gap:11px;text-align:left;justify-content:start;border-color:transparent;font-size:14px;margin-bottom:5px;padding:10px 9px;line-height:1.45}
+.services button:hover{background:#f6f5fb}.services small{padding:10px;display:block}.services .glyph{margin-left:auto;color:#777392;width:15px}
+.source{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;flex:none;background:#121217}.source img{filter:invert(1)}
+.WhatsApp{background:#118c56}.Instagram{background:linear-gradient(25deg,#ff914c,#e33261,#823dd7)}.Telegram{background:#168bca}.Anthropic{background:#bd6241}.OpenAI{background:#22232a}
+.profilePic{position:relative;flex:none}.profilePic .source{position:absolute;width:20px;height:20px;right:-4px;bottom:-2px;border-radius:8px;border:2px solid white}.profilePic img{width:10px;height:10px}.person{gap:14px;margin-bottom:4px}.person small{font-size:12px}.person.active{background:#eeebff}
+.firstChat{padding:46px 22px;align-items:center;display:flex;flex-direction:column;margin:auto;text-align:center}.firstChat h1{font-size:clamp(34px,3.2vw,59px);font-weight:520;line-height:1.03;letter-spacing:-.056em}
+.firstChat em{font:italic 1.14em/.98 Instrument,Georgia,serif;letter-spacing:-.04em;color:#5a44c5}
+.firstChat p{max-width:370px;margin:20px auto 23px;line-height:1.65;color:#50516b}.firstChat button.go{padding:15px 24px;box-shadow:0 6px 20px #3d2ca623;border-radius:35px}.firstChat .quiet{color:#5448ad;margin-top:5px}.firstChat .orb{margin-bottom:38px}
+.preview{padding:13px 4px}.preview>h3{font-size:23px;line-height:1.14;margin:12px 0 24px}.preview>p,.preview .insight,.exampleDraft{font-size:15px;padding:16px;margin:16px 0}
+.customerQuote{border:1px solid var(--line);border-radius:20px 20px 20px 4px;background:#fafafb;color:#424257}.exampleDraft{background:#f3faf8;border:1px solid #daeae3;border-radius:18px 18px 4px 18px;color:#20624f}
+.exampleDraft p,.preview .insight p{margin:7px 0 0}.preview>small{display:block;margin-top:22px}
+.taskline{display:flex;align-items:center;justify-content:space-between;padding:7px 17px;gap:6px;flex-wrap:wrap;border-bottom:1px solid #e3e1f1;color:#574b90;background:#f3f1ff;font-size:13px}
+.taskline .tools{gap:4px}.taskline button{font-size:12px;min-height:32px;padding:6px 9px;border-color:#ded8fb}.taskline .glyph{width:15px}.insight .label{letter-spacing:.06em;font-size:12px}#styleRead{border-bottom:1px solid var(--line);padding-bottom:12px}#styleRead p,#styleRead b,.contactLinks{font-size:14px}#styleRead p{margin:5px 0}.contactLinks div{margin:14px 0}#detail .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,132px),1fr))}
+#record{margin-left:auto;color:var(--muted);font-size:12px}.composer .intent{flex-wrap:wrap}
+@media(max-width:990px){.workspace:has(.firstChat){grid-template-columns:1fr 2fr}.preview{display:grid;grid-template-columns:1fr 1fr;column-gap:12px}.preview>h3,.preview>span,.preview>small{grid-column:1/-1}}
+@media(max-width:650px){main{padding:8px 10px}.workspace:has(.firstChat){display:flex;flex-direction:column}.workspace:has(.firstChat) #chat{order:-1;min-height:0}.workspace:has(.firstChat) .chats{max-height:none}
+header.bar{padding:12px 13px;display:grid;grid-template-columns:1fr auto}header nav.tools{grid-column:1/-1;display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:9px}header .brand{width:auto;font-size:18px}header .tools:not(nav) button{font-size:12px;padding-inline:9px}header .tools:not(nav) .glyph{display:none}header .tools:not(nav){gap:5px}nav.tools{gap:0}.stripe b{font-size:16px}.stripe .tools{width:100%;justify-content:space-between}.stripe small{font-size:12px}.stripe{margin-bottom:5px}
+.firstChat{padding:28px 16px 17px}.firstChat .orb{width:56px;height:56px;margin-bottom:24px}.firstChat h1{font-size:37px}.firstChat p{font-size:14px;margin:14px auto 17px}
+.services{display:grid;grid-template-columns:1fr 1fr;gap:7px}.services h4,.services small{grid-column:1/-1}.services button{border-color:var(--line);font-size:13px;line-height:1.3;margin:0;padding:9px;gap:8px}.services .glyph{display:none}.services h4,.services h4:not(:first-child){margin:12px 3px 6px}.source{width:28px;height:28px}.source img{width:15px;height:15px}
+.preview{display:block}.taskline{padding:9px 12px}.taskline button{padding:5px 7px}#chat>.bar{padding:12px}.composer .intent button{font-size:12px;padding:6px 8px}#thread{min-height:165px}.composer textarea{font-size:16px}.workspace:not(:has(.firstChat)) .chats{max-height:255px}.workspace:not(:has(.firstChat)) .chats:has(.person:only-child){max-height:210px}}
+@media(max-width:370px){header.bar{display:flex}header .brand{width:100%}}
