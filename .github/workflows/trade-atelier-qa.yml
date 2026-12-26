@@ -1,0 +1,30 @@
+name: Trade Atelier Preview QA
+on:
+  push:
+    branches: [feat/trade-atelier-futures-preview]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  journal-qa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright@1.58.2
+      - run: npx playwright install --with-deps chromium
+      - name: Desktop and mobile regression + production baseline
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 &
+          node tests/trade-atelier-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: trade-atelier-screenshots
+          path: qa-artifacts/
+          retention-days: 3
