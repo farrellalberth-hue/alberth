@@ -1,0 +1,42 @@
+/* Keep the operations workspace compact and prioritize daily entry. */
+body{font-variant-numeric:tabular-nums}
+body .lead{padding:clamp(24px,3.2vw,40px);border-radius:24px;margin:0 0 18px;background:radial-gradient(ellipse at 90% 80%,#00777f66,transparent 56%),linear-gradient(110deg,#081d41,#123979)}
+body .lead h1{font-size:clamp(37px,4vw,59px);max-width:77%}
+body .lead p{font-size:16px;margin-top:10px;max-width:64%;line-height:1.5}
+body .lead .eyebrow{margin-bottom:10px;font-size:12px}
+body .lead .sculpt{max-width:258px;right:5%}
+body .sculpt b:nth-child(5){background:linear-gradient(140deg,#ffe5b4aa,#fb9138b0);box-shadow:inset 0 0 12px #fff7,0 10px 30px #eb772633,0 3px 0 #ffd4ad}
+#desk-nav{display:flex;gap:5px;overflow:auto;margin:0 0 20px;max-width:100%;scrollbar-width:thin;border-bottom:1px solid var(--line);scroll-padding-inline:12px}
+#desk-nav button{background:none;color:var(--muted);border:0;border-radius:0;border-bottom:2px solid transparent;white-space:nowrap;padding:12px 17px}
+#desk-nav button[aria-pressed=true],#desk-nav button:hover{color:var(--key);border-color:var(--key)}
+#desk-nav button:focus-visible{outline-offset:-3px}
+.balances{display:flex;gap:8px;margin:12px 0 16px;flex-wrap:wrap}
+.balances button{flex:1;align-items:start;flex-direction:column;min-width:130px;padding:12px;text-align:left;gap:4px;background:var(--wash);color:var(--muted)}
+.balances b{font-size:18px;color:var(--ink);letter-spacing:-.04em;overflow-wrap:anywhere;max-width:100%}.balances *{pointer-events:none}
+#module:empty{display:none}
+.record{display:grid;grid-template-columns:1fr minmax(20%,1fr) auto;align-items:center;gap:20px;padding:17px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.record div{min-width:0}.record small{display:block}.record b{font-weight:560;letter-spacing:-.024em}
+.record .Paid{color:#087754}.record .Overdue{color:#b92728}.record .Open{color:#855006}
+.summary i{display:block;height:9px;background:var(--key);border-radius:5px;margin-bottom:5px}.summary i+i{background:#ff964a}
+#directory,[id=contactsList] {overflow-wrap:anywhere}
+#overview,#module{min-width:0}
+#dirSearch{max-width:250px}.empty{margin-top:20px}
+dialog.invoice{width:min(90vw,520px);color:var(--ink);margin:auto;overflow-wrap:anywhere}
+dialog.invoice::backdrop{background:#04142f80;backdrop-filter:blur(4px)}
+dialog.invoice p{margin-block:13px}
+@media(max-width:730px){
+ .record{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+ .record>:last-child{grid-column:1/-1}
+ .record>div:nth-child(2){text-align:right}
+ #desk-nav{scrollbar-width:none}
+ #desk-nav button{padding-inline:10px}
+ body .lead h1{max-width:72%;line-height:1.08}
+ body .lead p{max-width:100%;font-size:14px;margin-top:14px}
+ body .lead .sculpt{width:33%;top:27%;right:1%}
+ body .metric b{font-size:clamp(17px,4.65vw,24px)}
+ .buttons{max-width:100%}
+ #app>.row>h2{max-width:100%;overflow-wrap:anywhere}
+ .balances b{font-size:16px}
+}
+@media(prefers-reduced-motion:no-preference){#module>*:first-child,#teamPanel,#overview{animation:openDesk .36s ease-out}.summary i{animation:grow .52s ease;transform-origin:left}}
+@media print{body>:not(dialog.invoice),.invoice .skip{display:none!important}body{background:white}dialog.invoice{display:block;position:static;width:100%;max-width:none;border:none;box-shadow:none}dialog.invoice::backdrop{background:none}}

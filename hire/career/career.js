@@ -19,7 +19,7 @@ function analyze(cv,job,extra){
  return {hit,missing,count:items.length,numbers}
 }
 $('example').onclick=()=>{$('cv').value='Frontend Developer\nBuilt 12 pages in React and TypeScript.\nCreated accessible form layouts in Figma.\nTested sign-up flows with Playwright.';$('job').value='Build responsive web pages using React, TypeScript, Next.js and CSS. Work with Figma and Playwright.';$('extra').value='';$('compare').requestSubmit()};
-$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(f.size>60000)return notify('Choose a plain text file under 60 KB.');$('cv').value=await f.text();$('report').replaceChildren()};
+
 $('compare').onreset=$('compare').oninput=()=>$('report').replaceChildren();
 $('compare').onsubmit=e=>{e.preventDefault();
  const cv=$('cv').value.trim(),job=$('job').value.trim(),a=analyze(cv,job,$('extra').value);if(!cv||!job||!a.count)return notify('Enter the texts and at least one specific skill.');
