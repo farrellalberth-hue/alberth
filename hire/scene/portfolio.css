@@ -747,3 +747,15 @@ nav a{font-weight:460}
  .index-head .filter button{font-size:clamp(12px,3.45vw,15px);padding:14px 2px}
  .index-head .filter button span{display:none}
 }
+.af-jobs{padding:clamp(36px,6vw,95px) 0}.af-jobs h2{font-size:clamp(40px,4.8vw,80px);margin:26px 0 32px}.af-paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.af-paths a{padding:clamp(20px,2vw,34px);border:1px solid #b9d6ff29;border-radius:24px;background:radial-gradient(ellipse at top right,#336fa629,transparent 82%),#0b101a;transition:transform .32s var(--gate),border-color .3s;display:block}.af-paths span{font-size:13px;letter-spacing:.075em;text-transform:uppercase;color:#a3c7ff}.af-paths h3{font-size:clamp(24px,2vw,34px);letter-spacing:-.044em;margin:32px 0 14px;font-weight:510}.af-paths p{color:#bbc6d7;font-size:16px;line-height:1.58;margin:0}.af-paths strong{color:#f7fbff}.af-jobs .cta{margin-top:30px}
+@media(min-width:960px){.home .work-card#viel .legend h3,.gallery .work-card#viel .legend h3{letter-spacing:-.06em}.about-grid h2{font-size:clamp(55px,5.45vw,100px);letter-spacing:-.069em}.about-grid h2 em{letter-spacing:-.025em;color:#c4c8f4}}
+@media(max-width:900px){.af-paths{grid-template-columns:minmax(0,1fr)}.af-paths h3{margin:13px 0}.af-paths p{font-size:15px}}
+@media(prefers-reduced-motion:no-preference){
+ .af-paths a:hover{transform:perspective(900px) translateY(-4px) rotateX(1.6deg);border-color:#add5ff88}
+ .story .stage:not([hidden]){animation:afShift .4s cubic-bezier(.21,.79,.26,1) both}
+ .home .intro>:is(h1,.avail,.tagline,.cta){animation-duration:.73s;animation-timing-function:cubic-bezier(.19,.85,.24,1)}
+ .work-card.reveal.shown,.story-notes.reveal.shown,.about-grid.reveal.shown{animation:afDepth .64s cubic-bezier(.14,.76,.22,1) backwards}
+ ::view-transition-new(root){animation:afShift .39s cubic-bezier(.17,.8,.24,1) both}
+}
+@keyframes afShift{from{opacity:.3;transform:perspective(1240px) rotateX(1.25deg) translate3d(0,12px,-15px)}to{opacity:1;transform:none}}
+@keyframes afDepth{from{transform:perspective(1150px) translateZ(-18px) rotateX(3deg)}to{transform:none}}

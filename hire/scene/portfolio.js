@@ -29,17 +29,27 @@ const navItems=$$('#nav a');
 const current=$('#contact');
 const clamp=t=>Math.max(0,Math.min(1,t));
 const rail=$('.rail'),cover=$('.cover'),world=$('.globe'),me=$('#about'),stage=$('#berth');
-let pending=false;
+let pending=false,railLayout=null,lastSection=-3;
+function measureRail(){
+ if(!rail)return;
+ railLayout={shift:Math.max(0,rail.scrollWidth-innerWidth),centers:[...rail.children].map(el=>[el,el.offsetLeft+el.offsetWidth/2])};
+}
+if(rail){
+ measureRail();
+ document.fonts?.ready.then(()=>{measureRail();queue()});
+ if('ResizeObserver' in window)new ResizeObserver(()=>{measureRail();queue()}).observe(rail);
+ addEventListener('resize',measureRail)
+}
 function scrollFX(){
  pending=false;
  nav.classList.toggle('pinned',scrollY>18||!home);
  const distance=document.documentElement.scrollHeight-innerHeight;
  nav.style.setProperty('--read',distance?clamp(scrollY/distance):0);
- const atEnd=current.getBoundingClientRect().top<innerHeight*.54;
+ const contactTop=current.getBoundingClientRect().top,atEnd=contactTop<innerHeight*.54;
  const index=atEnd?-1:me&&me.getBoundingClientRect().top<innerHeight*.46?3:home&&$('#projects').getBoundingClientRect().top<innerHeight*.5?1:route;
- navItems.forEach((a,i)=>{if(i===index)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+ if(index!==lastSection){lastSection=index;navItems.forEach((a,i)=>{if(i===index)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}
  if(reduced.matches)return;
- const f=clamp((innerHeight-current.getBoundingClientRect().top)/(innerHeight*.88));
+ const f=clamp((innerHeight-contactTop)/(innerHeight*.88));
  world.style.setProperty('--lift',((1-f)*16)+'%');
  if(!home)return;
  const y=clamp(scrollY/cover.offsetHeight);
@@ -48,10 +58,10 @@ function scrollFX(){
  if(rail&&scrollY<innerHeight*2.4){
    const b=rail.parentNode.getBoundingClientRect();
    const progress=clamp((innerHeight-b.top)/(innerHeight+b.height));
-   const shift=Math.max(0,rail.scrollWidth-innerWidth);
+   const {shift,centers}=railLayout;
    rail.style.setProperty('--slide',(-progress*shift).toFixed(1)+'px');
-   for(const item of rail.children){
-     const x=(item.offsetLeft+item.offsetWidth/2-progress*shift-innerWidth/2)/innerWidth;
+   for(const [item,center] of centers){
+     const x=(center-progress*shift-innerWidth/2)/innerWidth;
      item.style.setProperty('--yaw',(-x*46)+'deg');
      item.style.setProperty('--curve',Math.min(22,x*x*84)+'%');
    }
@@ -74,13 +84,13 @@ if(home){
  const satellites=$$('[data-sat]');
  const lite=matchMedia('(pointer:coarse)').matches||navigator.connection?.saveData||innerWidth<780;
  if(lite||reduced.matches)$('.satellites').hidden=true;
- let duration=2160,start=0,complete=false;
+ let duration=1680,start=0,complete=false;
  function flight(t){
    if(!start)start=t;
    if(complete||reduced.matches||scrollY>120||$('#theater').open){
     $('.satellites').hidden=true;complete=true;return
    }
-   const u=clamp((t-start)/duration),fade=clamp((1-u)*4);
+   const u=clamp((t-start)/duration),fade=1-Math.pow(u,3);
    const w=stage.clientWidth,h=stage.clientHeight;
    const radius=Math.min(w*.401,h*.483);
    for(const [i,el] of satellites.entries()){
@@ -94,7 +104,7 @@ if(home){
    }
    if(u<1)requestAnimationFrame(flight);else $('.satellites').hidden=true;
  }
- if(!lite&&!reduced.matches)requestAnimationFrame(flight);
+ if(!lite&&!reduced.matches&&!location.hash)requestAnimationFrame(flight);else $('.satellites').hidden=true;
  const switchOld=()=>{
    const target=location.hash.slice(1);
    if(target==='automation-agents'||target==='viel')location.replace('projects/viel/');

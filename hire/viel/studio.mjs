@@ -295,3 +295,5 @@ document.addEventListener('click',async e=>{
 });
 window.addEventListener('hashchange',page);window.addEventListener('unhandledrejection',()=>notice('This action could not finish. Check the connection and storage.'));
 mode();page();
+const requested=new URLSearchParams(location.search).get('task');
+if(current==='chat'&&job(requested)){history.replaceState(null,'',location.pathname+'#chat');prepare(requested)}

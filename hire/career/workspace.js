@@ -30,7 +30,7 @@ function render(){
  page=Math.max(0,Math.min(page,Math.ceil(shown.length/40)-1));
  $('rows').innerHTML=shown.length?'<div class="row label"><span>Applicant</span><span>Score</span><span>Source</span><span>Review</span></div>'+shown.slice(page*40,page*40+40).map(a=>'<button class="row" data-person="'+a.id+'"><span class="flex"><span class="badge">'+(blind?ic('user-round'):esc(a.name.slice(0,2).toUpperCase()))+'</span><strong class="cut">'+esc(blind?alias(a):a.name)+'</strong></span><span class="score"><b>'+(a.issue?'—':a.pts)+'</b><span class="line"><i style="width:'+(a.issue?0:a.pts)+'%"></i></span></span><small class="cut">'+esc(a.source)+'</small><span class="tag '+(a.group==='priority'?'':'muted')+'">'+esc(a.decision||({check:'Check manually',priority:'Priority',below:'Below cutoff'})[a.group])+'</span>'+ic('chevron-right')+'</button>').join(''):'<div class="blank">'+ic('files')+'<h3>'+(all.length?'No matching applicants':'Start with the role')+'</h3><p>'+(all.length?'Change the search or switch queues.':'Set the job skills and their weights. Import a batch of CVs to see the exact lines behind each score.')+'</p><button onclick="showRules()">Edit scoring rules</button> <button onclick="sources()">Connect email or Forms</button></div>';
  if(!all.length){
-  $('rows').innerHTML='<div class="intake"><div class="papers" aria-hidden="true"><i></i><i></i><span>'+ic('file-text')+'</span></div><h2>Bring in your first CVs</h2><p>Drop PDF, DOCX, TXT or CSV files here. Each application stays in this browser.</p><div class="tools"><button class="go" id="pickfiles">'+ic('file-up')+' Choose files</button><button id="importMail">'+ic('mail')+' Connect Gmail or Forms</button></div><button class="quiet" id="template">Download CSV template ↓</button></div><div class="rubricSummary"><div class="bar"><b>Scoring criteria</b><button class="quiet" id="setupRole">'+ic('pencil')+' Edit</button></div>'+rules.items.map(([k,w])=>'<div class="bar"><span>'+esc(k)+'</span><b>'+w+'%</b></div>').join('')+'<p><b>'+rules.cutoff+'+</b> goes to priority review. Unreadable files always go to a separate queue.</p></div>';
+  $('rows').innerHTML='<div class="intake"><div class="papers" aria-hidden="true"><i></i><i></i><span>'+ic('file-text')+'</span></div><h2>Add your first applicants</h2><p>Drop PDF, DOCX, TXT or CSV files here. You can also connect an inbox or a Google Form.</p><div class="tools"><button class="go" id="pickfiles">'+ic('file-up')+' Choose files</button><button id="importMail">'+ic('mail')+' Connect Gmail or Forms</button></div><button class="quiet" id="template">Download CSV template ↓</button></div><div class="rubricSummary"><div class="bar"><b>Scoring criteria</b><button class="quiet" id="setupRole">'+ic('pencil')+' Edit</button></div>'+rules.items.map(([k,w])=>'<div class="bar criteria" style="--weight:'+Math.max(0,Math.min(100,Number(w)))+'%"><span>'+esc(k)+'</span><b>'+w+'%</b></div>').join('')+'<p><b>'+rules.cutoff+'+</b> goes to priority review. Unreadable files always go to a separate queue.</p></div>';
   $('setupRole').onclick=showRules;$('importMail').onclick=sources;$('pickfiles').onclick=()=>$('batch').click();
   $('template').onclick=()=>download('applications.csv','name,text\r\n','text/csv')
  }
@@ -38,6 +38,9 @@ function render(){
  if($('prev')){$('prev').onclick=()=>{page--;render()};$('next').onclick=()=>{page++;render()}}
 }
 const select=s=>{view=s;page=0;render()};
+for(const [element,state] of [['allMetric','all'],['shortMetric','short'],['topMetric','priority']]){
+ const el=$(element);if(el)el.onclick=()=>{$('q').value='';select(state);document.querySelector('.mainpanel')?.scrollIntoView({block:'nearest'})}
+}
 $('navAll').onclick=()=>select('all');$('navTop').onclick=()=>select('priority');$('q').oninput=()=>select(view);
 $('filters').onclick=e=>{if(e.target.dataset.show)select(e.target.dataset.show)};
 function showRules(){
@@ -124,7 +127,7 @@ function stats(all){
  ];
  $('inspect').hidden=!all.length;
  $('pageTitle').textContent=({all:'Applications',priority:'Priority review',below:'Below cutoff',check:'Manual review',short:'Shortlist'})[view];
- $('context').textContent=blind?'Names are hidden in the list. Original CV text and CSV exports may contain personal data.':(all.length?'Open a CV to see what matched and record your decision.':'Set requirements, import CVs and check the evidence.');
+ $('context').textContent=blind?'Names are hidden in the list. Original CV text and CSV exports may contain personal data.':(all.length?'Open a CV to see what matched and record your decision.':'Score CVs against your criteria. Decide who moves forward.');
  $('rangeInfo').textContent=groups[3][3]+' of '+all.length.toLocaleString('en-US')+' reviewed';
  $('flowbar').innerHTML=groups.filter(x=>x[3]).map(([,name,c,n])=>'<i title="'+name+' · '+n+'" style="background:'+c+';flex:'+n+'"></i>').join('');
  $('flowlabels').innerHTML=groups.map(([,name,c,n])=>'<span><i style="background:'+c+'"></i>'+name+' <b>'+n+'</b></span>').join('');
