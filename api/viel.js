@@ -47,10 +47,37 @@ function quota(id){const now=Date.now();if(limits.size>5000)for(const [k,t] of l
  if(limits.size>6000)return false;
  let x=limits.get(id);if(!x||x.until<now){x={n:0,until:now+60000};limits.set(id,x)}return ++x.n<=8}
 const roles={VIEL:'Summarize the work and give precise useful next actions. Clarify missing information. Answer the actual task.',Analyst:'Identify evidence, dependencies and limitations. Produce a concise work product for the coordinator.',Auditor:'Examine the supplied results for mistakes, risks and missing evidence. Do not certify a balance or claim verification you cannot perform.'};
+const tickers=['BTC','ETH','SOL','XRP','BNB','AVAX','DOGE','ADA'];
+const advertised=[
+ {name:'macro_brief',description:'Public Fed, ECB and BIS news and daily source checks. Contains untrusted third-party headlines.',inputSchema:{type:'object',properties:{},additionalProperties:false},annotations:{readOnlyHint:true,openWorldHint:true}},
+ {name:'market_daily',description:'Most recent completed daily closing prices with provider and dates. No trading or account access.',inputSchema:{type:'object',properties:{symbol:{type:'string',enum:tickers}},required:['symbol'],additionalProperties:false},annotations:{readOnlyHint:true,openWorldHint:true}}
+];
+async function mcp(req,res){
+ const origin=req.headers.origin;
+ if(origin&&origin!=='https://'+req.headers.host)return res.status(403).end();
+ if(req.method!=='POST'){res.setHeader('Allow','POST');return res.status(405).end()}
+ if(!req.headers['content-type']?.includes('application/json')||Number(req.headers['content-length'])>4000)return res.status(400).end();
+ let body;try{body=typeof req.body==='string'?JSON.parse(req.body):req.body}catch{return res.status(400).end()}
+ if(!body||body.jsonrpc!=='2.0'||typeof body.method!=='string'||JSON.stringify(body).length>4000)return res.status(400).end();
+ const {id,method,params={}}=body;
+ if(id===undefined)return res.status(202).end();
+ const result=x=>res.status(200).json({jsonrpc:'2.0',id,result:x}),err=(code,message)=>res.status(200).json({jsonrpc:'2.0',id,error:{code,message}});
+ if(method==='initialize')return result({protocolVersion:['2025-03-26','2025-06-18','2025-11-25'].includes(params?.protocolVersion)?params.protocolVersion:'2025-06-18',capabilities:{tools:{listChanged:false}},serverInfo:{name:'viel-public-research',version:'1.0.0'}});
+ if(method==='ping')return result({});
+ if(method==='tools/list')return result({tools:advertised});
+ if(method!=='tools/call')return err(-32601,'Unsupported method');
+ const name=params?.name,symbol=params?.arguments?.symbol;
+ if(name!=='macro_brief'&&(name!=='market_daily'||!tickers.includes(symbol)))return err(-32602,'Select an available public tool and valid input.');
+ if(!quota('mcp'+(req.headers['x-vercel-forwarded-for']||req.headers['x-forwarded-for']||'external')))return err(-32000,'Wait before requesting more reports.');
+ try{const d=name==='macro_brief'?await daily():await market(symbol);const data=name==='macro_brief'?{day:d.day,time:d.time,health:d.health,news:d.news}:d;
+ return result({content:[{type:'text',text:JSON.stringify(data)}]})}catch{return result({isError:true,content:[{type:'text',text:'Public source unavailable.'}]})}
+}
+
 async function handler(req,res){
  const url=new URL(req.url,'https://local.invalid'),action=url.searchParams.get('action');res.setHeader('Cache-Control','no-store');res.setHeader('X-Content-Type-Options','nosniff');
  const send=(x,status=200)=>res.status(status).json(x);
  try{
+ if(action==='mcp')return await mcp(req,res);
  if(req.method==='GET'){
   if(action==='status')return send({name:'VIEL',model:MODEL,free:await free(),auth:Boolean(req.headers['x-vercel-oidc-token']||process.env.VERCEL_OIDC_TOKEN),time:iso()});
   if(action==='market'){
