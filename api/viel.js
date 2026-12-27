@@ -18,11 +18,12 @@ async function browse(url){
  const text=html.replace(/<(script|style|svg|nav|aside|footer|noscript|form|header|template)\b[^>]*>[\s\S]*?<\/\1>/gi,' ');
  const parts=Array.from(text.matchAll(/<(p|li|h2|h3)\b[^>]*>([\s\S]*?)<\/\1>/gi),a=>clean(a[2])).filter(x=>x.length>60).slice(0,8);
  if(!parts.length)throw Error();return {head,text:parts.join('\n').slice(0,2600),url,time:iso()}}
+const headline=s=>s.length<=600?s:(s.slice(0,600).replace(/\s+\S*$/,'')+'…');
 async function feed([source,url]){
  const body=await read(url);
  const list=[...body.matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/gi)].slice(0,8).map(m=>{
  const find=tag=>clean(m[1].match(new RegExp('<'+tag+'[^>]*>([\\s\\S]*?)</'+tag+'>','i'))?.[1]||'');
- return {source,url:safe(find('link'))||url,title:find('title').slice(0,200),date:find('pubDate')||find('dc:date')}});
+ return {source,url:safe(find('link'))||url,title:headline(find('title')),date:find('pubDate')||find('dc:date')}});
  return list.filter(x=>x.title).slice(0,3)}
 async function market(symbol){
  let pair=symbol+'USDT', provider='Binance',url='https://data-api.binance.vision/api/v3/klines?symbol='+pair+'&interval=1d&limit=41',arr;
@@ -31,7 +32,7 @@ async function market(symbol){
  catch{provider='Coinbase';pair=symbol+'-USD';url='https://api.exchange.coinbase.com/products/'+pair+'/candles?granularity=86400';arr=JSON.parse(await read(url,120000)).map(x=>[+x[0]*1000,+x[4]]).filter(x=>x[0]+86400000<=Date.now()).reverse().slice(-40);if(!valid(arr))throw Error()}
  return {provider,url,pair,arr,time:iso()}}
 async function daily(){
- let key='viel:public:v3:'+day(),cached=await readCache(key);if(cached)return cached;
+ let key='viel:public:v4:'+day(),cached=await readCache(key);if(cached)return cached;
  const [a,b,c,m]=await Promise.allSettled([...economic.map(feed),market('BTC')]);
  const news=[a,b,c].flatMap(x=>x.value||[]).sort((x,y)=>(Date.parse(y.date)||0)-(Date.parse(x.date)||0));
  const health=economic.map(([name],i)=>({name,ok:!![a,b,c][i].value?.length})).concat({name:'BTC daily candles',ok:!!m.value});
@@ -79,7 +80,11 @@ async function handler(req,res){
  try{
  if(action==='mcp')return await mcp(req,res);
  if(req.method==='GET'){
-  if(action==='status')return send({name:'VIEL',model:MODEL,free:await free(),auth:Boolean(req.headers['x-vercel-oidc-token']||process.env.VERCEL_OIDC_TOKEN),time:iso()});
+  if(action==='status'){
+   const auth=process.env.VIEL_HOSTED==='on'&&Boolean(req.headers['x-vercel-oidc-token']||process.env.VERCEL_OIDC_TOKEN);
+   const hosted=auth&&await free();
+   return send({name:'VIEL',model:hosted?MODEL:null,hosted,free:hosted,auth,time:iso()})
+  }
   if(action==='market'){
    const symbol=url.searchParams.get('symbol');if(!/^(BTC|ETH|SOL|XRP|BNB|AVAX|DOGE|ADA)$/.test(symbol))return send({error:'Symbol unavailable.'},400);
    const key='viel:daily:'+symbol+':'+day();let item=await readCache(key);if(!item){item=await market(symbol);await saveCache(key,item,1200)}

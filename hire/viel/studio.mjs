@@ -1,3 +1,4 @@
+import {salesURL,salesExample,isSales,checkSales} from './penjualan.mjs';
 import {briefing,defaults,symbols} from './briefing.mjs';
 import {run,loadModel,setKey,unload} from './compute.mjs';
 import {teams,jobs,dateKey,route,marketReport,ledger,amount,pct,proposal,samples,matchNotes} from './engine.mjs';
@@ -47,7 +48,7 @@ function modelDialog(){
 function mode(){$('model').innerHTML='<i class="'+channel+'"></i><span>'+modelName(channel)+'</span>'+ic('chevron-down');if(current==='chat')chat()}
 $('model').onclick=modelDialog;
 $('privacy').onclick=()=>modal('Your data','<p>This device stores your notes, settings, workflows, decisions and the latest 50 run summaries in this browser. This space is separate from Alberth’s private accounts. Anyone using this browser profile can view its saved data.</p><p>Only turn on free AI for public information. The browser sends public tickers and approved URLs on request. VIEL never uploads the Wealth register or an attached ledger to the model.</p>'+btn('backup','Download personal workspace','','download')+btn('removeRuns','Clear report history','danger')+btn('purge','Clear this VIEL workspace','danger'));
-function tiles(all=false){return '<div class="tiles">'+jobs.slice(0,all?jobs.length:4).map(([id,name,icon,prompt,flow])=>'<button class="tile" data-job="'+id+'"><div class="top">'+ic(icon)+ic('arrow-up-right')+'</div><div><b>'+name+'</b><small>'+(all?esc(flow):({market:'Rank BTC, ETH and SOL',audit:'Check cash and duplicates',macro:'Read central bank releases',workflow:'Set up repeatable steps'})[id])+'</small></div></button>').join('')+'</div>'}
+function tiles(all=false){return '<div class="tiles">'+jobs.slice(0,all?jobs.length:4).map(([id,name,icon,prompt,flow])=>'<button class="tile" data-job="'+id+'"><div class="top">'+ic(icon)+ic('arrow-up-right')+'</div><div><b>'+name+'</b><small>'+(all?esc(flow):({market:'Rank BTC, ETH and SOL',audit:'Check cash or ERP invoices',macro:'Read central bank releases',workflow:'Set up repeatable steps'})[id])+'</small></div></button>').join('')+'</div>'}
 function sources(list){return list.filter(x=>/^https:\/\//.test(x.url)).map(x=>'<a class="source" rel="noopener noreferrer" target="_blank" href="'+esc(x.url)+'">'+esc(x.name)+' ↗</a>').join('')}
 function details(steps){return steps.map(x=>'<div class="flowitem"><b>'+esc(x.who)+'</b><div class="pre">'+esc(x.text)+'</div></div>').join('')}
 function report(r){
@@ -66,14 +67,29 @@ function chat(){
 function step(who,text){trace.push({who,text});if($('progress'))$('progress').innerHTML=details(trace)}
 function prepare(id,text){
  if(busy)return notice('Wait until the current task finishes.');
- if(id==='audit'&&!auditData)return auditForm();
+ if(id==='audit'&&!auditData)return auditForm(/penjualan|\berp\b|piutang/i.test(text||''));
  draft=text||job(id)?.[3]||draft;kind=id;
  close();if(current!=='chat')location.hash='chat';else chat();
  requestAnimationFrame(()=>{$('query')?.focus();$('ask')?.scrollIntoView({block:'center'})})
 }
-function auditForm(){
- modal('Check an IDR ledger','<p>Import a CSV or paste rows with two columns. Use one reference per transaction and whole rupiah. Receipts are positive. Payments are negative.</p><input id="csv" type="file" accept=".csv,.txt,.tsv"><textarea id="input" rows="6" placeholder="reference,amount" aria-label="Ledger entries"></textarea><div class="grid"><label>Opening IDR<input id="opening" type="number" step="1" value="0"></label><label>Counted IDR (optional)<input id="counted" type="number" step="1"></label></div><div class="buttons">'+btn('example','Use example')+btn('audit','Run local audit','primary')+'</div><small id="check">This ledger stays on your device.</small>');
- $('csv').onchange=async e=>{let f=e.target.files[0];if(!f)return;if(f.size>1800000)return $('check').textContent='Use a file under 1.8 MB.';$('input').value=await f.text()}
+function auditForm(forSales=false){
+ if(busy||building)return notice('Let the active job finish first.');
+ modal('Audit a ledger','<label>Source<select id="format"><option value="cash">IDR cash ledger</option><option value="erp">Alberth ERP · Penjualan</option></select></label><p id="cashTip">Paste reference,amount or import a cash ledger. Receipts are positive. Payments are negative. Use whole IDR.</p><div id="erpTip" hidden><p>Choose a period in Penjualan and select <b>Ekspor CSV</b>. Import that file below to check unpaid, overdue and duplicate invoices.</p>'+link(salesURL,'Open Penjualan')+'</div><label>CSV file<input id="csv" type="file" accept=".csv,.txt,.tsv"></label><textarea id="input" rows="5" placeholder="reference,amount" aria-label="Ledger entries"></textarea><div class="grid" id="cashFields"><label>Opening IDR<input id="opening" type="number" step="1" value="0"></label><label>Counted IDR (optional)<input id="counted" type="number" step="1"></label></div><div class="buttons">'+btn('example','Use example')+btn('audit','Run local audit','primary')+'</div><small id="check" role="status"></small>');
+ const csv=$('csv'),area=$('input'),status=$('check'),format=$('format');
+ function show(erp){
+  format.value=erp?'erp':'cash';$('erpTip').hidden=!erp;$('cashTip').hidden=$('cashFields').hidden=erp;
+  area.placeholder=erp?'Invoice,Pelanggan,Tanggal,Jatuh tempo,Total IDR,…':'reference,amount';
+  status.textContent=erp?'Your CSV stays here. Reports save totals and record positions locally without customer names or invoice numbers.':'The ledger stays here. This browser stores reports with flagged references.'
+ }
+ show(forSales);
+ format.onchange=()=>show(format.value==='erp');
+ area.oninput=()=>{csv.value='';if(area.value.trim())show(isSales(area.value))};
+ csv.onchange=async()=>{
+  let f=csv.files[0];if(!f)return;area.value='';
+  if(f.size>5000000)return status.textContent='Use a file under 5 MB.';
+  try{const text=await f.text();if(csv.files[0]!==f||!csv.isConnected)return;area.value=text;show(isSales(text))}
+  catch{status.textContent='Unable to read this file. Paste the rows instead.'}
+ }
 }
 function upload(){
  modal('Attach to this task','<p>Read a local note, exported email or spreadsheet. Only the selected file is read. Local analysis stays in your browser.</p><label>Markdown, TXT or EML · 150 KB maximum<input type="file" id="mdfile" accept=".md,.txt,.eml"></label>'+btn('ledger','Open ledger CSV')+'<small id="fileMsg">A note is saved only when you choose to remember it.</small>');
@@ -88,7 +104,7 @@ function extract(text){
 async function start(q,id){
  if(busy)return;
  if(id==='brief'&&!sourceFile)return ownerBrief(true);
- if(id==='audit'&&!auditData)return auditForm();
+ if(id==='audit'&&!auditData)return auditForm(/penjualan|\berp\b|piutang|invoice|tagihan/i.test(q));
  const manual=sourceFile,attached=contextId;
  if(manual)id='memory';
  const spec=job(id),modeAtStart=channel,custom=store.active.filter(a=>a.kind===id);
@@ -112,6 +128,15 @@ async function start(q,id){
  r.sources=m.rows.map(x=>({name:x.provider+' · '+x.pair+' · '+x.stamp+' UTC',url:x.url}));
  facts=m.summary+'\n\n'+m.trend+'\n\n'+m.risk;
  r.answer=facts+'\n\nSeven-day change uses completed UTC sessions. Volatility is the standard deviation of daily returns × √365. Drawdown is the largest fall from a prior closing peak. Quote currencies may differ. No trade was placed.'
+ }else if(id==='audit'&&auditData?.erp){
+ const result=auditData.erp;r.example=!!auditData.example;auditData=null;
+ r.label=r.example?'Alberth ERP · Example':'Alberth ERP · Sales audit';
+ step('BROOK · Penjualan import',result.countsText);
+ step('CHOPPER · Exceptions',result.review||'No invalid or repeated records.');
+ step('NAMI · Receivables',result.summary+'\n'+result.aging);
+ if(result.next)step('FLOW · Collection priorities',result.next);
+ if(custom.some(c=>c.name==='LEDGER'))step('LEDGER · Check receipts',result.review||'No held records. Verify the receipt for each paid invoice.');
+ r.answer=(r.example?'Example invoices · report stays in this chat unless you save it.\n\n':'')+result.answer;r.warning=result.warning;r.sources=[{name:'Review in Penjualan',url:salesURL}]
  }else if(id==='audit'){
  const result=ledger(auditData.csv,auditData.open,auditData.end);
  const errors=result.issues.slice(0,25).map(x=>'Row '+x[0]+' · '+x[1].slice(0,36)+' · '+x[2]).join('\n');
@@ -148,7 +173,7 @@ async function start(q,id){
  step('PULSE · Data sources',data.health.map(x=>x.name+' · '+(x.ok?'passed':'needs attention')).join('\n'));
  step('MAT · Memory',library().length+' notes. Local read and write '+(ok?'passed':'unavailable')+'.');
  updateQueue();step('FORGE · Growth review',store.queue?'Awaiting approval for '+store.queue.name:'No proposal pending.');
- r.answer=trace.slice(1).map(x=>x.text).join('\n\n')+'\n\nAI mode · '+modelName(channel)+'. Hosted Nemotron is unavailable here.'+'\nFeeds checked '+stamp(data.time)+'.'
+ r.answer=trace.slice(1).map(x=>x.text).join('\n\n')+'\n\nAI mode · '+modelName(channel)+(state.hosted?' · Hosted model configured.':'. Hosted model disabled.')+'\nFeeds checked '+stamp(data.time)+'.'
  }else if(id==='memory'){
  const notes=matchNotes(q,library());step('MAT · Local recall',manual?'Selected file · '+manual:notes.length+' notes with matching terms');
  r.answer=manual?'Extracted highlights from '+manual+'\n\n'+extract(attached):notes.length?notes.map(x=>x.text.slice(0,1200)).join('\n\n'):'No matching notes. Open Memory to add a note or import Markdown.';
@@ -184,7 +209,7 @@ async function start(q,id){
  if(id==='portfolio'&&custom.some(c=>c.name==='RESERVE')){const {snapshot}=await import('../wealth-lab/ledger.mjs');const b=snapshot();const review='Cash less liabilities · '+amount(b.cash-b.debt)+' · Coverage '+(b.debt?pct(b.cash/b.debt):'No debt.');step('RESERVE · Liquidity',review);r.answer+='\n\n'+review}
  step('TRACE · Completion',r.warning?'Review the stated limitations.':'Output present. '+r.sources.length+' linked sources. Human review remains available.');
  }catch(e){r.answer=e.message;r.failed=true;r.model='Needs attention';r.warning='No external action was taken.';step('TRACE · Stopped',e.message)}
- thread.push(r);thread=thread.slice(-10);store.runs.unshift(r);store.runs=store.runs.slice(0,50);save();busy=false;
+ thread.push(r);thread=thread.slice(-10);if(!r.example){store.runs.unshift(r);store.runs=store.runs.slice(0,50);save()}busy=false;
  if(current==='chat'){chat();document.querySelector('.report:last-child')?.scrollIntoView({block:'start',behavior:'instant'})}else notice('VIEL finished. Open Chat for the report.')
 }
 function team(){
@@ -248,6 +273,7 @@ const shortLinks=[['TradingView','https://www.tradingview.com/chart/?symbol=BINA
 function connections(){
  return intro('Boundaries & access','Your <em>connections.</em>','See which tools run here, which require local files, and which open another service. Your private accounts are never shared with visitors.')+
  '<div class="grid">'+[
+ ['Alberth ERP','Local CSV','Use your Penjualan export to review overdue invoices, duplicates and the paid balance. Customer names stay out of reports.',btn('salesAudit','Audit invoices')+link(salesURL,'Open ERP')],
  ['Public data','Built in','Binance daily candles with a Coinbase fallback. Official Fed, ECB and BIS releases include dates and links. '+(modelName(channel)+' selected in this tab.'),btn('model','Choose model')+btn('market','Market scan')],
  ['Web reader','Read only','Extract evidence from public HTTPS pages on supported domains. The reader does not execute scripts, access accounts or click links.',btn('reader','Open reader')+btn('domains','View sources')],
  ['Laptop & Obsidian','Selected files','Choose a Markdown note, text file or email. Export notes to a folder in your vault. VIEL can only write the new file you approve.',btn('upload','Read a file')+btn('vault','Write notes')],
@@ -302,11 +328,24 @@ document.addEventListener('click',async e=>{
  if(a==='model')modelDialog();
  if(a==='upload')upload();
  if(a==='ledger')auditForm();
- if(a==='example'){$('input').value=samples;$('opening').value=50000;$('counted').value=250000;}
+ if(a==='salesAudit')auditForm(true);
+ if(a==='example'){
+  $('csv').value='';$('input').value=$('format').value==='erp'?salesExample:samples;if($('format').value!=='erp'){$('opening').value=50000;$('counted').value=250000;}
+  $('check').textContent='Example data only. Review or change the entries before running.'
+ }
  if(a==='audit'){
- const data={csv:$('input').value,open:Number($('opening').value),end:$('counted').value===''?null:Number($('counted').value)};
- try{ledger(data.csv,data.open,data.end)}catch(err){$('check').textContent=err.message;return}
- auditData=data;contextId=sourceFile='';close();if(current!=='chat'){history.replaceState(null,'','#chat');page()}start('Reconcile this IDR ledger and find duplicate references.','audit')
+  if(busy||building)return notice('Let the current task finish first.');
+  const csv=$('input').value,erp=$('format').value==='erp';
+  if(!erp&&isSales(csv))return $('check').textContent='Select Alberth ERP · Penjualan to review this file.';
+  try{
+   if(erp)auditData={erp:checkSales(csv),example:csv===salesExample};
+   else{
+    const data={csv,open:Number($('opening').value),end:$('counted').value===''?null:Number($('counted').value)};
+    ledger(data.csv,data.open,data.end);auditData=data
+   }
+  }catch(err){$('check').textContent=err.message;return}
+  contextId=sourceFile='';close();$('content').replaceChildren();if(current!=='chat'){history.replaceState(null,'','#chat');page()}
+  start(erp?'Review my Penjualan export for overdue and repeated invoices.':'Reconcile this IDR ledger and find duplicate references.','audit')
  }
  if(a==='note'&&r)remember(markdown(r));
  if(a==='export'&&r)download('VIEL-'+r.kind+'-'+dateKey()+'.md',markdown(r));
@@ -347,6 +386,8 @@ document.addEventListener('click',async e=>{
 window.addEventListener('hashchange',page);window.addEventListener('unhandledrejection',()=>notice('This action could not finish. Check the connection and storage.'));
 mode();page();
 addEventListener('storage',e=>{if(e.key===key&&e.newValue&&!busy&&!building){try{store=JSON.parse(e.newValue);if(!$('sheet').open&&['daily','jobs','team'].includes(current))page()}catch{}}});
-document.addEventListener('visibilitychange',scheduleBrief);setInterval(scheduleBrief,60000);scheduleBrief();
+document.addEventListener('visibilitychange',scheduleBrief);setInterval(scheduleBrief,60000);
 const requested=new URLSearchParams(location.search).get('task');
-if(current==='chat'&&job(requested)){history.replaceState(null,'',location.pathname+'#chat');prepare(requested)}
+if(current==='chat'&&requested==='erp'){history.replaceState(null,'',location.pathname+'#chat');auditForm(true)}
+else if(current==='chat'&&job(requested)){history.replaceState(null,'',location.pathname+'#chat');prepare(requested)}
+scheduleBrief();
