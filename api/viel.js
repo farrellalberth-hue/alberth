@@ -94,6 +94,7 @@ async function handler(req,res){
  const key=String(req.headers['x-vercel-forwarded-for']||req.headers['x-forwarded-for']||'guest').split(',')[0];
  if(!quota(key))return send({error:'Please wait a minute before starting another job.'},429);
  if(action==='read'){let page=safe(data.url);if(!page)return send({error:'Choose an approved public address without query parameters.'},400);return send(await browse(page))}
+ if(action==='chat'&&process.env.VIEL_HOSTED!=='on')return send({error:'Choose on-device Qwen or your own free router.'},503);
  if(action!=='chat'||data.allowPublic!==true||!Object.hasOwn(roles,data.role)||typeof data.text!=='string'||!data.text.trim()||data.text.length>5600)return send({error:'Use public text only and choose a team.'},400);
  const token=req.headers['x-vercel-oidc-token']||process.env.VERCEL_OIDC_TOKEN;
  if(!token||!await free())return send({error:'The free model is unavailable. No paid route was used.'},503);

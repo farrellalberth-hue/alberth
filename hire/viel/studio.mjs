@@ -1,3 +1,4 @@
+import {run,loadModel,setKey,unload} from './compute.mjs';
 import {teams,jobs,dateKey,route,marketReport,ledger,amount,pct,proposal,samples,matchNotes} from './engine.mjs';
 import {orbit} from './core.mjs';
 const $=id=>document.getElementById(id),esc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),stamp=t=>new Date(t).toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'}),uid=()=>crypto.randomUUID();
@@ -23,14 +24,26 @@ function updateQueue(){
  if(store.checked!==dateKey()&&!store.queue){store.queue=proposal(store.runs,store.active,store.declined);store.checked=dateKey();save()}
 }
 updateQueue();
+const modelName=m=>({local:'Local tools',device:'Qwen · Device',router:'OpenRouter · Free',cloud:'Nemotron · Free'})[m];
 function modelDialog(){
- modal('Intelligence mode','<p><b>On this device</b><br>Run calculations, workflows and memory search. Public data tools fetch the selected tickers, pages or news feeds.</p>'+btn('local','Use local tools','', 'layers')+'<p><b>NVIDIA Nemotron 3.5 Lightning Free</b><br>VIEL can delegate analysis, check assumptions and return a written answer in Indonesian or English. All roles share one model. No paid fallback.</p><div class="note">NVIDIA logs prompts and answers for product improvement. Online requests include the current public brief, up to two prior public questions and selected public evidence. Files, personal accounts, and private notes stay local. Do not enter secrets or personal details. '+link('https://vercel.com/ai-gateway/models/nvidia/nemotron-3.5-lightning-free','Model terms')+'</div><label class="check"><input id="consent" type="checkbox">I’ll use public information only and agree to send it through Vercel to NVIDIA for this session.</label><button id="enable" class="btn primary" disabled>Enable free AI</button><small id="state">Checking model availability…</small>');
- const ok=$('consent'),enable=$('enable'),status=$('state');let ready=false;
- ok.onchange=()=>enable.disabled=!ok.checked||!ready;
- enable.onclick=()=>{if(!ok.checked||!ready)return;channel='cloud';mode();close();notice('Free AI enabled for public requests in this tab.')};
- api('status').then(s=>{ready=s.auth&&s.free;status.textContent=ready?'Gateway ready · Zero-price model listed':'Free route unavailable. Local tools still work.';ok.onchange()}).catch(()=>status.textContent='Could not reach the model catalog.')
+ if(busy)return notice('Let the active job finish first.');
+ modal('Intelligence mode','<p><b>Qwen 2.5 · On this device</b><br>Free multilingual chat, powered by a small 0.5B model. No API key. The first load downloads about 550 MB from Hugging Face and jsDelivr. Use Wi-Fi and a recent laptop. Replies can take a minute. Verify its answers.</p><button class="btn primary" id="offline">Load free Qwen</button><small id="loadInfo" role="status">Your questions stay on this device. The browser may cache the model.</small><button id="cancelLoad" class="btn" hidden>Cancel download</button><details><summary>OpenRouter · Free models</summary><p>Use a personal OpenRouter key for public tasks. It stays in memory in this tab and goes directly to OpenRouter. Public prompts, recent public context and selected public evidence go to a provider chosen by its free router. Provider logging policies vary.</p><label>Session key<input id="routerKey" type="password" autocomplete="off" placeholder="OpenRouter key"></label><div class="buttons">'+link('https://openrouter.ai/keys','Get a key')+'<button id="routeOn" class="btn">Enable free router</button></div></details><p><b>Local tools</b><br>Use calculations and memory without a language model. Public data tasks fetch market prices, pages or news. Personal ledgers and accounts stay local.</p>'+btn('local','Use local tools','','layers')+'<small id="state">Hosted Nemotron is unavailable for this deployment. No paid fallback.</small>');
+ const trigger=$('offline'),info=$('loadInfo'),stop=$('cancelLoad'),router=$('routeOn');
+ trigger.onclick=async()=>{
+  trigger.disabled=router.disabled=true;stop.hidden=false;info.textContent='Loading the runtime…';
+  try{
+   if(channel==='router'){unload();channel='local';mode()}
+   await loadModel(note=>info.textContent=note);
+   if(!trigger.isConnected||!$('sheet').open){unload();return}
+   channel='device';mode();close();notice('Qwen ready. Send your question.')
+  }catch(e){info.textContent='Qwen · '+e.message+' Local tools are available.'}
+  finally{stop.hidden=true;trigger.disabled=router.disabled=false}
+ };
+ stop.onclick=()=>{unload();channel='local';mode()};
+ $('sheet').onclose=()=>{if(!stop.hidden&&channel!=='device')unload();$('sheet').onclose=null};
+ router.onclick=()=>{const input=$('routerKey');if(!/^sk-or-[a-zA-Z0-9_-]{20,}$/.test(input.value.trim())){input.setCustomValidity('Enter an OpenRouter key.');input.reportValidity();input.oninput=()=>input.setCustomValidity('');return}setKey(input.value.trim());input.value='';channel='router';mode();close();notice('Free models only. Use public data.')}
 }
-function mode(){$('model').innerHTML='<i class="'+channel+'"></i><span>'+(channel==='cloud'?'Nemotron · Free':'Local tools')+'</span>'+ic('chevron-down');if(current==='chat')chat()}
+function mode(){$('model').innerHTML='<i class="'+channel+'"></i><span>'+modelName(channel)+'</span>'+ic('chevron-down');if(current==='chat')chat()}
 $('model').onclick=modelDialog;
 $('privacy').onclick=()=>modal('Your data','<p>This device stores your notes, settings, workflows, decisions and the latest 50 run summaries in this browser. This space is separate from Alberth’s private accounts. Anyone using this browser profile can view its saved data.</p><p>Only turn on free AI for public information. The browser sends public tickers and approved URLs on request. VIEL never uploads the Wealth register or an attached ledger to the model.</p>'+btn('backup','Download personal workspace','','download')+btn('removeRuns','Clear report history','danger')+btn('purge','Clear this VIEL workspace','danger'));
 function tiles(all=false){return '<div class="tiles">'+jobs.slice(0,all?jobs.length:4).map(([id,name,icon,prompt,flow])=>'<button class="tile" data-job="'+id+'"><div class="top">'+ic(icon)+ic('arrow-up-right')+'</div><div><b>'+name+'</b><small>'+(all?esc(flow):({market:'Rank BTC, ETH and SOL',audit:'Check cash and duplicates',macro:'Read central bank releases',workflow:'Set up repeatable steps'})[id])+'</small></div></button>').join('')+'</div>'}
@@ -43,7 +56,7 @@ function chat(){
  let running=thread.length||busy;
  $('main').innerHTML=(running?'<div class="top chatHead"><h2>VIEL <em>workspace</em></h2>'+btn('new','New chat','','plus')+'</div><div id="runs">'+thread.map(report).join('')+'</div><div class="job" id="working" '+(busy?'':'hidden')+'><b>VIEL is coordinating…</b><div class="bars"></div><div id="progress" aria-live="polite">'+details(trace)+'</div></div>':'<section class="hero"><canvas class="core" aria-hidden="true"></canvas><h1>What should we <em>work on?</em></h1><p>Talk to VIEL. Your team gathers evidence, checks the numbers and hands you one report.</p></section>')+
  '<form id="ask" class="ask"><textarea maxlength="1600" required id="query" placeholder="Ask VIEL in English or Indonesian…" aria-label="Message VIEL">'+esc(draft)+'</textarea><div class="top"><div class="buttons"><button type="button" class="pill" data-do="choose">'+ic('layers')+esc(job(kind)?.[1]||'Auto route')+'</button><button type="button" class="pill" data-do="upload">'+ic('plus')+'Attach</button></div><button class="go primary" aria-label="Send to VIEL" '+(busy?'disabled':'')+'>'+ic("arrow-right")+'</button></div>'+(sourceFile?'<div class="row note">'+esc(sourceFile)+btn('detach','Remove')+'</div>':'')+'</form>'+
- '<div class="subnote">'+(channel==='cloud'?'Public prompts only · NVIDIA logs input and output. Private tools stay local.':'Local tools are on. <button data-do="model"><strong>Enable free AI ↗</strong></button> for open-ended questions.')+'</div>'+
+ '<div class="subnote">'+(channel==='router'?'Public prompts only · Free provider selected by OpenRouter.':channel==='device'?'Qwen · On-device generation. Verify the output.':'Local tools are on. <button data-do="model"><strong>Enable free AI ↗</strong></button> for open-ended questions.')+'</div>'+
  (!running?'<div class="lane"><div class="top"><span class="eyebrow">Start a workflow</span><a class="muted" href="#jobs">View all ↗</a></div>'+tiles()+'</div>':'');
  if(!running)orbit(document.querySelector('.core'));
  $('query').oninput=e=>{draft=e.target.value};$('query').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('ask').requestSubmit()}};
@@ -79,10 +92,10 @@ async function start(q,id){
  const spec=job(id),modeAtStart=channel,custom=store.active.filter(a=>a.kind===id);
  if(id==='ask'&&modeAtStart==='local')return modelDialog();
  busy=true;trace=[];draft='';kind='';sourceFile='';contextId='';
- const prior=thread.filter(r=>r.public).slice(-2);const r={time:Date.now(),id:uid(),q,kind:id,label:spec?.[1]||'Conversation',model:'Local tools',sources:[],steps:trace,answer:''};
+ const prior=thread.filter(r=>r.model===modelName(channel)&&!r.failed).slice(-2);const r={time:Date.now(),id:uid(),q,kind:id,label:spec?.[1]||'Conversation',model:'Local tools',sources:[],steps:trace,answer:''};
  chat();$('working').scrollIntoView({block:'center'});
  step('VIEL · Dispatch',spec?.[4]||'Analyze → Review → Respond');
- let facts='',remoteAllowed=modeAtStart==='cloud'&&!['portfolio','audit','memory','health','mail'].includes(id);
+ let facts='',remoteAllowed=modeAtStart!=='local'&&!['portfolio','audit','memory','health','mail'].includes(id);
  try{
  if(id==='market'){
  let labels=q.replace(/bitcoin/gi,'BTC').replace(/ethereum/gi,'ETH').replace(/solana/gi,'SOL').toUpperCase().match(/\b(BTC|ETH|SOL|XRP|AVAX|BNB|DOGE|ADA)(?=USDT|USD|\b)/g)||[];
@@ -129,7 +142,7 @@ async function start(q,id){
  step('PULSE · Data sources',data.health.map(x=>x.name+' · '+(x.ok?'passed':'needs attention')).join('\n'));
  step('MAT · Memory',library().length+' notes. Local read and write '+(ok?'passed':'unavailable')+'.');
  updateQueue();step('FORGE · Growth review',store.queue?'Awaiting approval for '+store.queue.name:'No proposal pending.');
- r.answer=trace.slice(1).map(x=>x.text).join('\n\n')+'\n\nFree model catalog and server identity · '+(state.free&&state.auth?'available. Inference is tested only when used.':'unavailable.')+'\nFeeds checked '+stamp(data.time)+'.'
+ r.answer=trace.slice(1).map(x=>x.text).join('\n\n')+'\n\nAI mode · '+modelName(channel)+'. Hosted Nemotron is unavailable here.'+'\nFeeds checked '+stamp(data.time)+'.'
  }else if(id==='memory'){
  const notes=matchNotes(q,library());step('MAT · Local recall',manual?'Selected file · '+manual:notes.length+' notes with matching terms');
  r.answer=manual?'Extracted highlights from '+manual+'\n\n'+extract(attached):notes.length?notes.map(x=>x.text.slice(0,1200)).join('\n\n'):'No matching notes. Open Memory to add a note or import Markdown.';
@@ -144,19 +157,19 @@ async function start(q,id){
  }
  for(const agent of custom){step(agent.name+' · Approved specialist',agent.rule+' '+(remoteAllowed?'Included in the next model request.':'Review checklist only in local mode.'))}
  if(remoteAllowed){
- const ctx=prior.map(x=>x.q.slice(0,200)).join(' / ');
- const original='Original request: '+q+'\nEarlier public requests: '+ctx+'\nRequired checks: '+custom.map(x=>x.rule).join(' ').slice(0,500)+'\nEvidence: '+facts.slice(0,1750);
+ const ctx=prior.map(x=>x.q.slice(0,160)+' → '+x.answer.slice(0,220)).join(' / ');
+ const original=(!ctx&&!facts&&!custom.length)?q:'Original request: '+q+'\nEarlier public requests: '+ctx+'\nRequired checks: '+custom.map(x=>x.rule).join(' ').slice(0,500)+'\nEvidence: '+facts.slice(0,1750);
  let analysis='';
  try{
- const infer=async(role,task)=>(await api('chat',{allowPublic:true,role,text:task.slice(0,5500)})).text;
+ const infer=(role,task)=>run(modeAtStart,role,task);
  let detailed=$('depth')?.checked||/deep|detail|mendalam|audit|compare.*risk/i.test(q)||custom.length;
  if(detailed){
  step('VIEL · Model assignment','Analyst receives the public brief and evidence.');
  analysis=await infer('Analyst',original);step(custom[0]?.name||'Analyst',analysis);
  const check=await infer('Auditor',original+'\nFirst pass: '+analysis.slice(0,1400));step('SENTRY · Model review',check);analysis=analysis.slice(0,850)+'\nReview: '+check.slice(0,700)}
- const response=await infer('VIEL',original+'\nTeam handoff: '+analysis);
+ step('VIEL · '+modelName(modeAtStart),'Preparing the final answer…');const response=await infer('VIEL',original+(analysis?'\nTeam handoff: '+analysis:''));
  step('VIEL · Synthesis','Combined public evidence'+(analysis?' and the reviewed analysis.':'.'));
- r.answer=response+(facts&&id==='market'?'\n\nVerified calculation inputs\n'+facts:'');r.model='Nemotron · Free';r.public=true;
+ r.answer=response+(facts&&id==='market'?'\n\nVerified calculation inputs\n'+facts:'');r.model=modelName(modeAtStart);r.public=modeAtStart==='router';
  }catch(e){r.warning=e.message;r.model='Local result · AI incomplete';if(!r.answer)throw e}
  }
  if(!r.answer)throw Error('No result. Try a listed workflow.');
@@ -187,7 +200,7 @@ const shortLinks=[['TradingView','https://www.tradingview.com/chart/?symbol=BINA
 function connections(){
  return intro('Boundaries & access','Your <em>connections.</em>','See which tools run here, which require local files, and which open another service. Your private accounts are never shared with visitors.')+
  '<div class="grid">'+[
- ['Public data','Built in','Binance daily candles with a Coinbase fallback. Official Fed, ECB and BIS releases include dates and links. '+(channel==='cloud'?'Nemotron enabled for this tab.':'Online language model is off.'),btn('model','Choose model')+btn('market','Market scan')],
+ ['Public data','Built in','Binance daily candles with a Coinbase fallback. Official Fed, ECB and BIS releases include dates and links. '+(modelName(channel)+' selected in this tab.'),btn('model','Choose model')+btn('market','Market scan')],
  ['Web reader','Read only','Extract evidence from public HTTPS pages on supported domains. The reader does not execute scripts, access accounts or click links.',btn('reader','Open reader')+btn('domains','View sources')],
  ['Laptop & Obsidian','Selected files','Choose a Markdown note, text file or email. Export notes to a folder in your vault. VIEL can only write the new file you approve.',btn('upload','Read a file')+btn('vault','Write notes')],
  ['Email','Draft only','Import an .eml file or open a message draft in your email application. There is no mailbox provisioned and no automated sending.',btn('compose','New draft')+btn('upload','Import')],
@@ -236,7 +249,7 @@ document.addEventListener('click',async e=>{
  if(a==='auto'){kind='';close();chat()}
  if(a==='new'&&!busy){thread=[];draft='';kind='';contextId=sourceFile='';chat()}
  if(a==='detach'){contextId=sourceFile=kind='';draft='';chat()}
- if(a==='local'){channel='local';mode();close()}
+ if(a==='local'&&!busy){unload();channel='local';mode();close()}
  if(a==='model')modelDialog();
  if(a==='upload')upload();
  if(a==='ledger')auditForm();
