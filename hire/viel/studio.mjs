@@ -1,3 +1,4 @@
+import {briefing,defaults,symbols} from './briefing.mjs';
 import {run,loadModel,setKey,unload} from './compute.mjs';
 import {teams,jobs,dateKey,route,marketReport,ledger,amount,pct,proposal,samples,matchNotes} from './engine.mjs';
 import {orbit} from './core.mjs';
@@ -54,9 +55,9 @@ function report(r){
 }
 function chat(){
  let running=thread.length||busy;
- $('main').innerHTML=(running?'<div class="top chatHead"><h2>VIEL <em>workspace</em></h2>'+btn('new','New chat','','plus')+'</div><div id="runs">'+thread.map(report).join('')+'</div><div class="job" id="working" '+(busy?'':'hidden')+'><b>VIEL is coordinating…</b><div class="bars"></div><div id="progress" aria-live="polite">'+details(trace)+'</div></div>':'<section class="hero"><canvas class="core" aria-hidden="true"></canvas><h1>What should we <em>work on?</em></h1><p>Talk to VIEL. Your team gathers evidence, checks the numbers and hands you one report.</p></section>')+
+ $('main').innerHTML=(running?'<div class="top chatHead"><h2>VIEL <em>workspace</em></h2>'+btn('new','New chat','','plus')+'</div><div id="runs">'+thread.map(report).join('')+'</div><div class="job" id="working" '+(busy?'':'hidden')+'><b>VIEL is coordinating…</b><div class="bars"></div><div id="progress" aria-live="polite">'+details(trace)+'</div></div>':'<section class="hero"><canvas class="core" aria-hidden="true"></canvas><h1>What should we <em>work on?</em></h1><p>Talk to VIEL. Run a <button class="direct" data-do="runBrief">daily briefing ↗</button> or give a task to your team.</p></section>')+
  '<form id="ask" class="ask"><textarea maxlength="1600" required id="query" placeholder="Ask VIEL in English or Indonesian…" aria-label="Message VIEL">'+esc(draft)+'</textarea><div class="top"><div class="buttons"><button type="button" class="pill" data-do="choose">'+ic('layers')+esc(job(kind)?.[1]||'Auto route')+'</button><button type="button" class="pill" data-do="upload">'+ic('plus')+'Attach</button></div><button class="go primary" aria-label="Send to VIEL" '+(busy?'disabled':'')+'>'+ic("arrow-right")+'</button></div>'+(sourceFile?'<div class="row note">'+esc(sourceFile)+btn('detach','Remove')+'</div>':'')+'</form>'+
- '<div class="subnote">'+(channel==='router'?'Public prompts only · Free provider selected by OpenRouter.':channel==='device'?'Qwen · On-device generation. Verify the output.':'Local tools are on. <button data-do="model"><strong>Enable free AI ↗</strong></button> for open-ended questions.')+'</div>'+
+ '<div class="subnote">'+(channel==='router'?'Public prompts only · Free provider selected by OpenRouter.':channel==='device'?'Qwen · Local generation with matching notes. English works best. Check the answer.':'Local tools are on. <button data-do="model"><strong>Enable free AI ↗</strong></button> for open-ended questions.')+'</div>'+
  (!running?'<div class="lane"><div class="top"><span class="eyebrow">Start a workflow</span><a class="muted" href="#jobs">View all ↗</a></div>'+tiles()+'</div>':'');
  if(!running)orbit(document.querySelector('.core'));
  $('query').oninput=e=>{draft=e.target.value};$('query').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('ask').requestSubmit()}};
@@ -86,6 +87,7 @@ function extract(text){
 }
 async function start(q,id){
  if(busy)return;
+ if(id==='brief'&&!sourceFile)return ownerBrief(true);
  if(id==='audit'&&!auditData)return auditForm();
  const manual=sourceFile,attached=contextId;
  if(manual)id='memory';
@@ -105,6 +107,7 @@ async function start(q,id){
  const inputs=raw.filter(x=>x.status==='fulfilled').map(x=>x.value);
  const m=marketReport(inputs);
  if(inputs.length<syms.length)r.warning='No data for '+syms.filter((s,i)=>raw[i].status!=='fulfilled').join(', ')+'.';
+ if(custom.some(c=>c.name==='DELTA'))step('DELTA · Relative performance','Highest 7-day change · '+m.rows[0].pair+' '+pct(m.rows[0].change)+'\nDeepest drawdown · '+[...m.rows].sort((a,b)=>a.draw-b.draw)[0].pair+' · Compare USD and USDT separately.');
  step('KAIDO · Price screen',m.summary);step('ZORO · Moving averages',m.trend);step('KATAKURI · Risk',m.risk);
  r.sources=m.rows.map(x=>({name:x.provider+' · '+x.pair+' · '+x.stamp+' UTC',url:x.url}));
  facts=m.summary+'\n\n'+m.trend+'\n\n'+m.risk;
@@ -114,6 +117,7 @@ async function start(q,id){
  const errors=result.issues.slice(0,25).map(x=>'Row '+x[0]+' · '+x[1].slice(0,36)+' · '+x[2]).join('\n');
  step('BROOK · Intake',result.count+' transactions. '+result.ok+' unique, valid references.');
  step('CHOPPER · Exceptions',errors||'No duplicate or malformed rows detected.');
+ if(custom.some(c=>c.name==='LEDGER'))step('LEDGER · Evidence checklist',result.issues.length?[...new Set(result.issues.map(x=>x[1]))].slice(0,30).map(id=>'[ ] Verify '+id+' with statement and receipt · reviewer ____').join('\n'):'No exceptions to assign.');
  step('NAMI · Cash bridge',amount(auditData.open)+' + '+amount(result.credit)+' − '+amount(result.debit)+' = '+amount(result.closing));
  r.answer='Provisional closing balance · '+amount(result.closing)+'\n'+result.ok+' accepted of '+result.count+' rows. '+result.issues.length+' held out for review.'+(result.gap===null?'':'\nCounted cash less provisional balance · '+amount(result.gap))+'\n\n'+(errors?'All occurrences of duplicate references are excluded until reviewed.\n'+errors+(result.issues.length>25?'\nFirst 25 exceptions shown.':''):'No duplicate references or invalid amounts found.')+'\n\nConfirm against the statement before posting.';
  auditData=null
@@ -121,6 +125,7 @@ async function start(q,id){
  const data=await daily();if(!data.news.length)throw Error('No dated news feed was reachable.');
  step('ROBIN · Sources',data.health.slice(0,3).map(h=>h.name+' · '+(h.ok?'available':'unavailable')).join('\n'));
  const list=data.news.slice(0,6);facts=list.map(x=>x.source+' · '+x.date+'\n'+x.title).join('\n\n');
+ if(custom.some(c=>c.name==='LENS'))step('LENS · Release types',list.map(x=>x.source+' · '+(/interview|speech|remarks|talk|lecture/i.test(x.title)?'Commentary':'Check the full announcement')+' · '+x.title).join('\n'));
  step('ATLAS · Headlines',list.length+' official entries. Sorted by publication date.');r.sources=list.map(x=>({name:x.source+' · '+x.title,url:x.url}));r.answer='Latest available releases as checked '+stamp(data.time)+'\n\n'+facts+'\n\nHeadlines include speeches and interviews. Open the source before treating a headline as a policy decision.'
  }else if(id==='read'){
  const url=q.match(/https:\/\/[^\s]+/i)?.[0]?.replace(/[.,)]$/,'');if(!url)throw Error('Paste an HTTPS link from an approved source. See Connect for the list.');
@@ -129,6 +134,7 @@ async function start(q,id){
  const {snapshot}=await import('../wealth-lab/ledger.mjs');const book=snapshot();
  if(!book.rows.length)throw Error('Add your accounts in Alberth Wealth on this device first.');
  if(book.missing.length)throw Error('Set missing asset prices in Wealth before calculating exposure.');
+ if(book.rows.some(x=>x.auto&&(!x.quoted||Date.now()-x.quoted>180000)))r.warning='Some positions use manual or older prices. Review your Wealth register.';
  const shock=Number(q.match(/(\d+(?:\.\d+)?)\s*%/)?.[1]??15);if(shock>100)throw Error('Use a loss between 0 and 100%.');
  const largest=book.rows.filter(x=>x.kind!=='debt').sort((a,b)=>b.value-a.value)[0];
  step('JIMBE · Exposure',book.rows.length+' positions · '+(book.assets&&largest?'largest '+pct(largest.value/book.assets):'no valued asset'));
@@ -158,6 +164,8 @@ async function start(q,id){
  for(const agent of custom){step(agent.name+' · Approved specialist',agent.rule+' '+(remoteAllowed?'Included in the next model request.':'Review checklist only in local mode.'))}
  if(remoteAllowed){
  const ctx=prior.map(x=>x.q.slice(0,160)+' → '+x.answer.slice(0,220)).join(' / ');
+ const mem=modeAtStart==='device'&&id==='ask'?matchNotes(q,library()).slice(0,2):[];
+ if(mem.length){step('MAT · Relevant local memory',mem.length+' relevant notes included for on-device generation.');facts=mem.map(n=>n.text.slice(0,360)).join('\n')}
  const original=(!ctx&&!facts&&!custom.length)?q:'Original request: '+q+'\nEarlier public requests: '+ctx+'\nRequired checks: '+custom.map(x=>x.rule).join(' ').slice(0,500)+'\nEvidence: '+facts.slice(0,1750);
  let analysis='';
  try{
@@ -169,10 +177,11 @@ async function start(q,id){
  const check=await infer('Auditor',original+'\nFirst pass: '+analysis.slice(0,1400));step('SENTRY · Model review',check);analysis=analysis.slice(0,850)+'\nReview: '+check.slice(0,700)}
  step('VIEL · '+modelName(modeAtStart),'Preparing the final answer…');const response=await infer('VIEL',original+(analysis?'\nTeam handoff: '+analysis:''));
  step('VIEL · Synthesis','Combined public evidence'+(analysis?' and the reviewed analysis.':'.'));
- r.answer=response+(facts&&id==='market'?'\n\nVerified calculation inputs\n'+facts:'');r.model=modelName(modeAtStart);r.public=modeAtStart==='router';
+ r.answer=(r.answer?r.answer+'\n\nModel commentary · verify against the source\n':'')+response;r.model=modelName(modeAtStart);r.public=modeAtStart==='router';
  }catch(e){r.warning=e.message;r.model='Local result · AI incomplete';if(!r.answer)throw e}
  }
  if(!r.answer)throw Error('No result. Try a listed workflow.');
+ if(id==='portfolio'&&custom.some(c=>c.name==='RESERVE')){const {snapshot}=await import('../wealth-lab/ledger.mjs');const b=snapshot();const review='Cash less liabilities · '+amount(b.cash-b.debt)+' · Coverage '+(b.debt?pct(b.cash/b.debt):'No debt.');step('RESERVE · Liquidity',review);r.answer+='\n\n'+review}
  step('TRACE · Completion',r.warning?'Review the stated limitations.':'Output present. '+r.sources.length+' linked sources. Human review remains available.');
  }catch(e){r.answer=e.message;r.failed=true;r.model='Needs attention';r.warning='No external action was taken.';step('TRACE · Stopped',e.message)}
  thread.push(r);thread=thread.slice(-10);store.runs.unshift(r);store.runs=store.runs.slice(0,50);save();busy=false;
@@ -184,9 +193,48 @@ function team(){
  '<div class="mid badge">You · Owner</div><div class="bridge"></div><a href="#chat" class="mid headnode row"><img width="28" src="../scene/viel.svg" alt=""> VIEL · Orchestrator</a><div class="bridge"></div><div class="branches">'+teams.map(([name,staff])=>'<div class="branch"><div class="eyebrow">'+name+'</div>'+staff.map(([agent,role,desc,flow])=>'<details><summary><b>'+agent+'</b><small>'+role+'</small></summary><p>'+desc+'</p><small>'+flow+'</small></details>').join('')+'</div>').join('')+'</div>'+
  '<div class="grid" style="margin-top:20px"><div class="panel"><div class="eyebrow">FORGE → VIEL → You</div><h2 style="margin-top:12px">Hiring desk</h2>'+(p?'<p><b>'+esc(p.name)+' · '+esc(p.title)+'</b></p><p>'+esc(p.reason)+'</p><small>Candidate since '+esc(p.date)+'</small><p>'+esc(p.rule)+'</p><div class="buttons">'+btn('approve','Approve role','primary')+btn('reject','Decline')+'</div>':'<p>No open proposal. VIEL checks again on the next active day.</p>')+'</div><div class="panel"><h2>Approved roles</h2><p>These roles add a review step to matching work in this browser. They cannot grant access, spend money or run new code.</p>'+store.active.map(x=>'<div class="top"><b>'+esc(x.name)+'</b>'+btn('retire/'+x.name,'Retire')+'</div><p class="note">'+esc(x.title)+' · '+esc(job(x.kind)?.[1]||'Chat')+'</p>').join('')+btn('custom','Propose a specialist','','user-round-plus')+'</div></div>'
 }
+const dailyOptions=()=>store.brief||defaults;
+function briefingCard(){
+ const cfg=dailyOptions(),recent=store.runs.find(r=>r.kind==='brief');
+ return '<div class="panel day-plan"><div class="top"><span class="eyebrow">VIEL · Owner briefing</span><span class="badge">'+(cfg.auto?'Daily on this device':'Manual')+'</span></div><h2>Start with a single report.</h2><p>Check the feeds → read policy releases → compare '+(cfg.watch.join(', ')||'no markets')+(cfg.wealth?' → check Wealth':'')+(cfg.todos?' → find reminders':'')+' → review exceptions.</p><div class="buttons">'+btn('runBrief','Run briefing','primary','layers')+btn('settingsBrief','Customize','','sliders-horizontal')+(recent?btn('show/'+recent.id,'Last report ↗'):'')+'</div></div>'
+}
+function configureBriefing(){
+ const cfg=dailyOptions();
+ const flag=(key,label)=>'<label class="check"><input type="checkbox" id="'+key+'" '+(cfg[key]?'checked':'')+'>'+label+'</label>';
+ modal('Owner briefing','<form class="stack" id="dailyPrefs"><b>Price watch</b><div class="buttons">'+symbols.map(t=>'<label class="check ticker"><input type="checkbox" name="watch" value="'+t+'" '+(cfg.watch.includes(t)?'checked':'')+'>'+t+'</label>').join('')+'</div>'+flag('wealth','Include balances and debt deadlines from this device')+flag('todos','Include TODO and unchecked items from saved notes')+flag('auto','Run once a day while this workspace is open')+'<small>Public feeds and selected tickers are requested online. Private checks use local data only. The result stays in your browser history. Daily runs start after 07:00 WIB, including when you next open this page. No email is sent.</small><button class="btn primary">Save briefing</button></form>');
+ $('dailyPrefs').onsubmit=e=>{e.preventDefault();store.brief={watch:new FormData(e.target).getAll('watch'),wealth:$('wealth').checked,todos:$('todos').checked,auto:$('auto').checked};if(save()){close();page();notice('Briefing settings saved.');scheduleBrief()}}
+}
+let building=false;
+async function ownerBrief(manual){
+ if(busy||building)return manual?notice('Let the current job finish first.'):null;
+ building=true;updateQueue();
+ const r={time:Date.now(),id:uid(),q:'Prepare my daily briefing.',kind:'brief',label:'Owner briefing',model:'Local tools',steps:[],sources:[],answer:''};
+ if(manual){busy=true;draft='';kind='';trace=r.steps;close();history.replaceState(null,'','#chat');page()}
+ function add(who,text){r.steps.push({who,text});if(manual&&$('progress'))$('progress').innerHTML=details(r.steps)}
+ try{
+  add('VIEL · Dispatch','Gather public evidence and run the approved local checks.');
+  Object.assign(r,await briefing({cfg:dailyOptions(),notes:store.notes,proposal:store.queue,api,daily,add}));
+  add('VIEL · Delivery','Report ready. No messages or orders were sent.');
+  store.lastBrief=dateKey()
+ }catch(e){r.answer='Could not finish this briefing. Check the connection and try again.';r.failed=true}
+ finally{
+  if(!manual){try{if(JSON.parse(localStorage.getItem(key)||'{}').lastBrief===dateKey())building=false}catch{}}
+  if(building){store.runs.unshift(r);store.runs=store.runs.slice(0,50);save()}
+  building=false;
+  if(manual){busy=false;thread=[...thread.slice(-9),r];if(current==='chat'){chat();document.querySelector('.report:last-child')?.scrollIntoView({block:'start'})}}
+  else if(current==='daily'||current==='jobs')page();
+  notice(r.failed?'Briefing incomplete.':'Briefing saved in Memory.')
+ }
+}
+function scheduleBrief(){
+ if(document.hidden||busy||building||$('sheet').open)return;
+ updateQueue();
+ if(dailyOptions().auto&&store.lastBrief!==dateKey()&&new Date(Date.now()+25200000).getUTCHours()>=7)ownerBrief(false)
+}
+
 function workflows(){
- return intro('Reusable procedures','Workflows <em>that hand off.</em>','Choose a job, adjust the prompt and send it to VIEL. Daily public sources refresh separately. Private work runs when you start it.')+
- tiles(true)+'<div class="top" style="margin:32px 0 14px"><h2>My routines</h2><div class="buttons">'+btn('routine','Save a routine','primary','plus')+btn('n8n','Export n8n workflow','','download')+'</div></div><div class="stack">'+(store.flows.map(x=>'<div class="top panel"><div><b>'+esc(x.name)+'</b><div class="muted">'+esc(job(x.kind)?.[4]||'VIEL')+'</div></div><div class="buttons">'+btn('routineRun/'+x.id,'Open')+btn('delFlow/'+x.id,'Delete','danger')+'</div></div>').join('')||'<div class="panel note">Save a prompt with its route here. Use the n8n export to fetch public macro data and format it in your own instance.</div>')+'</div>'
+ return intro('Reusable procedures','Workflows <em>that hand off.</em>','Choose a job, adjust the prompt and send it to VIEL. Daily public sources refresh separately. Choose whether to include private checks on this device.')+
+ briefingCard()+tiles(true)+'<div class="top" style="margin:32px 0 14px"><h2>My routines</h2><div class="buttons">'+btn('routine','Save a routine','primary','plus')+btn('n8n','Export n8n workflow','','download')+'</div></div><div class="stack">'+(store.flows.map(x=>'<div class="top panel"><div><b>'+esc(x.name)+'</b><div class="muted">'+esc(job(x.kind)?.[4]||'VIEL')+'</div></div><div class="buttons">'+btn('routineRun/'+x.id,'Open')+btn('delFlow/'+x.id,'Delete','danger')+'</div></div>').join('')||'<div class="panel note">Save a prompt with its route here. Use the n8n export to fetch public macro data and format it in your own instance.</div>')+'</div>'
 }
 function memory(){
  return intro('On this device','Project <em>memory.</em>','Store decisions and reports. Search private notes without sending them to a hosted model. Reports expire from this list after 50 runs. Saved notes stay until deleted.')+
@@ -203,9 +251,9 @@ function connections(){
  ['Public data','Built in','Binance daily candles with a Coinbase fallback. Official Fed, ECB and BIS releases include dates and links. '+(modelName(channel)+' selected in this tab.'),btn('model','Choose model')+btn('market','Market scan')],
  ['Web reader','Read only','Extract evidence from public HTTPS pages on supported domains. The reader does not execute scripts, access accounts or click links.',btn('reader','Open reader')+btn('domains','View sources')],
  ['Laptop & Obsidian','Selected files','Choose a Markdown note, text file or email. Export notes to a folder in your vault. VIEL can only write the new file you approve.',btn('upload','Read a file')+btn('vault','Write notes')],
- ['Email','Draft only','Import an .eml file or open a message draft in your email application. There is no mailbox provisioned and no automated sending.',btn('compose','New draft')+btn('upload','Import')],
- ['MCP & n8n','Public tools','Use the read-only MCP URL to request daily news and market observations from a compatible client. Import the workflow JSON to run a briefing in n8n.',btn('mcp','MCP endpoint')+btn('n8n','Workflow JSON')],
- ['Developer reports','Local setup','Fetch selected project metadata from Vercel, Figma or Supabase with a small local Node utility. Tokens stay on your machine. Review the Markdown before adding it to memory.',btn('bridge','Local setup')],
+ ['Email','Read & draft','Use an .eml file or read recent subject lines from a dedicated IMAP inbox on your laptop. No mailbox is provisioned here. Drafts open in your mail app and wait for you to send them.',btn('compose','New draft')+btn('upload','Import')+btn('bridge','IMAP setup')],
+ ['MCP & n8n','Public tools','Use the read-only MCP URL to request daily news and market observations from a compatible client. The n8n file includes manual and 07:15 WIB triggers. The scheduled run starts only when you activate it in n8n.',btn('mcp','MCP endpoint')+btn('n8n','Workflow JSON')],
+ ['Laptop companion','Local setup','Run a separate browser for public research, read IMAP subject lines, check Vercel, Figma or Supabase projects and export funding history with existing CoinGlass access. Credentials stay on your machine.',btn('bridge','Local setup')],['Devilth GPT','Setup required','In the GPT editor add a read-only Action. Import this schema, choose no authentication and test a public ticker. It cannot access private memory or submit orders.','<a class="btn" download href="./devilth-actions.json">Action schema ↓</a>'+link('https://chatgpt.com/gpts/mine','My GPTs')],
  ['External workspaces','Open links','Open your own dashboard or GPT separately. Links do not grant access to its data.',shortLinks.map(x=>link(x[1],x[0])).join('')]
  ].map(([a,b,c,d])=>'<div class="panel"><div class="top"><h3>'+a+'</h3><span class="badge">'+b+'</span></div><p>'+c+'</p><div class="buttons">'+d+'</div></div>').join('')+'</div>'
 }
@@ -214,7 +262,7 @@ function page(){
  $('nav').innerHTML=screens.map(([id,title,icon])=>'<a href="#'+id+'" '+(current===id?'aria-current="page" class="active"':'')+'>'+ic(icon)+title+'</a>').join('');
  const view=++revision;
  $('main').className='';if(current==='chat')chat();else if(current==='daily'){
- $('main').innerHTML=intro('Daily briefing','Policy <em>watch.</em>','The server checks public feeds and market data daily around 07:00 WIB. Private memory and role proposals refresh when you open VIEL.')+'<div class="grid" id="dailyBoard" aria-live="polite"><div class="panel">Checking available data…</div></div>';
+ $('main').innerHTML=intro('Daily briefing','Policy <em>watch.</em>','The server checks public feeds and market data daily around 07:00 WIB. Private memory and role proposals refresh when you open VIEL.')+briefingCard()+'<div class="grid" id="dailyBoard" aria-live="polite"><div class="panel">Checking available data…</div></div>';
  feed(view).catch(e=>{if($('dailyBoard'))$('dailyBoard').innerHTML='<div class="panel">'+esc(e.message)+'<div class="buttons">'+btn('reload','Retry')+'</div></div>'})
  }else $('main').innerHTML=({team,jobs:workflows,memory,links:connections})[current]();
  if($('remember'))$('remember').onsubmit=e=>{e.preventDefault();if($('memo').value.trim()){remember($('memo').value.trim());page()}};
@@ -234,11 +282,12 @@ async function vault(){
 }
 function n8n(){
  const name='VIEL daily public briefing';
- download('VIEL-briefing.json',JSON.stringify({name,active:false,settings:{executionOrder:'v1'},nodes:[
+ download('VIEL-briefing.json',JSON.stringify({name,active:false,settings:{executionOrder:'v1',timezone:'Asia/Jakarta'},nodes:[
+ {name:'Morning schedule',type:'n8n-nodes-base.scheduleTrigger',typeVersion:1.2,position:[0,200],parameters:{rule:{interval:[{field:'days',daysInterval:1,triggerAtHour:7,triggerAtMinute:15}]}}},
  {name:'Run briefing',type:'n8n-nodes-base.manualTrigger',typeVersion:1,position:[0,0],parameters:{}},
  {name:'Read releases',type:'n8n-nodes-base.httpRequest',typeVersion:4.2,position:[250,0],parameters:{url:location.origin+'/api/viel?action=brief',options:{}}},
  {name:'Format daily report',type:'n8n-nodes-base.code',typeVersion:2,position:[500,0],parameters:{jsCode:"const d = $input.first().json; return [{json:{day:d.day, report:d.news.map(n=>n.source+' - '+n.title+' '+n.url).join('\\n'), health:d.health}}];"}}
- ],connections:{'Run briefing':{main:[[{node:'Read releases',type:'main',index:0}]]},'Read releases':{main:[[{node:'Format daily report',type:'main',index:0}]]}}},null,2),'application/json')
+ ],connections:{'Morning schedule':{main:[[{node:'Read releases',type:'main',index:0}]]},'Run briefing':{main:[[{node:'Read releases',type:'main',index:0}]]},'Read releases':{main:[[{node:'Format daily report',type:'main',index:0}]]}}},null,2),'application/json')
 }
 const options=()=>jobs.map(j=>'<option value="'+j[0]+'">'+j[1]+'</option>').join('')+'<option value="ask">General AI</option>';
 document.addEventListener('click',async e=>{
@@ -261,9 +310,9 @@ document.addEventListener('click',async e=>{
  }
  if(a==='note'&&r)remember(markdown(r));
  if(a==='export'&&r)download('VIEL-'+r.kind+'-'+dateKey()+'.md',markdown(r));
- if(a==='again'&&r)prepare(r.kind,r.q);
+ if(a==='again'&&r){if(r.kind==='brief')return ownerBrief(true);prepare(r.kind,r.q)}
  if(a==='mail'&&r){let [s,...rest]=r.answer.split('\n');location.href='mailto:?subject='+encodeURIComponent(s)+'&body='+encodeURIComponent(rest.join('\n').trim())}
- if(a==='show'&&r){thread=[r];location.hash='chat'}
+ if(a==='show'&&r&&!busy){thread=[r];location.hash='chat'}
  if(a==='approve'&&store.queue){const p=store.queue;if(!confirm('Activate '+p.name+' for '+(job(p.kind)?.[1]||'general AI')+'? This adds a review rule only.'))return;store.active.push(p);store.queue=null;save();page()}
  if(a==='reject'&&store.queue){store.declined.push(store.queue.name);store.queue=null;save();page()}
  if(a==='retire'){store.active=store.active.filter(x=>x.name!==id);save();page()}
@@ -286,14 +335,18 @@ document.addEventListener('click',async e=>{
  if(a==='purge'&&!busy&&confirm('Clear VIEL notes, approvals, reports and routines in this browser?')){localStorage.removeItem(key);location.reload()}
  if(a==='removeRuns'&&!busy&&confirm('Clear all saved run summaries?')){store.runs=[];thread=[];save();close();page()}
  if(a==='reload')page();
+ if(a==='runBrief')return ownerBrief(true);
+ if(a==='settingsBrief')return configureBriefing();
  if(a==='n8n')n8n();
  if(a==='mcp'){modal('Read-only MCP server','<p>Add this Streamable HTTP URL in a compatible MCP client.</p><input readonly aria-label="MCP endpoint" value="'+esc(location.origin+'/api/viel?action=mcp')+'"><p class="note">Two public tools provide a macro briefing and daily market data. This endpoint has no access to your notes, balances, accounts or inbox. Your GPT client may require its own setup.</p>')}
- if(a==='bridge'){modal('Local project summaries','<p>Download this optional Node.js script for your own machine. Review it first. Configure only the read-only token and project you need using environment variables on your laptop. Run <b>node viel-connect.mjs</b> for instructions.</p><a class="btn primary" download href="./viel-connect.mjs">Download local utility ↓</a><small>Import its Markdown output under Memory. Never paste access tokens in chat or store them in a note.</small>')}
+ if(a==='bridge')modal('Laptop companion','<p>Use Node.js 20 or later. Save the script in a private folder, such as an Obsidian vault. Run <b>node viel-connect.mjs</b> first for all options. Each command writes one new Markdown report in the current folder.</p><a class="btn primary" download href="./viel-connect.mjs">Download local utility ↓</a><details open><summary>Public reports</summary><p>No key required. Run <b>node viel-connect.mjs briefing</b>. For isolated browser reading, install Playwright with <b>npm install playwright</b> and <b>npx playwright install chromium</b>. Then run <b>node viel-connect.mjs browser https://www.federalreserve.gov/monetarypolicy.htm</b>. Only supported public pages can be opened.</p></details><details><summary>Dedicated email</summary><p>Use a mailbox you control. Install <b>npm install imapflow</b>. Set VIEL_MAIL_USER, VIEL_IMAP_HOST and VIEL_MAIL_OAUTH or VIEL_MAIL_APP_PASSWORD in your local environment. Optionally set VIEL_FOLDER. Run <b>node viel-connect.mjs inbox</b>. The report contains up to 25 senders, dates and subjects. No message bodies, attachments, sending or flag changes.</p></details><details><summary>Developer and market accounts</summary><p>Choose a read-only token and a project. The help command lists environment variables for each service. Run <b>node viel-connect.mjs vercel</b>, <b>figma</b>, <b>supabase</b> or <b>coinglass BTC</b> with existing access. Keep secrets off the website. No subscriptions are created.</p></details><small>Review the file. Open Memory to import the Markdown you choose. Treat external text as untrusted.</small>');
  if(a==='domains'){modal('Supported sources','<p>Public pages with no query parameters. Paywalls, interactive pages, redirects and signed-in content may be unavailable.</p><div class="note" id="domains">Checking sources…</div>');try{$('domains').textContent=(await daily()).services.join(' · ')}catch{}}
  if(['health','market','macro'].includes(a))prepare(a);
  if(a==='reader')prepare('read');if(a==='compose')prepare('mail')
 });
 window.addEventListener('hashchange',page);window.addEventListener('unhandledrejection',()=>notice('This action could not finish. Check the connection and storage.'));
 mode();page();
+addEventListener('storage',e=>{if(e.key===key&&e.newValue&&!busy&&!building){try{store=JSON.parse(e.newValue);if(!$('sheet').open&&['daily','jobs','team'].includes(current))page()}catch{}}});
+document.addEventListener('visibilitychange',scheduleBrief);setInterval(scheduleBrief,60000);scheduleBrief();
 const requested=new URLSearchParams(location.search).get('task');
 if(current==='chat'&&job(requested)){history.replaceState(null,'',location.pathname+'#chat');prepare(requested)}

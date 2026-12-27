@@ -21,3 +21,21 @@ console.log('PASS local audit, markets, route decisions and MCP protocol');
  assert.equal(snapshot(migrate({BTC:4})).missing.length,1);
  console.log('PASS Wealth legacy migration, FX, valuation, debt, quotes, duplicate and invalid data checks')
 })()
+;(async()=>{
+ const {briefing,tasks}=await import('../hire/viel/briefing.mjs');
+ const {route}=await import('../hire/viel/engine.mjs');
+ const {migrate}=await import('../hire/wealth-lab/ledger.mjs');
+ const b=migrate({cash:250,idr:4200,rate:16000});assert.equal(b.rows[0].qty,1);assert.equal(b.rows[0].price,250);
+ assert.equal(route('siapkan laporan pagi'),'brief');assert.equal(route('owner briefing'),'brief');
+ const notes=[{text:'- TODO ACME\n- [x] done\n- [ ] Contract'}];
+ assert.equal(tasks(notes).length,2);
+ let reads=[],steps=[];
+ const data={day:'2026-12-27',health:[{name:'Feed',ok:true}],news:[{date:'2026-12-23',title:'Release',url:'https://www.ecb.europa.eu/',source:'ECB'}]};
+ const fixture={cfg:{watch:['BTC','ETH'],todos:true,wealth:true},notes,add:(who)=>steps.push(who),proposal:{name:'FORGE',title:'Review'},daily:async()=>data,api:async(...args)=>{
+ reads.push(args);if(args[2].includes('ETH'))throw Error('missing');
+ return {provider:'Test',pair:'BTCUSDT',url:'https://www.example.org',arr:Array.from({length:35},(_,i)=>[i*864e5,100+i])}
+ },book:()=>({rows:[{kind:'debt',due:'2025-01-01',value:300}],missing:[],net:900,cash:1200,debt:300})};
+ let r=await briefing(fixture);assert.match(r.answer,/900/);assert.match(r.answer,/ACME/);assert.match(r.answer,/due by today · 1/);assert.match(r.warning,/ETH/);assert.equal(r.sources.length,2);assert(!JSON.stringify(reads).includes('ACME'));assert(steps.length>=7);
+ r=await briefing({...fixture,cfg:{watch:[]},book:()=>{throw Error('private read')}});assert(!r.warning&&!r.answer.includes('ACME'));
+ console.log('PASS multi-step briefing, private opt-in, partial feeds, no private API payloads')
+})()

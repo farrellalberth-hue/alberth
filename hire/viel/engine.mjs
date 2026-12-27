@@ -29,12 +29,14 @@ export const jobs=[
  ['read','Research a page','files','Read https://www.federalreserve.gov/monetarypolicy.htm and list the evidence.','ATLAS → ROBIN → TRACE'],
  ['mail','Draft email','mail','Draft an email to request the missing receipt for invoice A-12.','NOVA → TRACE'],
  ['memory','Search notes','inbox','Find saved project notes.','MAT → TRACE'],
+ ['brief','Owner briefing','layers','Prepare my daily briefing.','PULSE → ROBIN → portfolio team → TRACE'],
  ['health','System check','circle-check','Check the health of the feeds, model and local memory.','PULSE → MAT → FORGE']];
 export const samples='reference,amount\nA-101,250000\nA-102,-90000\nA-102,-90000\nA-104,40000';
 export const dateKey=()=>new Date(Date.now()+7*3600000).toISOString().slice(0,10);
 export function route(q){
+ if(/owner brief|morning report|morning brief|daily brief|laporan (?:harian|pagi)|briefing (?:pagi|harian)/i.test(q))return 'brief';
  if(/https?:\/\//i.test(q))return 'read';
- const rules=[['health',/health|diagnostic|kesehatan|cek sistem/i],['memory',/notes?|recall|ingat|memory|catatan/i],['mail',/e-?mail|inbox|surel/i],['portfolio',/net worth|saldo|asset shock|my wealth|my (local )?wealth|kekayaan|hutang|utang|my portfolio|portofolio saya/i],['macro',/macro|makro|news|berita|inflation|inflasi|fed\b|central bank|bank sentral/i],['audit',/audit|ledger|cash|rekon|pembukuan|duplicate|duplikat/i],['market',/\b(btc|eth|bnb|xrp|sol|avax|ada coin|doge|bitcoin|ethereum|solana|crypto|kripto|coin|market|teknikal|screening|screener|bitcoin|volatilitas)\b/i],['workflow',/workflow|plan|rencana|sop\b|checklist|proses/i]];
+ const rules=[['health',/health|diagnostic|kesehatan|cek sistem/i],['memory',/notes?|recall|ingat|memory|catatan/i],['mail',/e-?mail|inbox|surel/i],['portfolio',/\bwealth\b|net worth|saldo|asset shock|my wealth|my (local )?wealth|kekayaan|hutang|utang|my portfolio|portofolio saya/i],['macro',/macro|makro|news|berita|inflation|inflasi|fed\b|central bank|bank sentral/i],['audit',/audit|ledger|cash|rekon|pembukuan|duplicate|duplikat/i],['market',/\b(btc|eth|bnb|xrp|sol|avax|ada coin|doge|bitcoin|ethereum|solana|crypto|kripto|coin|market|teknikal|screening|screener|bitcoin|volatilitas)\b/i],['workflow',/workflow|plan|rencana|sop\b|checklist|proses/i]];
  return rules.find(a=>a[1].test(q))?.[0]||'ask'
 }
 const usd=n=>Number(n).toLocaleString('en-US',{maximumFractionDigits:5});

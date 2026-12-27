@@ -7,7 +7,7 @@ export function orbit(canvas){
   return [rad*Math.cos(b),rad*Math.sin(b),.26*Math.sin(3*a+t*.4),t]});
  function draw(t){
   if(!canvas.isConnected)return;
-  if(!calm)requestAnimationFrame(draw);if(t-last<40||document.hidden)return;
+  if(!calm)requestAnimationFrame(draw);if(!calm&&t-last<40||document.hidden)return;
   last=t;let {width:w,height:h,top:y}=canvas.getBoundingClientRect();if(!w||y+h<0)return;
   let scale=Math.min(2,devicePixelRatio||1);if(canvas.width!==Math.floor(w*scale)||canvas.height!==Math.floor(h*scale)){canvas.width=w*scale;canvas.height=h*scale}
   ctx.setTransform(scale,0,0,scale,0,0);ctx.clearRect(0,0,w,h);ctx.translate(w/2,h*.50);phase+=.004;tilt+=.07*(xTilt-tilt);

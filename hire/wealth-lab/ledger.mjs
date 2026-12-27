@@ -5,7 +5,7 @@ export const currencies=['IDR','USD','SGD','EUR','GBP','JPY','AUD','CNY','MYR','
 export const day=()=>new Date(Date.now()+25200000).toISOString().slice(0,10);
 export function migrate(old={}){
  const rows=[],rate=Number(old.rate)>0?Number(old.rate):16000;
- const add=(kind,name,qty,unit,currency,symbol='')=>{if(Number(qty)>0)rows.push({id:'legacy-'+(symbol||currency),kind,name,qty:Number(qty),price:Number(unit)||0,currency,symbol,place:'Imported holdings',fx:currency==='USD'?rate:1,notes:'Carried over from Wealth v1',asof:'',auto:kind==='crypto'})};
+ const add=(kind,name,qty,unit,currency,symbol='')=>{if(Number(qty)>0)rows.push({id:'legacy-'+(symbol||currency),kind,name,qty:kind==='crypto'?Number(qty):1,price:kind==='crypto'?(Number(unit)||0):Number(qty),currency,symbol,place:'Imported holdings',fx:currency==='USD'?rate:1,notes:'Carried over from Wealth v1',asof:'',auto:kind==='crypto'})};
  add('bank','Dollar reserve',old.cash,1,'USD');add('cash','Rupiah reserve',old.idr,1,'IDR');
  for(let t of tokens)add('crypto',t,old[t],old[t+'price'],'USD',t);
  return {version:2,rate,cc:'IDR',capital:Number(old.capital||0),rows,prices:{},history:[],legacy:!!rows.length}

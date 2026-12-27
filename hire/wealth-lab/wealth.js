@@ -32,7 +32,7 @@ function overview(){
  let due=s.rows.filter(x=>x.due&&x.value&&['debt','receivable','deposit'].includes(x.kind)).sort((a,c)=>a.due.localeCompare(c.due));
  let coins='<div class="mint" aria-hidden="true"><div class="orbit"><i></i><i></i></div><div class="coin">'+Array.from({length:9},(_,i)=>'<span style="--i:'+i+'">'+(i===8?'A':'')+'</span>').join('')+'</div></div>';
  let metrics=[['Total assets',s.assets],['Liabilities',s.debt],['Liquid cash',s.cash]];
- const hero='<section class="hero">'+coins+'<div><div class="eyebrow">'+(s.missing.length?'Partial net worth':'Net worth')+' · '+b.cc+'</div><div class="balance">'+money(s.net)+'</div><p class="hint">'+(s.rows.length?s.rows.length+' entries across '+new Set(s.rows.map(r=>r.place)).size+' locations. Assets less liabilities.':'Start with your bank balance. Add what you own and what you owe.')+'</p></div><div class="metrics">'+metrics.map(([k,v])=>'<div><small>'+k+'</small><b>'+money(v)+'</b></div>').join('')+'</div></section>';
+ const hero='<section class="hero">'+coins+'<div><div class="eyebrow">'+(s.missing.length?'Partial net worth':'Net worth')+' · '+b.cc+'</div><div class="balance">'+money(s.net)+'</div><p class="hint">'+(s.rows.length?s.rows.length+(s.rows.length===1?' entry':' entries')+' · '+new Set(s.rows.map(r=>r.place)).size+' '+(new Set(s.rows.map(r=>r.place)).size===1?'location':'locations')+'. Assets less liabilities.':'Start with your bank balance. Add what you own and what you owe.')+'</p></div><div class="metrics">'+metrics.map(([k,v])=>'<div><small>'+k+'</small><b>'+money(v)+'</b></div>').join('')+'</div></section>';
  const holdings='<div class="bar"><h2>'+(s.rows.length?'Largest balances':'Build your register')+'</h2><a class="gold" href="#register">All entries ↗</a></div>'+(s.rows.length?'<div>'+balances([...s.rows].sort((a,c)=>c.value-a.value).slice(0,5))+'</div>':entries());
  return '<div class="row">'+hero+card(allocation())+'</div><div class="bottom"><div class="stack">'+card(holdings)+(due.length?card('<h2>Payment dates</h2>'+balances(due.slice(0,5))):'')+'</div><div class="stack">'+card('<div class="bar"><h2>Market watch</h2><a class="gold" href="#markets">Markets ↗</a></div>'+spots(tokens.slice(0,3)))+card('<h2>Risk check</h2>'+line('Debt / assets',s.assets?(100*s.debt/s.assets).toFixed(1)+'%':'—')+line('Cash less debt',money(s.cash-s.debt))+'<a href="#stress" class="btn">Test a change ↗</a>')+'</div></div>'
 }
@@ -72,6 +72,7 @@ function render(){
 function options(map,k){return Object.entries(map).map(([key,v])=>'<option value="'+esc(key)+'" '+(key===k?'selected':'')+'>'+esc(v)+'</option>').join('')}
 const choices=list=>Object.fromEntries(list.map(k=>[k,k]));
 function edit(x={},kind='bank',token=''){
+ if(x.qty!==1&&x.id&&!['crypto','stock','gold','bond','other'].includes(x.kind))x={...x,price:x.qty*x.price,qty:1};
  const k=x.kind||kind,cc=x.currency||(k==='crypto'?'USD':'IDR'),ticker=x.symbol||token||'BTC';
  const field=(title,id,value='',type='text',extra='')=>'<label id="label-'+id+'">'+title+'<input type="'+type+'" id="'+id+'" value="'+esc(value)+'" '+extra+'></label>';
  modal(x.id?'Edit balance':k==='debt'?'New liability':'New asset','<form id="editor" class="stack">'+
