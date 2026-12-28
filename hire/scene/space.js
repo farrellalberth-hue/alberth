@@ -11,7 +11,7 @@ function ease(t) {
   return t * t * t * (t * (6 * t - 15) + 10);
 }
 function renderer(el) {
-  const gl = el.getContext("webgl", { alpha: true, antialias: false, depth: false, powerPreference: "low-power", premultipliedAlpha: true });
+  const gl = el.getContext("webgl", { alpha: true, antialias: false, depth: false, failIfMajorPerformanceCaveat:true, powerPreference: "low-power", premultipliedAlpha: true });
   if (gl) {
     const program = gl.createProgram();
     const compile = (type, code) => {
@@ -392,7 +392,7 @@ function startSpace(parent, state, packet, onTick, onDrag) {
     visible = entries[0].isIntersecting;
     if (visible) dirty = true;
   });
-  io.observe(parent);
+  io.observe(parent.id==='universe' ? document.querySelector('#work')||parent : parent);
   const coarse = matchMedia("(pointer:coarse)").matches;
   function resize() {
     w = parent.clientWidth;
@@ -480,7 +480,7 @@ function startSpace(parent, state, packet, onTick, onDrag) {
   stage.addEventListener("wheel", wheel, { passive: false });
   function tick(stamp) {
     frame = requestAnimationFrame(tick);
-    if (!w || !h || document.hidden || !visible || state.hidden) {
+    if (!w || !h || document.hidden || (!visible && !(state.focus && parent.id==='universe')) || state.hidden) {
       last = 0;
       return;
     }

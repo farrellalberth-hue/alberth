@@ -52,7 +52,7 @@ function scrollFX(){
  const f=clamp((innerHeight-contactTop)/(innerHeight*.88));
  world.style.setProperty('--lift',((1-f)*16)+'%');
  if(!home)return;
- const y=clamp(scrollY/cover.offsetHeight);
+ if(me)me.style.setProperty('--pass',clamp(1-me.getBoundingClientRect().top/innerHeight).toFixed(3));const y=clamp(scrollY/cover.offsetHeight);
  cover.style.setProperty('--fade',1-clamp((y-.35)*2.6));
  cover.style.setProperty('--depth',y);
  if(rail&&scrollY<innerHeight*2.4){
@@ -76,7 +76,7 @@ for(const t of $$('.reveal')){reveal.observe(t);if(t.getBoundingClientRect().top
 const startWorld=new IntersectionObserver(entries=>{
  if(entries.some(o=>o.isIntersecting)){
   startWorld.disconnect();
-  import('./globe.js').then(m=>m.earth(world,reduced)).catch(()=>world.classList.add('still'))
+  import('./aureole.js').then(m=>m.mount(world,reduced)).catch(()=>world.classList.add('still'))
  }
 },{rootMargin:'600px'});startWorld.observe(world);
 if(home){
@@ -104,7 +104,7 @@ if(home){
    }
    if(u<1)requestAnimationFrame(flight);else $('.satellites').hidden=true;
  }
- if(!lite&&!reduced.matches&&!location.hash)requestAnimationFrame(flight);else $('.satellites').hidden=true;
+ if(!lite&&!reduced.matches&&!location.hash&&!document.documentElement.classList.contains("opening"))requestAnimationFrame(flight);else $('.satellites').hidden=true;
  const switchOld=()=>{
    const target=location.hash.slice(1);
    if(target==='automation-agents'||target==='viel')location.replace('projects/viel/');

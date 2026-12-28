@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AF" viewBox="0 0 94 72" width="94" height="72">
+<defs>
+<linearGradient id="a" x2=".7" y2="1"><stop stop-color="#bddaff"/><stop offset=".29" stop-color="#fff"/><stop offset=".57" stop-color="#ecdfc2"/><stop offset=".72" stop-color="#9eb4d9"/><stop offset="1" stop-color="#fff"/></linearGradient>
+<linearGradient id="f" x1="0" y1="1" x2=".77" y2="0"><stop stop-color="#af784a"/><stop offset=".27" stop-color="#ffe1a0"/><stop offset=".45" stop-color="#a68863"/><stop offset=".6" stop-color="#ffe6ba"/><stop offset="1" stop-color="#fff9de"/></linearGradient>
+</defs>
+<path d="m5 64 33-55 15 1 6 25h24l-9 14H62l4 17H51l-3-13H25l-7 13Z" fill="#655542"/>
+<path d="M3 61 37 6h12l13 55H48l-3-13H24l-7 13Zm27-23h13l-4-16Z" fill-rule="evenodd" fill="url(#a)"/>
+<path d="m53 6 38 0-8 13H56l3 14h23l-9 13H62l4 15-4 4Z" fill="#846b4d"/>
+<path d="M53 6h38l-8 10H55zm5 24h24l-8 11H61z" fill="url(#f)"/>
+<path d="m37 6 10 2 15 53-13-55zm-34 55 33-51 1-4z" fill="#fff9e9"/>
+<path d="m54 8 35-1-7 3zM59 32l21-1-8 3Z" fill="#fff"/>
+</svg>

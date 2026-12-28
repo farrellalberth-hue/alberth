@@ -109,7 +109,8 @@ const projects=[
       "design"
     ],
     "cover": 9
-  }
+  },
+  {"slug":"berth-vows","name":"Berth & Vows","categories":["ai","web","design"],"cover":null}
 ];
 const $=(s,p=document)=>p.querySelector(s), $$=(s,p=document)=>[...p.querySelectorAll(s)];
 const id=$('.story').dataset.project;
@@ -130,10 +131,16 @@ if(subset.some(p=>p.slug===id)){
  }
  const two=n=>String(n).padStart(2,'0');
  $('.pager span').innerHTML=two(num+1)+' <i>/</i> '+two(subset.length);
+ if($('.next-case')){
  $('.next-case').href=targets[1].href;
  $('.next-case b').textContent=next.name;
  const art=$('.peek [data-object]');if(art)art.dataset.object=next.slug;
- $('.peek .plate').className='plate f'+Math.floor(next.cover/4)+' q'+(next.cover%4)
+ const plate=$('.peek .plate');
+ if(plate&&next.slug==='berth-vows'){
+  if(art)art.hidden=true;
+  plate.style.background='url(https://berth-vows-atelier.vercel.app/vows.webp) center / cover'
+ }else if(plate)plate.className='plate f'+Math.floor(next.cover/4)+' q'+(next.cover%4)
+ }
 }
 if($('.walk')) setup();
 function setup(){

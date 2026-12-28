@@ -1,0 +1,81 @@
+:root{--milk:#f3dfba;--night:#061126;--space:"Folio Sans",Geist,sans-serif;--gold:linear-gradient(114deg,#fff9ed,#efcf93 55%,#ffefdc)}
+body{color:#f3f6fc;background:radial-gradient(ellipse 90% 62rem at 72% 14%,#10285060,transparent),linear-gradient(167deg,#081329,#050d20 47%,#07162f);font-family:"Folio Sans",Geist,sans-serif}
+#topbar{background:linear-gradient(119deg,#050f21f5,#091730dd);border-bottom-color:#e7d2b528;box-shadow:0 5px 45px #020a1d1f;backdrop-filter:blur(22px)}
+.logo img,.signature img,.viewer-head img{filter:drop-shadow(0 4px 7px #070a21);object-fit:contain}
+.logo img{width:68px;height:48px}.logo{perspective:440px}
+body .button,.text-link,#nav a{font-family:"Folio Sans",Geist,sans-serif;font-weight:650}
+body.home .button.primary,#contact .button.primary{background:var(--gold);color:#0a1828;box-shadow:inset 0 1px #fff,0 8px 28px #d3b98614}
+#nav a:after{background:#e6c994}.talk{border-color:#ceb78765}
+body :is(#hero-title,#about-title,#contact-title,.case-title h1,.gallery-title h1,.section-head h2,.legend h3){font-family:'Folio Sans',Geist,Arial;font-weight:580;letter-spacing:-.065em}
+body :is(#hero-title,#about-title,#contact-title,.case-title h1,.section-head h2) em,body h1 em,body .title em{font:italic 400 .98em/1.1 'Folio Display',Georgia,serif;letter-spacing:-.065em;background:var(--gold);background-clip:text;color:transparent;padding:0 .16em .08em .012em;-webkit-text-fill-color:transparent}
+#hero-title{line-height:.98}#hero-title span{overflow:visible}#hero-title em{line-height:1.17}
+.home .hero{background:radial-gradient(ellipse at 71% 47%,#153762,#07152b 55%,#020b1e)}
+.home #cosmos{opacity:.78;mix-blend-mode:screen}
+.home .tagline{font-family:'Folio Sans',sans-serif}
+body .launch{display:flex;align-items:center;gap:10px;margin-left:auto;font-size:14px;color:#fdf4e5;pointer-events:auto;position:relative;z-index:3}
+.launch span{font-variant-numeric:tabular-nums;color:#bbc6df}.launch svg{width:36px;height:36px;border:1px solid #ecd5aa47;padding:9px;border-radius:50%;background:#fff1;fill:currentColor}
+#theater .close-view{width:auto;border-radius:42px;padding:0 17px;gap:12px;font:600 14px 'Folio Sans';border-color:#ebd3ae77}
+#theater .close-view svg{width:14px}.viewer-head .viel-logo{font:650 17px 'Folio Sans';letter-spacing:-.04em}.viewer-head .viel-logo img{width:47px}
+#scrub{accent-color:#e7c48e}.chapters button[aria-pressed=true]{border-bottom:2px solid #eccf99;color:#f7ddb3}
+#projects,#about,#contact{position:relative;background:transparent}
+.work-grid{row-gap:clamp(62px,8vw,145px)}
+.work-card .artboard,.case-art{border:1px solid #b6c7e030;box-shadow:0 27px 50px -31px #0008}
+.work-card .legend h3{font-size:clamp(26px,2.7vw,48px);letter-spacing:-.055em}
+.work-card p,.case-title p{line-height:1.72}
+.folioUse{display:grid;grid-template-columns:1fr 1.08fr;gap:8%;padding-block:clamp(60px,7vw,140px);border-top:1px solid #b0c9f42a}
+.folioUse h2{margin-top:32px;font:400 clamp(38px,4.3vw,78px)/1.12 'Folio Display',Georgia,serif;letter-spacing:-.052em;text-wrap:balance}
+.folioUse ol{list-style:none;padding:0;margin:0}
+.folioUse li{border-bottom:1px solid #b3bfd82e;padding:23px 0}.folioUse li:first-child{padding-top:0}
+.folioUse b,#about .roles small{letter-spacing:.18em;text-transform:uppercase;font:650 12px 'Folio Sans';color:#e8cc9b}
+.folioUse p,#about .roles p{font:500 clamp(16px,1.22vw,22px)/1.78 'Folio Sans';color:#bfcbdf;margin:13px 0 0}
+#about{padding-top:clamp(135px,16vw,270px);isolation:isolate;background:linear-gradient(175deg,#112b5414,#081932)}
+.passage{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1;perspective:560px}
+.passage i,.afseal i{position:absolute;inset:5% -13% auto;height:22vw;display:block;border:1px solid #accbf066;box-shadow:0 0 33px #7aabff16,inset 0 0 48px #497eee0c;border-radius:50%;transform:translateY(-50%) rotateX(calc(34deg + 43deg * var(--pass,1))) rotateZ(12deg)}
+.passage i:nth-child(2){inset:6% -8% auto;border-color:#dfc79554;rotate:3deg}.passage i:last-child{inset:4% -3% auto;rotate:-4deg}
+#about-title{margin:28px 0 25px;font-size:clamp(44px,5.08vw,103px);line-height:1.1}
+#about .biopic .cta{align-items:center;display:flex;flex-wrap:wrap;gap:24px;margin-top:30px}
+#about .biopic .text-link{font-size:16px}
+#about .roles>div{padding:clamp(27px,3vw,60px) 0}
+#about .roles h3{font:400 clamp(29px,2.65vw,55px)/1.2 'Folio Display',Georgia,serif;letter-spacing:-.05em;text-wrap:balance;margin:17px 0}
+.roles a{text-decoration:underline;text-decoration-color:#edd2a8;text-underline-offset:5px;color:#f7e1c0}
+.afseal{width:min(460px,95%);height:190px;perspective:650px;position:relative;display:grid;place-items:center;margin-top:25px;background:radial-gradient(ellipse closest-side,#21488277,transparent)}
+.afseal img{width:32%;filter:drop-shadow(0 20px 22px #0007)}
+.afseal i{inset:9% 0;height:auto;transform:rotateZ(var(--slant,15deg)) rotateX(64deg)}
+.afseal i:nth-child(2){--slant:-20deg}.afseal i:nth-child(3){--slant:-5deg;border-color:#fcda927a}
+.afseal i:after{content:'';width:6px;height:6px;border-radius:50%;position:absolute;top:47%;right:-2px;background:white;box-shadow:0 0 14px 3px #bad6ff}
+#contact{background:radial-gradient(ellipse 55% 78% at 72% 49%,#163866 0,#0819388c 70%,transparent),#041025;isolation:isolate;overflow:hidden}
+#contact .globe{background:none;mix-blend-mode:normal}
+.globe.veil img{position:absolute;inset:0;margin:auto;width:18%;height:auto;pointer-events:none;filter:drop-shadow(0 0 38px #a8caff95)}
+.veil canvas{mask-image:none}
+#contact-title{font-size:clamp(65px,8.7vw,180px);line-height:1.16;margin:24px 0 12px}
+#contact .connect p{font-size:16px;color:#afc1d9;line-height:1.65;margin:13px 0}
+#contact .connect .question{color:#e6edf8;font-size:clamp(17px,1.35vw,25px)}
+@media(min-width:960px){#about .biopic{position:sticky;top:14vh;align-self:start}#about{overflow:clip}.home .foot .scroll{position:absolute;left:50%}}
+@media(max-width:820px){
+ .folioUse{grid-template-columns:1fr;gap:38px}
+ #hero-title{font-size:clamp(58px,13vw,92px)}
+ .launch span{display:none}.launch{font-size:12px!important;white-space:nowrap}
+ .logo img{width:52px;height:40px}#about-title{font-size:clamp(40px,10.3vw,73px)}
+ #contact-title{font-size:17vw}.afseal{height:143px}.afseal img{width:29%}
+ #about .biopic .cta{gap:14px}#about .biopic .text-link{font-size:14px}
+ #theater .close-view{font-size:12px;padding:0 12px}.viewer-head .viel-logo{font-size:14px}.viewer-head .viel-logo img{width:34px}
+}
+@media(prefers-reduced-motion:no-preference){
+ @view-transition{navigation:auto}
+ ::view-transition-old(root){animation:outro .32s both}
+ ::view-transition-new(root){animation:openSheet .58s cubic-bezier(.2,.78,.19,1) both}
+ .logo img,.afseal img{animation:metal 7s ease-in-out infinite alternate}
+ .afseal i{animation:arc 9s ease-in-out infinite alternate}
+ .afseal i:nth-child(2){animation-delay:-3s}.afseal i:nth-child(3){animation-delay:-6s}
+ .home #theater[open],.home .cover{animation:openSheet .74s cubic-bezier(.2,.8,.2,1) backwards}
+ #about .roles>div,.folioUse li{animation:openSheet linear both;animation-timeline:view();animation-range:entry 0% entry 57%}
+ @keyframes arc{to{transform:rotateZ(calc(var(--slant,15deg) + 32deg)) rotateX(53deg)}}
+ @keyframes metal{from{transform:perspective(330px) rotateY(-15deg) rotateX(4deg)}to{transform:perspective(330px) rotateY(14deg) rotateX(-3deg)}}
+ @keyframes openSheet{from{opacity:.2;transform:perspective(1000px) translateY(24px) rotateX(5deg) scale(.985)}to{opacity:1;transform:none}}
+ @keyframes outro{to{opacity:0;scale:.99;translate:0 -9px}}
+}
+#contact .globe.veil{scale:.91}
+#theater[open] .viewer-body:before{content:attr(data-scene);display:block;text-align:center;font:400 clamp(21px,2.4vw,35px)/1.3 'Folio Display',Georgia;color:#f8e0b8;margin:0 auto 10px}
+@media(max-height:600px){#theater[open] .viewer-body:before{display:none}}
+@media(min-width:900px){#about{padding-top:clamp(114px,11vw,190px)}}
+body:not(.home) #main{background:radial-gradient(ellipse 75% 56rem at 32% 11%,#08193780,transparent)}

@@ -64,13 +64,18 @@ new ResizeObserver(([entry])=>{
 const names=['Cortex','Andromeda','Genome','Oracle','Singularity'];
 const universe=$('#universe'),viewer=$('#theater');
 const state={mode:0,spin:false,motion:!reduced.matches,explode:false,zoom:1,reset:0,born:0,tour:0,rate:1,focus:false,keys:[],active:0};
-let api,mode=0,filmTime=0,prior,automatic=!reduced.matches&&document.body.classList.contains("home");
+let api,mode=0,filmTime=0,prior,automatic=false;
+let intro=document.documentElement.classList.contains('opening'),playingIntro=false;
+function clearIntro(){intro=false;playingIntro=false;document.documentElement.classList.remove('opening');}
+const launch=$('.launch');
+if(launch)launch.onclick=()=>{playingIntro=false;theater(true)};
 const withIcons=(btn,on,label,offLabel)=>{
  const name=on?label:offLabel;
  btn.setAttribute('aria-label',name);btn.title=name;
  $('use',btn).setAttribute('href',on?'#pause':'#play');
 };
 function sync(){
+ $(".viewer-body").dataset.scene=names[mode];
 
 
  for(const group of ['.chapters'])$$('button',$(group)).forEach((b,i)=>b.setAttribute('aria-pressed',mode===i));
@@ -96,7 +101,7 @@ function tick(t,index,end){
   return;
  }
  preview(t);
- if(mode!==index||end){mode=index;if(end)state.tour=2;sync()}
+ if(mode!==index||end){mode=index;if(end){state.tour=2;if(playingIntro&&viewer.open)requestAnimationFrame(()=>{if(playingIntro&&viewer.open)viewer.close()})}sync()}
 }
 function seek(t,run){
  state.zoom=1;state.reset++;state.rate=1;state.tour=run?1:2;mode=chapters.filter((_,i)=>t>=[0,3.94,7.29,10.625,13.885][i]).length-1;
@@ -123,8 +128,8 @@ function theater(play=false,scene=mode){
  api?.refresh();
 }
 function closeTheater(){
- $('#berth').append(universe);state.focus=false;miniState.hidden=false;state.motion=prior.motion;
- setMode(prior.mode);api?.refresh();
+ clearIntro();$('#berth').append(universe);state.focus=false;miniState.hidden=false;state.motion=prior.motion;
+ setMode(prior.mode);api?.refresh();requestAnimationFrame(()=>api?.refresh());
 }
 viewer.onclose=closeTheater;
 $('.close-view').onclick=()=>viewer.close();
@@ -172,10 +177,14 @@ async function init(){
   universe.classList.add('ready');
   if(state.focus)api.seek(filmTime);
   if($('#mini'))watchMap(data);
+  if(intro&&!viewer.open&&scrollY<50&&!location.hash){
+    try{sessionStorage.setItem('af.intro.17','yes')}catch{}
+    playingIntro=true;theater(true)
+  }else clearIntro();
   sync();
  }catch(e){
   if(viewer.open)viewer.close();
-  universe.classList.add('offline');
+  clearIntro();if(launch)launch.hidden=true;universe.classList.add('offline');
   $('.hint').textContent='3D scene unavailable';
   $$('[data-film],#enlarge,.v-bar').forEach(b=>b.hidden=true);
   $('#mini')?.classList.add('offline');
