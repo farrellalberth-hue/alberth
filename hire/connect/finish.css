@@ -1,0 +1,94 @@
+/* Preserve each product's layout and palette. */
+@media screen{
+body[data-atelier],body[data-atelier] :is(button,input,textarea,select,h1,h2,h3,.brand,.btn){font-family:"Folio Sans",Geist,Arial,sans-serif;font-optical-sizing:auto}
+body[data-atelier] :is(button,a,input,select,textarea):focus-visible{outline:2px solid #558ee2;outline-offset:3px}
+body[data-atelier] button{font-weight:650}
+body[data-atelier] :is(h1,h2,h3){text-wrap:balance;letter-spacing:-.045em;line-height:1.15;font-weight:650}
+body[data-atelier] :is(h1,h2,h3) em{font:italic 400 1.07em/1.18 "Folio Display",Georgia,serif;letter-spacing:-.035em}
+body[data-atelier] :is(.brand,.logo) img{filter:drop-shadow(0 4px 7px #10183c1c)}
+body[data-atelier] :is(.pill,.tag,.metric strong,.tabular,.price){font-variant-numeric:tabular-nums}
+body[data-atelier] :is(.sub,.hint,small){font-weight:500}
+body[data-atelier] .eyebrow{font-weight:700;letter-spacing:.155em}
+body[data-atelier] dialog{overscroll-behavior:contain}
+body[data-atelier="career"]{background:radial-gradient(ellipse at 92% -5%,#d1f7db99,transparent 48%),linear-gradient(144deg,#f1f7ef,#fcfcf7 50%,#eff6f2)}
+[data-atelier="career"] .title{isolation:isolate;background:radial-gradient(ellipse at 79% 40%,#13845e66,transparent 42%),linear-gradient(121deg,#062d25,#014d3b 62%,#063f37);box-shadow:inset 0 1px #ffffff50,0 15px 36px #004c3016}
+[data-atelier="career"] #pageTitle{font:650 clamp(34px,4.35vw,82px)/1.12 'Folio Sans';letter-spacing:-.063em}
+[data-atelier="career"] .illustration .cv{box-shadow:inset 2px 2px 1px #fff,0 7px 0 -3px #8ed9b8,0 24px 42px #00231c63}
+[data-atelier="career"] .sheet{box-shadow:inset 0 1px 1px #fff9,0 6px 18px #18381f07}
+[data-atelier="career"] .sheet strong{font-family:Geist,sans-serif;font-weight:520}
+[data-atelier="career"] .mainpanel{border-radius:22px;box-shadow:0 25px 52px -30px #234a382b}
+[data-atelier="career"] .eyeline{letter-spacing:.2em}
+[data-atelier="sales"] .orb{isolation:isolate;transform-style:preserve-3d;background:radial-gradient(ellipse at 33% 19%,#fff 2%,#eae3ff 10%,#c2b1ff 30%,#8970f5 55%,#6f4be8 71%,#d9ceff 100%);box-shadow:inset 8px -15px 32px #5333b0a8,0 24px 42px #6f48cf40,0 0 72px #d8cfffbb}
+[data-atelier="sales"] main :is(.chats,#detail){background:linear-gradient(155deg,#fff,#fbfaff)}
+[data-atelier="sales"] :is(.frame,.shell,.inbox){box-shadow:0 15px 68px -40px #3a216555}
+[data-atelier="sales"] nav .selected{background:#ece7ff;color:#5035bf;box-shadow:inset 0 0 0 1px #beaff333}
+[data-atelier="sales"] .go{background:linear-gradient(135deg,#765aec,#5136d3);box-shadow:0 6px 15px #4e30ae1a}
+[data-atelier="medical"] .hero{background:radial-gradient(ellipse at 76% 44%,#5d7cf1 0,transparent 40%),linear-gradient(128deg,#103c9d,#275cca 47%,#214db3);box-shadow:inset 0 1px #fff5,0 25px 48px -32px #2541b999}
+[data-atelier="medical"] .hero h1{font-weight:620;letter-spacing:-.063em;line-height:1.04}
+[data-atelier="medical"] .hero h1 em{font-size:1em;letter-spacing:-.049em}
+[data-atelier="medical"] .hero p{color:#f3f7ff}
+[data-atelier="medical"] .product{box-shadow:0 16px 45px -32px #18347f55}
+body[data-atelier="viel"]{background:radial-gradient(ellipse 62% 480px at 50% 77px,#183b7669,transparent),linear-gradient(167deg,#080f20,#060a12 59%,#070d1d)}
+[data-atelier="viel"] header{background:linear-gradient(140deg,#081020e0,#0a1123db)}
+[data-atelier="viel"] .hero h1{font-weight:580;letter-spacing:-.054em}
+[data-atelier="viel"] .hero h1 em{color:#f4d5a7}
+[data-atelier="viel"] .core{filter:drop-shadow(0 0 19px #4488ff75)}
+[data-atelier="viel"] .ask{background:radial-gradient(ellipse at top right,#3a4d7347,transparent),linear-gradient(130deg,#182b4b,#10182b 55%,#0c1326);border-color:#86b7ff4a;box-shadow:0 28px 55px -28px #0008,inset 0 1px #c3dbff16}
+[data-atelier="viel"] .tile{box-shadow:inset 0 1px #d8e9ff0b}
+[data-atelier="viel"] .spot-research{margin:18px 0;align-items:center;gap:10px}
+[data-atelier="viel"] .spot-research .chip{border:1px solid #749cf344;border-radius:30px;padding:8px 15px;color:#c8ddff;background:#2b477e55;cursor:pointer}
+body[data-atelier="trade"]{background:radial-gradient(circle at 91% 4%,#fbebce60,transparent 40%),#faf8f4;color:#201f1a}
+[data-atelier="trade"] #pageTitle{font:italic 400 clamp(32px,4vw,77px)/1.16 'Folio Display',Georgia,serif;letter-spacing:-.054em}
+[data-atelier="trade"] .hero{background:radial-gradient(ellipse at 87% 65%,#fffdf8,transparent 53%),linear-gradient(123deg,#f4e6cb,#f4efe5 62%,#e7d2aa);box-shadow:0 16px 40px -29px #805d1e50}
+[data-atelier="trade"] .hero #heroPnl{font-family:Geist,sans-serif;letter-spacing:-.048em}
+[data-atelier="trade"] .metric strong{font-family:Geist,sans-serif}
+[data-atelier="trade"] :is(.hint,.micro,.footnote,.voice-status,.field label){color:#695e50;letter-spacing:.045em}
+[data-atelier="trade"] .voicebar{background:#fffaf1}
+[data-atelier="demo"] .page-head{box-shadow:0 17px 43px -20px #7e0f3e4a}
+[data-atelier="demo"] #page-title{font-weight:620;letter-spacing:-.056em;line-height:1.05}
+[data-atelier="demo"] .hero-cube i{background:linear-gradient(145deg,#fff2fbef,#bbb6ffcd);box-shadow:inset 1px 1px 20px #ffe9f9,0 0 18px #fff3}
+[data-atelier="demo"] .product-card{box-shadow:0 10px 22px -14px #4e143729}
+body[data-atelier="resume"]{background:radial-gradient(ellipse at 70% 6%,#142e54,transparent 58%),#050e20;color:#122136;font:500 15px/1.62 'Folio Sans',Arial,sans-serif}
+[data-atelier="resume"] .toolbar{color:#fff;padding:0 5px;width:min(850px,92%)}
+[data-atelier="resume"] .toolbar a{color:#f6e6c5;text-decoration:none;font-weight:650}
+[data-atelier="resume"] .toolbar button{border-radius:99px;padding:10px 19px;color:#17182a;background:linear-gradient(130deg,#fffdf7,#e8cca0)}
+[data-atelier="resume"] .sheet{border:0;border-top:4px solid #e7cd9f;box-shadow:0 25px 85px #01050955;border-radius:10px;width:min(850px,92%);padding:clamp(22px,5vw,60px)}
+[data-atelier="resume"] h1{font:400 clamp(40px,6vw,68px)/1.12 'Folio Display',Georgia,serif;letter-spacing:-.05em}
+[data-atelier="resume"] .subtitle{margin-top:12px;color:#334664}
+[data-atelier="resume"] h2{color:#31496a;border-color:#c6ced6;font-weight:800;font-size:13px;letter-spacing:.15em;text-transform:uppercase}
+[data-atelier="resume"] h3{line-height:1.4;letter-spacing:-.02em}
+[data-atelier="journey"] .afh36-journey-hero{overflow:clip}
+[data-atelier="journey"] .afh36-journey-hero h1{font-family:"Folio Sans",Geist,sans-serif;letter-spacing:-.065em}
+[data-atelier="journey"] .afh36-journey-hero .serif{font-family:"Folio Display",Georgia,serif;line-height:1.14}
+[data-atelier="journey"] .studyArt{right:3%}
+[data-atelier="wallet"] #quote{border-radius:22px}
+[data-atelier="wallet"] #quote.full{border-radius:0}
+[data-atelier="wallet"] .ticket{box-shadow:inset 0 1px #d2bfff12,0 14px 55px #09061770}
+@media(max-width:600px){
+ [data-atelier="career"] #pageTitle{font-size:clamp(27px,7.7vw,41px)}
+ [data-atelier="trade"] #pageTitle{font-size:clamp(32px,9vw,47px)}
+ [data-atelier="viel"] .hero h1{font-size:clamp(30px,7.45vw,47px)}
+ [data-atelier="resume"] .toolbar{font-size:13px}
+ [data-atelier="resume"] .toolbar button{padding:9px 12px}
+}
+}
+@media(prefers-reduced-motion:no-preference){
+body[data-atelier] :is(button,a,.product-card,.sheet,.tile,.card,.panel){transition:box-shadow .26s ease,border-color .24s ease,background-color .26s ease,color .2s,translate .28s}
+body[data-atelier] button:not(:disabled):active{translate:0 1px}
+body[data-atelier] :is(.brand,.logo) img{transition:transform .65s cubic-bezier(.2,.75,.2,1)}
+@media(hover:hover){
+body[data-atelier] :is(.brand,.logo):hover img{transform:perspective(300px) rotateY(-22deg) rotateZ(-6deg) scale(1.08)}
+body[data-atelier] :is(.tile,.product-card,.sheet,.card):is(a,button):hover{translate:0 -3px}
+}
+}
+@media screen{
+ body[data-atelier="resume"] h1{font:400 clamp(37px,5.25vw,62px)/1.1 "Folio Display",Georgia,serif;letter-spacing:-.055em}
+ body[data-atelier="resume"] h2{font-size:14px;letter-spacing:.13em}
+ body[data-atelier="sample"]{--bg:#0c1021;--panel:#171d33;--line:#acade925;--ink:#f2f6ff;--muted:#b8c4db;--lime:#87efd3;--purple:#b7a3ff;background:radial-gradient(ellipse at 68% 0,#232645,transparent 55%),#0c1021}
+ [data-atelier="sample"] .side{background:#10152a}
+ [data-atelier="sample"] .hero{background:linear-gradient(127deg,#ccf8ef,#c6dff9 65%,#bfa4fb);color:#122035}
+ [data-atelier="sample"] .hero-visual{filter:hue-rotate(138deg)}
+ [data-atelier="sample"] .panel{background:linear-gradient(135deg,#1c243b,#16192b);border-color:#acade930}
+ [data-atelier="sample"] .panel:has(button:hover){border-color:#a69cff70}
+ [data-atelier="review"] .panel,[data-atelier="voice"] .card{box-shadow:0 20px 50px -28px #1c264544}
+}
