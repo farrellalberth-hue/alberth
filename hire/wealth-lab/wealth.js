@@ -1,6 +1,6 @@
 import {storageKey,loadBook,validate,snapshot,day,groups,tokens,currencies} from './ledger.mjs';
 const $=id=>document.getElementById(id),esc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const colors=['#ebcb90','#78b8a7','#908bc5','#df9984','#8bbbd9','#c29ac6','#8eb982','#beaa98'];
+const colors=['#86f2cb','#b19afa','#7baeff','#ffada6','#a8dceb','#ecb7e6','#c5e98b','#b8b2ae'];
 const pages={overview:'Overview',register:'Register',markets:'Markets',stress:'Stress test',history:'History'};
 const act=(a,text,cls='',icon='')=>'<button type="button" class="btn '+cls+'" data-act="'+a+'">'+(icon?ic(icon):'')+text+'</button>';
 const card=(s,cl='')=>'<section class="card '+cl+'">'+s+'</section>';
@@ -26,17 +26,28 @@ function entries(){return '<div class="two" style="margin-top:19px">'+quick('ban
 function allocation(){
  const aggregate=new Map();for(let x of s.rows)if(x.kind!=='debt'&&x.value){const k=view==='kind'?groups[x.kind]:x.place;aggregate.set(k,(aggregate.get(k)||0)+x.value)}
  let parts=[...aggregate].sort((a,c)=>c[1]-a[1]);if(parts.length>6)parts=[...parts.slice(0,5),['Remaining assets',parts.slice(5).reduce((a,c)=>a+c[1],0)]];
- return '<div class="bar"><h2>Asset mix</h2>'+act('view',view==='kind'?'By type ⇄':'By location ⇄','compact')+'</div><div class="allocation">'+parts.map(([,v],i)=>'<i style="width:'+v/s.assets*100+'%;background:'+colors[i]+'"></i>').join('')+'</div>'+(parts.map(([k,v],i)=>line('<span class="flex"><i class="key" style="background:'+colors[i]+'"></i>'+esc(k)+'</span>',money(v)+'<small>'+(100*v/s.assets).toFixed(1)+'%</small>')).join('')||'<p class="hint">Your breakdown appears when you record an asset. Switch the view to see how much sits at each bank, broker or address.</p><div class="spacer"></div>'+act('add/bank','Add a balance','','plus'))
+ let start=0;
+ const wheel=parts.map(([,v],i)=>{const end=start+v/s.assets*100,part=colors[i]+' '+start+'% '+end+'%';start=end;return part}).join(',')||'#384056 0% 100%';
+ const rows=parts.map(([k,v],i)=>line('<span class="flex"><i class="key" style="background:'+colors[i]+'"></i>'+esc(k)+'</span>',money(v)+'<small>'+(100*v/s.assets).toFixed(1)+'%</small>')).join('');
+ return '<div class="bar"><h2>Allocation</h2>'+act('view',view==='kind'?'By type ⇄':'By location ⇄','compact')+'</div><div class="mix"><div class="wheel" style="--mix:conic-gradient('+wheel+')"><div><span>'+aggregate.size+'</span><small>'+(view==='kind'?'categories':'locations')+'</small></div></div><div>'+(rows||'<div class="emptyMix"><h3>Where is your money?</h3><p class="hint">Add an asset to see how your wealth is split by type or location.</p></div>'+act('add/bank','Add a balance','','plus'))+'</div></div>'
+
 }
 function overview(){
  let due=s.rows.filter(x=>x.due&&x.value&&['debt','receivable','deposit'].includes(x.kind)).sort((a,c)=>a.due.localeCompare(c.due));
- let coins='<div class="mint" aria-hidden="true"><div class="orbit"><i></i><i></i></div><div class="coin">'+Array.from({length:9},(_,i)=>'<span style="--i:'+i+'">'+(i===8?'A':'')+'</span>').join('')+'</div></div>';
+ let coins='<div class="vault" aria-hidden="true"><div class="slabs"><i></i><i></i><i><span class="plateHead"><img src="../scene/af.svg" alt=""> Wealth</span><span class="chipGold"></span><small>ALBERTH &nbsp; / &nbsp; PRIVATE</small></i></div></div>';
+ const history=[...b.history].sort((a,c)=>a.date.localeCompare(c.date)).slice(-24);
+ let trend='<p class="hint">Save a snapshot to start your history.</p>';
+ if(history.length){
+  const v=history.map(h=>h.net),hi=Math.max(...v),lo=Math.min(...v),gap=s.net-v.at(-1);
+  const path=v.map((y,i)=>(i?'L':'M')+(i*175/Math.max(1,v.length-1)).toFixed(2)+' '+(hi===lo?16:29-26*(y-lo)/(hi-lo)).toFixed(2)).join(' ');
+  trend='<div class="hint">'+(v.length>1?'<svg aria-label="Recent snapshots" class="spark" viewBox="0 0 176 32"><path d="'+path+'" fill="none" stroke="currentColor" stroke-width="2"/></svg>':'')+'<span class="'+(gap<0?'down':'up')+'">'+(gap>0?'+':'')+money(gap)+'</span> since '+history.at(-1).date+'</div>'
+ }
  let metrics=[['Total assets',s.assets],['Liabilities',s.debt],['Liquid cash',s.cash]];
- const hero='<section class="hero">'+coins+'<div><div class="eyebrow">'+(s.missing.length?'Partial net worth':'Net worth')+' · '+b.cc+'</div><div class="balance">'+money(s.net)+'</div><p class="hint">'+(s.rows.length?s.rows.length+(s.rows.length===1?' entry':' entries')+' · '+new Set(s.rows.map(r=>r.place)).size+' '+(new Set(s.rows.map(r=>r.place)).size===1?'location':'locations')+'. Assets less liabilities.':'Start with your bank balance. Add what you own and what you owe.')+'</p></div><div class="metrics">'+metrics.map(([k,v])=>'<div><small>'+k+'</small><b>'+money(v)+'</b></div>').join('')+'</div></section>';
+ const hero='<section class="hero opal">'+coins+'<div class="bankText"><div class="eyebrow">'+(s.missing.length?'Partial net worth':'Net worth')+' · '+b.cc+'</div><div class="balance">'+money(s.net)+'</div><p class="hint">'+(s.rows.length?s.rows.length+(s.rows.length===1?' entry':' entries')+' · '+new Set(s.rows.map(r=>r.place)).size+' '+(new Set(s.rows.map(r=>r.place)).size===1?'location':'locations')+'. Assets less liabilities.':'Your assets, less what you owe.')+'</p>'+trend+'<div class="actions">'+act('snap','Save snapshot','','calendar-days')+'<a href="#history">History ↗</a></div></div><div class="metrics">'+metrics.map(([k,v])=>'<div><small>'+k+'</small><b>'+money(v)+'</b></div>').join('')+'</div></section>';
  const holdings='<div class="bar"><h2>'+(s.rows.length?'Largest balances':'Build your register')+'</h2><a class="gold" href="#register">All entries ↗</a></div>'+(s.rows.length?'<div>'+balances([...s.rows].sort((a,c)=>c.value-a.value).slice(0,5))+'</div>':entries());
  return '<div class="row">'+hero+card(allocation())+'</div><div class="bottom"><div class="stack">'+card(holdings)+(due.length?card('<h2>Payment dates</h2>'+balances(due.slice(0,5))):'')+'</div><div class="stack">'+card('<div class="bar"><h2>Market watch</h2><a class="gold" href="#markets">Markets ↗</a></div>'+spots(tokens.slice(0,3)))+card('<h2>Risk check</h2>'+line('Debt / assets',s.assets?(100*s.debt/s.assets).toFixed(1)+'%':'—')+line('Cash less debt',money(s.cash-s.debt))+'<a href="#stress" class="btn">Test a change ↗</a>')+'</div></div>'
 }
-function spots(list){return list.map(t=>{const q=b.prices[t];return '<div class="spot"><div class="flex">'+sym(t)+'<a target="_blank" rel="noopener" href="https://www.tradingview.com/chart/?symbol=COINBASE%3A'+t+'USD">'+t+' ↗</a></div><div><b>'+(q?fmt(q.usd,'USD'):'—')+'</b><small>'+(q?(stale(q.at)?'Saved · ':'')+date(q.at):busy?'Updating…':'No price')+'</small></div>'+(p==='markets'?act('token/'+t,'Add','compact','plus'):'')+'</div>'}).join('')}
+function spots(list){return list.map(t=>{const q=b.prices[t];return '<div class="spot"><div class="flex">'+sym(t)+'<a target="_blank" rel="noopener" href="https://www.tradingview.com/chart/?symbol=COINBASE%3A'+t+'USD">'+t+' ↗</a></div><div><b>'+(q?fmt(q.usd,'USD'):'—')+'</b><small>'+(q?(stale(q.at)?'Saved · ':'')+date(q.at):busy?'Updating…':'No price')+'</small></div>'+(!['USDC','BNB'].includes(t)?'<button class="graphLink" data-chart="'+t+'" aria-label="Open '+t+' chart" title="Interactive chart"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 3v18h20M7 6v12m5-15v11m5-9v13M6 11h2v4H6zM11 6h2v5h-2zM16 9h2v5h-2z"/></svg></button>':'')+(p==='markets'?act('token/' +t,'Add','compact','plus'):'')+'</div>'}).join('')}
 function register(){
  return card('<div class="bar"><input class="search" id="search" placeholder="Find a name, location or note" aria-label="Search register" type="search" value="'+esc(search)+'"><div class="actions">'+act('csv','Export CSV','compact','download')+act('snap','Save snapshot','compact','calendar-days')+'</div></div><div class="tabs">'+Object.entries({all:'All',bank:'Cash & banks',invest:'Investments',real:'Other assets',debt:'Liabilities',due:'Dated entries'}).map(([k,v])=>'<button data-act="tab/'+k+'" class="'+(filter===k?'on':'')+'">'+v+'</button>').join('')+'</div><div id="results"></div>')+'<div class="spacer"></div>'+card('<h2>Record another balance</h2>'+entries())
 }
@@ -55,16 +66,16 @@ function project(){
 }
 function historyView(){
  let h=[...b.history].sort((a,c)=>a.date.localeCompare(c.date)),base=Math.max(1,...h.map(x=>Math.abs(x.net)));
- return card('<div class="bar"><h2>Net worth over time</h2>'+act('snap','Save snapshot','primary','plus')+'</div>'+(h.length?'<div class="dist">'+h.slice(-30).map(x=>'<i class="'+(x.net<0?'down':'')+'" title="'+x.date+' · '+money(x.net)+'" style="height:'+Math.abs(x.net)/base*110+'px"></i>').join('')+'</div><small>Last 30 observations · Gold above zero, red below zero. Height shows magnitude.</small>'+h.reverse().map(x=>'<div class="spot"><div>'+x.date+'<small>Assets '+money(x.assets)+' · Debt '+money(x.debt)+'</small></div><b>'+money(x.net)+'</b></div>').join(''):'<div class="blank"><h3>Start a timeline</h3><p>Save today’s net worth when your register is up to date. Snapshots are recorded in rupiah. Dollar views use your current conversion rate.</p></div>'))
+ return card('<div class="bar"><h2>Net worth over time</h2>'+act('snap','Save snapshot','primary','plus')+'</div>'+(h.length?'<div class="dist">'+h.slice(-30).map(x=>'<i class="'+(x.net<0?'down':'')+'" title="'+x.date+' · '+money(x.net)+'" style="height:'+Math.abs(x.net)/base*110+'px"></i>').join('')+'</div><small>Last 30 observations · Mint above zero, red below zero. Height shows magnitude.</small>'+h.reverse().map(x=>'<div class="spot"><div>'+x.date+'<small>Assets '+money(x.assets)+' · Debt '+money(x.debt)+'</small></div><b>'+money(x.net)+'</b></div>').join(''):'<div class="blank"><h3>Start a timeline</h3><p>Save today’s net worth when your register is up to date. Snapshots are recorded in rupiah. Dollar views use your current conversion rate.</p></div>'))
 }
 function render(){
  if(!b)return;s=snapshot(b);
  const screen=location.hash.slice(1);p=Object.hasOwn(pages,screen)?screen:screen==='holdings'?'register':screen==='scenario'?'stress':'overview';
  $('currency').textContent=b.cc+' ⇄';
  $('nav').innerHTML=Object.entries(pages).map(([k,v])=>'<a '+(p===k?'class="on" aria-current="page" ':'')+'href="#'+k+'">'+v+'</a>').join('');
- const heading={overview:['Personal <em>wealth.</em>','Your accounts, investments and debts in one place.'],register:['Asset <em>register.</em>','Select an entry to view its details, update the balance or remove it.'],markets:['Market <em>watch.</em>','Coinbase Exchange · USD per token. Saved quotes show the last observation.'],stress:['Stress <em>test.</em>','See how a change affects net worth without editing the register.'],history:['Wealth <em>history.</em>','One snapshot per day in Jakarta time. Amounts include deposits and withdrawals.']}[p];
+ const heading={overview:['Wealth <em>overview.</em>','Your accounts, investments and debts at a glance.'],register:['Asset <em>register.</em>','Select an entry to view its details, update the balance or remove it.'],markets:['Market <em>watch.</em>','Coinbase Exchange · USD per token. Saved quotes show the last observation.'],stress:['Stress <em>test.</em>','See how a change affects net worth without editing the register.'],history:['Wealth <em>history.</em>','One snapshot per day in Jakarta time. Amounts include deposits and withdrawals.']}[p];
  const note=(s.missing.length?'<p class="down">Incomplete totals. Set a price for '+s.missing.map(x=>esc(x.name)).join(', ')+'.</p>':'')+(s.rows.some(r=>r.auto&&stale(r.quoted))?'<p class="hint">Some token values use saved or manual prices. <a class="gold" href="#markets">Check quotes ↗</a></p>':'');
- $('main').innerHTML='<div class="enter"><div class="bar heading"><div><h1>'+heading[0]+'</h1><p class="hint">'+heading[1]+'</p></div><div class="actions">'+(p==='markets'?act('sync',busy?'Updating…':'Refresh','', 'refresh-cw'):act('add/debt','Add liability'))+act('add/bank','Add asset','primary','plus')+'</div></div>'+(note?'<div style="margin-bottom:16px">'+note+'</div>':'')+({overview,register,markets:()=>card(spots(tokens)),stress,history:historyView}[p]())+'</div>';
+ $('main').innerHTML='<div class="enter"><div class="bar heading"><div><div class="dateTag">'+new Date().toLocaleDateString('en-GB',{timeZone:'Asia/Jakarta',weekday:'long',day:'numeric',month:'short',year:'numeric'})+' · WIB</div><h1>'+heading[0]+'</h1><p class="hint">'+heading[1]+'</p></div><div class="actions">'+(p==='markets'?act('sync',busy?'Updating…':'Refresh','', 'refresh-cw'):act('add/debt','Add liability'))+act('add/bank','Add asset','primary','plus')+'</div></div>'+(note?'<div style="margin-bottom:16px">'+note+'</div>':'')+({overview,register,markets:()=>card('<div class="bar marketCaption"><h2>Spot prices</h2><small>Open a chart for candles and Fibonacci tools.</small></div>'+spots(tokens)),stress,history:historyView}[p]())+'</div>';
  $('stamp').textContent='Saved in this browser · 1 USD = '+num(b.rate)+' IDR · Manual rate';
  if(p==='register'){results();$('search').oninput=e=>{search=e.target.value;more=60;results()}}
  if(p==='stress'){$('exposure').onchange=e=>{stressGroup=e.target.value;project()};$('range').oninput=e=>{shock=Number(e.target.value);project()};project()}
@@ -178,3 +189,14 @@ $('currency').onclick=()=>{if(b&&save({cc:b.cc==='IDR'?'USD':'IDR'}))render()};
 addEventListener('storage',e=>{if(e.key===storageKey||e.key===null){if($('dialog').open){updated=true;toast('Another tab changed the register. Reopen to get the latest values.')}else if(load())render()}});
 addEventListener('hashchange',()=>{render();window.scrollTo(0,0);if(p==='markets')refresh()});
 if(load()){render();refresh()}
+
+const vaultMotion=matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)');
+let frame=0;
+$('main').addEventListener('pointermove',e=>{
+ if(!vaultMotion.matches||frame)return;
+ frame=requestAnimationFrame(()=>{frame=0;const hero=$('main').querySelector('.opal');if(!hero)return;
+ const box=hero.getBoundingClientRect();
+ hero.style.setProperty('--dx',(hero.contains(e.target)?((e.clientX-box.left)/box.width-.5)*20:0)+'deg');
+ hero.style.setProperty('--dy',(hero.contains(e.target)?(.5-(e.clientY-box.top)/box.height)*25:0)+'deg')
+ })
+},{passive:true});

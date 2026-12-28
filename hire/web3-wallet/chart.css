@@ -1,0 +1,45 @@
+body{font-family:'Folio Sans',Geist,sans-serif}
+[hidden]{display:none!important}
+body:not(.lens-window){background:radial-gradient(ellipse at 15% 0,#261b405e,transparent 65%),var(--bg)}
+.topline h1{font-weight:650;letter-spacing:-.055em}
+header .brand img{filter:drop-shadow(0 5px 13px #bfa4ff42)}
+#quote{background:linear-gradient(152deg,#1d1b30 0%,#10111b 50%,#12131f);border-color:#ac99e92e;box-shadow:inset 0 1px #d9d0ff14,0 18px 44px #0002;container-type:inline-size}
+#quote .bar{gap:9px;flex-wrap:wrap}
+#quote .quotePrice{justify-content:flex-start;align-items:baseline;gap:12px}
+#coin{filter:drop-shadow(0 3px 9px #0006);border-radius:50%}
+#pair,#price,#change,#readout{font-family:Geist,Arial,sans-serif;font-variant-numeric:tabular-nums}
+#quote #price{font-weight:500;font-size:clamp(30px,5.4cqw,54px)}
+#quote #chart{width:100%;display:block;height:clamp(304px,40vh,510px);border:0;margin:4px 0;cursor:crosshair;touch-action:pan-y;outline-offset:3px}
+#quote #chart.drawing{touch-action:none}
+#quote #readout{min-height:21px;color:#d8d4ec;font-size:12px;line-height:1.6}
+#quote #howto{min-height:26px;font-size:12px;line-height:1.6;margin:5px 0;color:#bcb8d1}
+#quote #status{font-size:12px;margin-top:4px}
+#quote #period,#quote .plot-tools,#quote .plot-tools div{display:flex;align-items:center;gap:3px;flex-wrap:wrap}
+#quote #period{padding:3px;border-radius:12px;background:#05050c5e;gap:0}
+#quote .plot-tools{border-top:1px solid #ebe3ff14;border-bottom:1px solid #ebe3ff14;padding:7px 0;margin:12px 0 9px;gap:4px;justify-content:space-between}
+#quote :is(#period,.plot-tools) button{border:none;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:30px;min-height:31px;border-radius:8px;background:transparent;box-shadow:none;padding:4px 7px;white-space:nowrap;font:500 12px Geist,Arial,sans-serif;color:#d7d2e8}
+#quote #period button{padding:6px 11px}
+#quote :is(.plot-tools,#period) button[aria-pressed=true]{background:#a68af535;color:#e5d8ff;box-shadow:inset 0 0 0 1px #c2a0ff22}
+#quote :is(.plot-tools,#period) button:enabled:hover{background:#ccc0ff24;color:white}
+#quote button:disabled{opacity:.38;cursor:default}
+#quote .plot-tools svg{fill:none;stroke:currentColor;stroke-width:1.65;width:16px;height:16px;stroke-linejoin:round;stroke-linecap:round}
+#quote button:focus-visible{outline:2px solid #c4b2ff;outline-offset:1px}
+#quote.full{position:fixed;z-index:5555;inset:0;overflow:auto;border:0;border-radius:0;padding:clamp(14px,2vw,36px)}
+html:has(#quote.full),body:has(#quote.full){overflow:hidden}
+#quote.full #chart,.lens-window #quote #chart{height:max(320px,calc(100dvh - 332px))}
+body.lens-window{padding:0;margin:0}
+.lens-window #quote{border:none;margin:0;border-radius:0;min-height:100dvh;padding:clamp(14px,2vw,26px)}
+.lens-window #quote #c-wide{display:none}
+#quote #useShot{background:#d5c7ff;color:#201737}
+@container (max-width:540px){
+ #quote .plot-tools{justify-content:flex-start;gap:2px}
+ #quote .plot-tools div{gap:0}
+ #quote #period{width:100%;flex-wrap:nowrap}
+ #quote #period button{flex:1;padding:4px}
+ #quote .plot-tools button{padding:5px 6px;min-width:32px;min-height:34px}
+ #quote #readout{min-height:39px;font-size:11.5px}
+ #quote #chart{height:300px}
+ #quote #howto{min-height:38px}
+ #quote .quotePrice{gap:6px}
+ #quote #change{font-size:11px;padding:4px 8px}
+}
