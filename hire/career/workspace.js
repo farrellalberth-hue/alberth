@@ -121,7 +121,7 @@ const alias=a=>'CV '+a.id.replace(/^file-/,'').slice(0,6).toUpperCase()+(a.sourc
 function stats(all){
  const groups=[
   ['priority','Priority','#137558',all.filter(x=>!x.decision&&x.group==='priority').length],
-  ['below','Below cutoff','#e0a362',all.filter(x=>!x.decision&&x.group==='below').length],
+  ['below','Below cutoff','#9784c6',all.filter(x=>!x.decision&&x.group==='below').length],
   ['check','Manual check','#9a8ab9',all.filter(x=>!x.decision&&x.group==='check').length],
   ['reviewed','Reviewed','#718995',all.filter(x=>x.decision).length]
  ];

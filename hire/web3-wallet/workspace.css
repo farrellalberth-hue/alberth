@@ -15,7 +15,7 @@ body{background:radial-gradient(ellipse at 80% -10%,#211d39 0,transparent 43%),v
 #change[data-trend=up]{color:#6be7bd;background:#163630}#change[data-trend=down]{color:#ff90a8;background:#412332}
 #chart{background:linear-gradient(180deg,#0000,#9c96ff06);border-bottom:1px solid #ffffff09}
 .bucket{background:#23242e;border:1px solid transparent}.bucket:focus-within{border-color:#8982c9}.quick{display:flex;gap:6px;margin:12px 0 0}.quick button{flex:1;min-height:29px;color:#d9d3f5;background:#323140;padding:2px 5px;border-radius:9px;font-size:13px}
-#marketScope{font-size:14px;color:#f8d297;background:#382f21;border-radius:12px;padding:12px;margin-bottom:14px}
+#marketScope{font-size:14px;color:#d1dfff;background:#212c49;border-radius:12px;padding:12px;margin-bottom:14px}
 #routeDetails:empty,#issue:empty,#activity:empty{display:none}.routebox{padding:16px;border:1px solid var(--line);border-radius:16px;font-size:14px;overflow-wrap:anywhere;gap:12px}.routebox select{width:auto;padding:8px 10px}
 #activity{margin-top:16px;border-top:1px solid var(--line);padding-top:16px}#activity a{font-size:14px;padding:12px 0;text-decoration:none}
 #activity a:hover{color:var(--accent)}#quote,#modes,#assets{scroll-margin:72px}.w-tabs{display:none}.asset>b{overflow-wrap:anywhere}

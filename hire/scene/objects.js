@@ -2,7 +2,7 @@
 const swatches = {
   'web3-wallet':'110825 41217d 9650f9 dfbfff',
   'alberth-docs':'030d36 133dac 387dff c2e5ff',
-  'trade-atelier':'170f0c 713e1d e38c37 ffe9ae',
+  'trade-atelier':'020c21 143977 68b9ff e6f6ff',
   'workflow-ai':'021616 045553 08bca8 adfff1',
   'sales-ai':'210a0a 802009 ff5c21 ffcb9a',
   'career-ai':'061611 245541 79c19b d9ffe1',
@@ -10,7 +10,7 @@ const swatches = {
   'transaction-lab':'1e0610 771731 f73862 ffb3af',
   'alberth-erp':'050f22 13397b 458ffb caf4ff',
   'learning-journey':'001815 0a5746 2ab984 acffdd',
-  'wealth':'120c04 674219 e8a43f fff3b5',
+  'wealth':'080e27 2f4078 969bff abf6ff',
   'viel':'050e20 133974 68a7ff d3f5ff'
 }
 const {cos,sin,PI,sqrt,hypot} = Math, tau=2*PI, white='#ffffff'

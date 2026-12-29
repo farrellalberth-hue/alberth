@@ -244,7 +244,7 @@ h3{font-size:clamp(22px,2vw,34px);font-weight:510;letter-spacing:-.045em;line-he
 .text-link:hover,.details:hover,.info a:hover{color:var(--ice)}
 .details:hover svg{transform:translateX(3px)}
 /* Public, local-only VIEL demonstration */
-#viel{background:radial-gradient(ellipse at 18% 45%,#0c1b39 0%,transparent 61%),#030710}
+section#viel{background:radial-gradient(ellipse at 18% 45%,#0c1b39 0%,transparent 61%),#030710}
 .v-heading h2{gap:.25em;font-weight:670;letter-spacing:-.03em;margin:0}
 .v-heading h2 img{width:1.05em}
 .v-heading h2 span{font-weight:440;color:#bccbe2;font-size:.55em;margin-left:.4em;padding-left:.75em;border-left:1px solid #a0bcff45;letter-spacing:-.045em}
@@ -676,7 +676,7 @@ nav a{font-weight:460}
 .peek{position:relative;isolation:isolate;overflow:hidden}
 
 /* Portfolio materials */
-.wealth-cover{background:radial-gradient(ellipse at 45% 49%,#fed380,#613f1f 49%,#180e05);background-size:100%}
+.wealth-cover{background:radial-gradient(ellipse at 45% 49%,#86ecd6,#445caa 49%,#0b1735);background-size:100%}
 .wealth-cover:before{content:"";position:absolute;inset:17%;background:url(logos/wealth.svg) center/contain no-repeat;transform:perspective(320px) rotateX(14deg) rotateY(-22deg) rotateZ(7deg)}
 .artboard [data-object]:not([data-object=wealth]):not([data-object=viel]){opacity:0;transition:opacity .48s var(--gate)}
 .card-link:is(:hover,:focus-visible) .artboard [data-object]:not([data-object=wealth]):not([data-object=viel]),.artboard.in-hand [data-object]:not([data-object=wealth]):not([data-object=viel]){opacity:1}
@@ -705,7 +705,7 @@ nav a{font-weight:460}
 .market-sculpture{position:relative;display:grid;place-items:center;height:135px;max-width:280px;perspective:530px;margin:14px 0 30px;background:radial-gradient(ellipse,#3e84fa30,transparent 69%)}
 .market-sculpture>div{display:flex;gap:11px;align-items:center;transform:rotateX(-15deg) rotateY(-25deg);transform-style:preserve-3d}
 .market-sculpture i{position:relative;height:var(--h);width:14px;background:linear-gradient(110deg,#f1fbff,#67a9ff 64%,#6286f3);border-radius:2px;box-shadow:0 8px 22px #628eff2d;transform:translateY(var(--y));transform-style:preserve-3d}
-.market-sculpture i:nth-child(3n){background:linear-gradient(120deg,#fae7c7,#bc9273)}
+.market-sculpture i:nth-child(3n){background:linear-gradient(120deg,#caefff,#6597ea)}
 .market-sculpture i:before,.market-sculpture i:after{content:"";position:absolute;display:block}
 .market-sculpture i:before{left:6px;width:2px;inset-block:-12px;background:#c9e4ff;transform:translateZ(-5px)}
 .market-sculpture i:after{inset:0;background:linear-gradient(#7e9ada,#26447d);transform-origin:right;transform:rotateY(90deg)}

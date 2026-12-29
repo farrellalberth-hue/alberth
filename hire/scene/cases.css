@@ -72,7 +72,7 @@
 .sheet-draft input{width:100%}
 .trade-plot{width:100%;height:clamp(80px,7.8vw,140px);position:relative}
 .trade-plot svg{width:100%;height:100%;stroke:none;clip-path:inset(0 calc(100% - var(--split,51%)) 0 0);display:block}
-.trade-plot:after{content:'';position:absolute;inset:0 0 0 var(--split,51%);border-left:1px solid var(--tint);background:repeating-linear-gradient(-60deg,#ffc06308 1px,transparent 2px,transparent 9px)}
+.trade-plot:after{content:'';position:absolute;inset:0 0 0 var(--split,51%);border-left:1px solid var(--tint);background:repeating-linear-gradient(-60deg,#77aaff10 1px,transparent 2px,transparent 9px)}
 .sample-tools .reveal-trade{margin-top:3px;font-size:13px}
 .sample-tools .reveal-trade input{cursor:ew-resize;width:100%;margin:0;padding:0;min-height:36px;outline-offset:0}
 .stock-units{height:45px;width:100%;gap:5px;display:flex}

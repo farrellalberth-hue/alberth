@@ -25,7 +25,7 @@ export function mount(root,reduced){
   g.globalCompositeOperation='lighter';
   curves.forEach((line,k)=>{
    g.beginPath();for(const v of line){const [x,y]=point(v);g.lineTo(x,y)}
-   g.lineWidth=k%8===0?.002:.0013;g.strokeStyle=k%8===0?'#f1d497a0':'#7cb3ff76';g.stroke();
+   g.lineWidth=k%8===0?.002:.0013;g.strokeStyle=k%8===0?'#b5eaffbf':'#7cb3ff76';g.stroke();
    if(k%5===0)star(...point(line[Math.floor((k*21+angle*41+22800)%228)]))
   });
   for(let j=0;j<3;j++){

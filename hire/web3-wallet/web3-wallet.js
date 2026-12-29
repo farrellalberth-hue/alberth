@@ -66,7 +66,7 @@ function draw(){
  seg(A,0,A,base,'#e4dcff20');seg(0,base,A,base,'#e4dcff20');
  ctx.save();ctx.beginPath();ctx.rect(0,0,A,base);ctx.clip();
  const active=lines.slice();if(anchor&&hover)active.push({kind:tool,a:anchor,b:hover});
- const focus=active.filter(l=>l.kind==='fib').at(-1),rates=[0,.236,.382,.5,.618,.786,1],colors=['#ede6ff','#f0af95','#e7ce87','#89dec4','#74dcea','#a3b3ff','#dfb8ff'];
+ const focus=active.filter(l=>l.kind==='fib').at(-1),rates=[0,.236,.382,.5,.618,.786,1],colors=['#ede6ff','#f0af95','#edadff','#89dec4','#74dcea','#a3b3ff','#dfb8ff'];
  if(focus){
   const start=Math.max(0,Math.min(at(focus.a),at(focus.b)));let prev=Y(focus.b.p);
   if(start<A)rates.forEach((f,i)=>{let y=Y(focus.b.p+(focus.a.p-focus.b.p)*f);rect(start,prev,A-start,y-prev,colors[i]+'12');prev=y})
@@ -79,7 +79,7 @@ function draw(){
  });
  if(ma){
   ctx.beginPath();for(let i=Math.max(19,first);i<end;i++)ctx.lineTo(X(i),Y(bars.slice(i-19,i+1).reduce((s,b)=>s+b[4],0)/20));
-  ctx.strokeStyle='#f4c987';ctx.lineWidth=1.6;ctx.stroke()
+  ctx.strokeStyle='#93caff';ctx.lineWidth=1.6;ctx.stroke()
  }
  for(const l of active){
   const x1=at(l.a),x2=at(l.b),y1=Y(l.a.p),y2=Y(l.b.p),isFib=l.kind==='fib';
@@ -93,7 +93,7 @@ function draw(){
     rect(A-tw-9,y-7.5,tw+9,15,'#161727ef');text(label,A-4,y,colors[i],'right');lastY=y
    })
   }
-  seg(x1,y1,x2,y2,isFib?'#d3ccffb9':'#f5ce82',isFib?[4,3]:[],isFib?1.1:1.8);
+  seg(x1,y1,x2,y2,isFib?'#d3ccffb9':'#96eeff',isFib?[4,3]:[],isFib?1.1:1.8);
   for(const [x,y] of [[x1,y1],[x2,y2]]){ctx.beginPath();ctx.arc(x,y,4.5,0,2*Math.PI);ctx.fillStyle='#241e36';ctx.fill();ctx.lineWidth=1.7;ctx.strokeStyle='#d9ccff';ctx.stroke()}
  }
  ctx.restore();
