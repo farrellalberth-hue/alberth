@@ -54,7 +54,7 @@ function renderer(el) {
     const frame = gl.getUniformLocation(program, "frame");
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE);
-    return { draw: (points, n, w, h, d) => {
+    return { accelerated:true, draw: (points, n, w, h, d) => {
       gl.viewport(0, 0, el.width, el.height);
       gl.clearColor(0, 0, 0, 1);
       gl.clear(gl.COLOR_BUFFER_BIT);
@@ -365,13 +365,14 @@ function startSpace(parent, state, packet, onTick, onDrag) {
   const bloom = document.createElement("canvas"), soft = bloom.getContext("2d");
   let ridges = new Int16Array();
   const ctrl = new AbortController();
-  if(!navigator.connection?.saveData&&innerWidth>=720)void fetch(new URL("gyri.bin", import.meta.url), { signal: ctrl.signal }).then((r) => r.ok ? r.arrayBuffer() : new ArrayBuffer(0)).then((b) => {
+  if(!navigator.connection?.saveData&&innerWidth>=1024&&navigator.hardwareConcurrency>=6)void fetch(new URL("gyri.bin", import.meta.url), { signal: ctrl.signal }).then((r) => r.ok ? r.arrayBuffer() : new ArrayBuffer(0)).then((b) => {
     ridges = new Int16Array(b);
     dirty = true;
   }).catch(() => {
   });
   // Each point has 10 bytes. Sample across the full surface on smaller devices.
-  const perPoint=matchMedia('(pointer:coarse)').matches||innerWidth<780||navigator.hardwareConcurrency<5?3:2;
+  const lite=!paint.accelerated || matchMedia('(pointer:coarse)').matches || innerWidth<780 || navigator.hardwareConcurrency<5;
+  const perPoint=lite?6:3;
   if(perPoint>1){
     const n=Math.floor(packet.byteLength/(10*perPoint)),a=new Uint8Array(packet),small=new Uint8Array(n*10);
     for(let i=0;i<n;i++){const k=i*perPoint*10;small.set(a.subarray(k,k+10),i*10)}
@@ -385,14 +386,15 @@ function startSpace(parent, state, packet, onTick, onDrag) {
   let stageMode = 0, oldMode = 0, last = 0, blend = 1, birth = 0, split = 0, lastBorn = state.born;
   let clock = 0, at = 0, frame = 0, lastTick = -1, demo = false, wasPaused = false, prevZoom = 0, packed = state.density;
   let zoom = state.zoom, pxTarget = 0, pyTarget = 0, hoverX = 0, hoverY = 0, prevActive = state.active;
-  let renderCost = 0, drawnAt = 0;
+  let renderCost = 0, drawnAt = 0, economy = lite;
   let lastTouch = 0, prevN = 0, hasRings = false, settling = 0, visible = true;
   const drag = new Map();
   const io = new IntersectionObserver((entries) => {
     visible = entries[0].isIntersecting;
-    if (visible) dirty = true;
+    if (visible) { dirty = true; wake(); }
+    else suspend();
   });
-  io.observe(parent.id==='universe' ? document.querySelector('#work')||parent : parent);
+  io.observe(parent);
   const coarse = matchMedia("(pointer:coarse)").matches;
   function resize() {
     w = parent.clientWidth;
@@ -402,16 +404,18 @@ function startSpace(parent, state, packet, onTick, onDrag) {
     cx = w * 0.5;
     cy = h * 0.5;
     s = min(w / 252, h / 212);
-    px = clamp(devicePixelRatio || 1, 1, coarse ? 1.08 : 1.32);
+    // Bound the combined cost of the particle surface, rings and effects on HiDPI screens.
+    px = min(devicePixelRatio || 1, coarse ? 1.15 : 1.3, sqrt((economy?450000:1060000)/(w*h)));
     for (const canvas of [points, effects, rings]) {
       canvas.width = Math.round(w * px);
       canvas.height = Math.round(h * px);
     }
     metal.setTransform(px, 0, 0, px, 0, 0);
     ctx.setTransform(px, 0, 0, px, 0, 0);
-    bloom.width = buf.width = Math.round(w / 3.2);
-    bloom.height = buf.height = Math.round(h / 3.2);
+    bloom.width = buf.width = Math.round(w / (economy?5:3.2));
+    bloom.height = buf.height = Math.round(h / (economy?5:3.2));
     dirty = true;
+    wake();
   }
   const ro = new ResizeObserver(resize);
   ro.observe(parent);
@@ -479,14 +483,17 @@ function startSpace(parent, state, packet, onTick, onDrag) {
   };
   stage.addEventListener("wheel", wheel, { passive: false });
   function tick(stamp) {
-    frame = requestAnimationFrame(tick);
-    if (!w || !h || document.hidden || (!visible && !(state.focus && parent.id==='universe')) || state.hidden) {
+    frame = 0;
+    if (!w || !h || document.hidden || !visible || state.hidden) {
       last = 0;
       return;
     }
+    wake();
     if(drawnAt){
       renderCost=renderCost*.84+.16*Math.min(80,Math.max(0,performance.now()-drawnAt-16));drawnAt=0;
     }
+    // Avoid repeated quality changes. Step down once if frames consistently run late.
+    if(!economy && renderCost>38){economy=true;resize()}
     const elapsed = last ? (stamp - last) / 1e3 : 0;
     if (last && elapsed < 0.94 / (coarse||renderCost>26 ? 30 : 60)) return;
     const dt = min(0.26, elapsed);
@@ -518,7 +525,7 @@ function startSpace(parent, state, packet, onTick, onDrag) {
     const paused = state.tour === 2;
     if (state.motion && !paused || state.tour === 1) clock += dt;
     if (state.tour === 1) {
-      at = min(duration, at + (elapsed > 1.25 ? 0.15 : min(elapsed,.32)) * state.rate);
+      at = min(duration, at + elapsed * state.rate);
       dirty = true;
     }
     if (state.reset !== prevReset) {
@@ -674,10 +681,12 @@ function startSpace(parent, state, packet, onTick, onDrag) {
     soft.drawImage(buf, 0, 0);
     ctx.globalAlpha = 0.76;
     ctx.drawImage(bloom, 0, 0, w, h);
-    soft.filter = "blur(6px)";
-    soft.drawImage(buf, 0, 0);
-    ctx.globalAlpha = 0.85;
-    ctx.drawImage(bloom, 0, 0, w, h);
+    if(!economy){
+      soft.filter = "blur(6px)";
+      soft.drawImage(buf, 0, 0);
+      ctx.globalAlpha = 0.85;
+      ctx.drawImage(bloom, 0, 0, w, h);
+    }
     ctx.globalAlpha = 1;
     if (demo && arc > 0.03) {
       ctx.save();
@@ -701,7 +710,7 @@ function startSpace(parent, state, packet, onTick, onDrag) {
       const rays = demo ? floor(arc * 295) : 0;
       ctx.globalAlpha = opening;
       ctx.lineWidth = 0.72;
-      for (let m = 0; m < 156 + rays; m++) {
+      for (let m = 0; m < 156 + rays; m += economy ? 4 : 2) {
         const l = (m * 293 + 337) % N, other = (m * 887 + 652) % N;
         if (lum[l] < 0.16 && m < 156) continue;
         const j = l * 6, k = other * 6;
@@ -780,7 +789,7 @@ function startSpace(parent, state, packet, onTick, onDrag) {
     if (baseCortex > 0.22 && arc < 0.44 && opening > 0.1) {
       ctx.save();
       const groups = [new Path2D(), new Path2D(), new Path2D()];
-      for (let k = 0; k < ridges.length; k += coarse && state.motion ? 12 : 6) {
+      for (let k = 0; k < ridges.length; k += state.tour===2 ? 6 : economy ? 36 : 18) {
         const x = ridges[k] / 300, y = ridges[k + 1] / 300, z = ridges[k + 2] / 300;
         const Z = zx * x + zy * y + zz * z;
         if (Z < 7) continue;
@@ -799,7 +808,7 @@ function startSpace(parent, state, packet, onTick, onDrag) {
       ctx.restore();
     }
     ctx.globalAlpha = opening;
-    for (let i = 0; i < N; i += 107) {
+    for (let i = 0; i < N; i += economy ? 197 : 107) {
       if (lum[i] < 0.115) continue;
       const j = i * 6, x = drawData[j], y = drawData[j + 1], r = seed[i], pulse = 0.62 + 0.37 * sin(tw * (1 + r) + i);
       const weight = clamp(lum[i] * 1.8) * pulse;
@@ -846,8 +855,18 @@ function startSpace(parent, state, packet, onTick, onDrag) {
     }
     if (!state.focus && arc < 0.85 && ring < 0.2) orbit(ctx, cx, center, s, tw, yaw, pitch, (1 - arc / 0.85) * opening, mode);
   }
-  frame = requestAnimationFrame(tick);
+  function wake() {
+    if (!frame && !document.hidden && !state.hidden) frame=requestAnimationFrame(tick);
+  }
+  function suspend() {
+    cancelAnimationFrame(frame);
+    frame=last=drawnAt=0;
+  }
+  const onVisibility=()=>document.hidden?suspend():wake();
+  document.addEventListener('visibilitychange',onVisibility);
+  wake();
   return {
+    suspend,
     refresh() {
       dirty = true;
       resize();
@@ -866,6 +885,7 @@ function startSpace(parent, state, packet, onTick, onDrag) {
       dirty = true;
     },
     dispose() {
+      document.removeEventListener("visibilitychange",onVisibility);
       io.disconnect();
       ctrl.abort();
       cancelAnimationFrame(frame);

@@ -53,7 +53,7 @@ test('search and category filters compose, clear, and preserve case study naviga
     document: { getElementById() {} }, queue() {}, addEventListener() {},
     $: (sel, el) => sel === '.card-link' ? el.link : controls[sel],
     $$: sel => sel === '[data-filter]' ? filters : cards };
-  vm.runInNewContext(script.slice(script.indexOf('const filters='), script.indexOf("for(const el of $$('.artboard,.case-art'))")), context);
+  vm.runInNewContext(script.slice(script.indexOf('const filters='), script.indexOf("const firstModel=")), context);
   const search = controls['#project-search'];
   search.value = 'ViEl';
   search.input();
@@ -71,4 +71,21 @@ test('search and category filters compose, clear, and preserve case study naviga
   assert.equal(controls['#result-count'].textContent, '2 projects');
   assert.equal(location.search, '');
   assert.ok(cards.every(c => !c.hidden && !new URL(c.link.href).search));
+});
+
+test('default entry skips the particle engine and uses a compact still', () => {
+  const boot = read('scene/intro.js');
+  assert.doesNotMatch(home, /(?:src|href)="[^"]*(?:cortex\.bin|space\.js|experience\.js|move\.js)"/);
+  assert.match(home, /src="\.\/scene\/art\/silver\.webp" fetchpriority="high"/);
+  assert.match(boot, /import\('\.\/experience\.js'\)/);
+  assert.match(boot, /launch\.addEventListener\('click'/);
+  assert.ok(readFileSync(new URL('../scene/art/silver.webp', import.meta.url)).length < 200 * 1024);
+  assert.doesNotMatch(home, /class="(?:satellites|rail)"|id="cosmos"/);
+});
+
+test('the compact project index preserves every gallery link', () => {
+  const index = home.match(/<details class="directory">([\s\S]+?)<\/details>/)[1];
+  const destinations = [...index.matchAll(/href="projects\/([^/"]+)\/"/g)].map(m => m[1]);
+  const ids = [...gallery.matchAll(/<article id="([^"]+)" data-kind=/g)].map(m => m[1]);
+  assert.deepEqual(destinations.sort(), ids.sort());
 });

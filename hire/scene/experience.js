@@ -4,82 +4,25 @@ const $ = (s,p=document)=>p.querySelector(s);
 const $$ = (s,p=document)=>[...p.querySelectorAll(s)];
 const reduced = matchMedia('(prefers-reduced-motion:reduce)');
 const icon = name=>'<svg aria-hidden="true"><use href="#'+name+'"/></svg>';
-// Seeded stardust with a wide, blue emission nebula behind the sculpture.
-function cosmos(){
- const sky=$('#cosmos'),c=sky.getContext('2d');
- const w=sky.clientWidth||1100,h=sky.clientHeight||740,d=Math.min(devicePixelRatio,innerWidth<=800?1.1:1.4);
- sky.width=Math.round(w*d);sky.height=Math.round(h*d);c.scale(d,d);
- const small=w<=720&&h>=620;
- let z=71923;
- const rng=()=>((z=(Math.imul(z,1664525)+1013904223)>>>0)/4294967296);
- const noise=Float32Array.from({length:65536},rng);
- function n(x,y){
-  const a=Math.floor(x),b=Math.floor(y),u=x-a,v=y-b,fx=u*u*(3-2*u),fy=v*v*(3-2*v),i=(a+256*b)&65535;
-  return ((1-fx)*noise[i]+fx*noise[(i+1)&65535])*(1-fy)+((1-fx)*noise[(i+256)&65535]+fx*noise[(i+257)&65535])*fy;
- }
- function fb(x,y){
-  let f=0,a=.55;
-  for(let i=0;i<5;i++){f+=a*n(x,y);const old=x;x=1.72*x+1.32*y+13;y=1.72*y-1.32*old+9;a*=.52}
-  return f;
- }
- const {exp,sin,max,min,pow}=Math;
- const field=document.createElement('canvas');field.width=min(385,Math.round(w*.38));field.height=Math.round(field.width*h/w);
- const g=field.getContext('2d'),im=g.createImageData(field.width,field.height);
- const centerX=small?.5:.715,centerY=small?.70:.475,scale=small?.58:.42;
- for(let j=0,k=0;j<field.height;j++)for(let i=0;i<field.width;i++){
-  const x=(i/field.width-centerX)/scale,y=(j/field.height-centerY)/(small?.31:.55);
-  const u=x*2.5+14,v=y*2.28+21;
-  const warp=fb(u,v),cloud=fb(u+warp*1.92+9,v+1.63*warp),tendrils=fb(u*2.6+cloud*3,v*2.6+warp*2.2);
-  const band=y+.54*x-.14*sin(5*x+.5)+.46*(warp-.55);
-  const mag=(.04+.8*exp(-9*band*band))*exp(-1.26*x*x-1.8*y*y);
-  const power=min(1,mag*pow(max(.035,cloud*1.45+tendrils*.67-.62),3.5)*1.75+exp(-4*x*x-5*y*y)*(.03+.28*cloud));
-  im.data[k++]=power*25;im.data[k++]=power*89;im.data[k++]=power*213;im.data[k++]=255;
- }
- g.putImageData(im,0,0);c.globalCompositeOperation='screen';c.drawImage(field,0,0,w,h);
- for(let i=0;i<w*h/460;i++){
-  const x=rng()*w,y=rng()*h,xu=(x/w-centerX)/scale,yu=(y/h-centerY)/(small?.31:.55);
-  const strength=.105+.88*exp(-xu*xu*1.5-yu*yu*1.17);
-  const r=.23+pow(rng(),6)*.88;
-  const b=rng();
-  c.globalAlpha=(.25+rng()*.75)*strength;
-  if(b>.97){
-   const s=r*(b>.996?16:8);
-   const fill=c.createRadialGradient(x,y,0,x,y,s);
-   fill.addColorStop(0,'#ffffff');fill.addColorStop(.13,'#bce1ffed');fill.addColorStop(.27,'#4298ff8b');fill.addColorStop(1,'#1265ff00');
-   c.fillStyle=fill;c.fillRect(x-s,y-s,s*2,s*2);
-   if(b>.996){c.fillStyle='#badfff99';c.fillRect(x-.38,y-s,.76,s*2);c.fillRect(x-s,y-.36,s*2,.72)}
-  }
-  c.fillStyle=rng()<.3?'#71b2ff':'#e2f1ff';c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill();
- }
- c.globalAlpha=1;
-}
-let resizeTimer,skySize='';
-if(!document.body.classList.contains('home'))cosmos();else 
-new ResizeObserver(([entry])=>{
- const next=[Math.round(entry.contentRect.width),Math.round(entry.contentRect.height/30)].join('/');
- if(next===skySize)return;
- skySize=next;clearTimeout(resizeTimer);resizeTimer=setTimeout(cosmos,90)
-}).observe($('#work'));
-
 const names=['Cortex','Andromeda','Genome','Oracle','Singularity'];
 const universe=$('#universe'),viewer=$('#theater');
 const state={mode:0,spin:false,motion:!reduced.matches,explode:false,zoom:1,reset:0,born:0,tour:0,rate:1,focus:false,keys:[],active:0};
-let api,mode=0,filmTime=0,prior,automatic=false;
-let intro=document.documentElement.classList.contains('opening'),playingIntro=false;
-function clearIntro(){intro=false;playingIntro=false;document.documentElement.classList.remove('opening');}
+let api,mode=0,filmTime=0,prior;
+let playingIntro=false;
+function clearIntro(){playingIntro=false;document.documentElement.classList.remove('opening');}
 const launch=$('.launch');
 const controls=$('.scene-control'),shapeName=$('#shape-name');
 for(const step of $$('[data-scene-step]')){
- step.onclick=()=>setMode(mode+Number(step.dataset.sceneStep));
+ step.onclick=()=>seek(chapters[(mode+Number(step.dataset.sceneStep)+names.length)%names.length],false);
 }
-if(launch)launch.onclick=()=>{playingIntro=false;theater(true)};
+
 const withIcons=(btn,on,label,offLabel)=>{
  const name=on?label:offLabel;
  btn.setAttribute('aria-label',name);btn.title=name;
  $('use',btn).setAttribute('href',on?'#pause':'#play');
 };
 function sync(){
- if(shapeName&&!state.focus)shapeName.textContent=names[mode];
+ if(shapeName&&shapeName.textContent!==names[mode])shapeName.textContent=names[mode];
  $(".viewer-body").dataset.scene=names[mode];
 
 
@@ -89,22 +32,16 @@ function sync(){
 }
 function setMode(i){
  mode=state.mode=(i+names.length)%names.length;
- state.tour=0;state.reset++;state.zoom=1;automatic=false;sync();
+ state.tour=0;state.reset++;state.zoom=1;sync();
 }
 function preview(t){
- filmTime=t;$('#scrub').value=t;$('#elapsed').textContent=t.toFixed(2).padStart(5,'0');
+ filmTime=t;
+ const elapsed=t.toFixed(2).padStart(5,'0');
+ if($('#elapsed').textContent===elapsed)return;
+ $('#scrub').value=t;$('#elapsed').textContent=elapsed;
 }
 function tick(t,index,end){
- if(!state.focus){
-  if(automatic){
-   // Hold the title composition, play the five chapters once, then return to Cortex.
-   const linger=Math.abs(t-chapters[index]);
-   state.rate=linger < .25 ? .82 : 1.18;
-   if(index!==mode){mode=index;sync()}
-   if(end){automatic=false;state.tour=0;mode=state.mode=0;sync()}
-  }
-  return;
- }
+ if(!state.focus)return;
  preview(t);
  if(mode!==index||end){mode=index;if(end){state.tour=2;if(playingIntro&&viewer.open)requestAnimationFrame(()=>{if(playingIntro&&viewer.open)viewer.close()})}sync()}
 }
@@ -117,24 +54,21 @@ function changeMotion(){
   if(filmTime>=duration-.01)seek(0,true);
   else{state.tour=state.tour===1?2:1;sync()}
  }else{
-  if(automatic)state.tour=state.motion?2:1;
   state.motion=!state.motion;sync();
  }
 }
 function theater(play=false,scene=mode){
  if(!viewer.open){
-  prior={mode:mode,motion:state.motion};automatic=false;viewer.showModal();
+  prior={mode:mode,motion:state.motion};viewer.showModal();
   $('#screen').append(universe);state.focus=true;state.motion=true;miniState.hidden=true;
-  const screen=$('#filmStars');
-  if(screen.width!==$('#cosmos').width){screen.width=$('#cosmos').width;screen.height=$('#cosmos').height}
-  screen.getContext('2d').drawImage($('#cosmos'),0,0,screen.width,screen.height);
+
  }
  seek(play?0:chapters[scene],play);
  api?.refresh();
 }
 function closeTheater(){
- clearIntro();$('#berth').append(universe);state.focus=false;miniState.hidden=false;state.motion=prior.motion;
- setMode(prior.mode);api?.refresh();requestAnimationFrame(()=>api?.refresh());
+ api?.suspend();clearIntro();$('#berth').append(universe);state.focus=false;miniState.hidden=false;mini?.refresh();state.motion=prior.motion;
+ setMode(prior.mode);
 }
 viewer.onclose=closeTheater;
 $('.close-view').onclick=()=>viewer.close();
@@ -171,25 +105,28 @@ viewer.addEventListener('keydown',e=>{
 reduced.addEventListener('change',()=>{
  if(reduced.matches){state.motion=false;if(state.focus)state.tour=2;else setMode(mode);sync()}
 });
+export async function openIntro(automatic){
+ if(!api)await init();
+ if(automatic&&(scrollY>50||location.hash))return;
+ playingIntro=automatic;
+ theater(true);
+}
 async function init(){
  try{
-  const result=await fetch(new URL('cortex.bin',import.meta.url),{priority:'high'});
+  const result=await fetch(new URL('cortex.bin',import.meta.url));
   if(!result.ok)throw Error('Missing sculpture');
   const data=await result.arrayBuffer();
   if(data.byteLength!==462750)throw Error('Incomplete sculpture');
-  if(automatic&&!state.focus){state.rate=1;state.tour=state.motion?1:2}
-  api=startSpace(universe,state,data,tick,()=>{if(state.focus&&state.tour===1)changeMotion();else if(!state.focus&&automatic)setMode(mode)});
+  api=startSpace(universe,state,data,tick,()=>{if(state.focus&&state.tour===1)changeMotion();});
   universe.classList.add('ready');
   if(controls)controls.hidden=false;
   if(state.focus)api.seek(filmTime);
   if($('#mini'))watchMap(data);
-  if(intro&&!viewer.open&&scrollY<50&&!location.hash){
-    playingIntro=true;theater(true)
-  }else clearIntro();
   sync();
  }catch(e){
   if(viewer.open)viewer.close();
-  clearIntro();if(launch)launch.hidden=true;universe.classList.add('offline');
+  clearIntro();if(launch)throw e;
+  universe.classList.add('offline');
   if(controls)controls.hidden=true;
   else if($('.hint'))$('.hint').textContent='3D scene unavailable';
   $$('[data-film],#enlarge,.v-bar').forEach(b=>b.hidden=true);
@@ -312,4 +249,4 @@ for(const [id,values] of [
  };
 }
 }
-init();
+if(!launch)init();
