@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Projects — Alberth Farrell</title>
-<meta name="theme-color" content="#04060a">
+<meta name="theme-color" content="#090c0b">
 <meta name="description" content="Browse thirteen projects in web development, AI and product design. Read the process, explore a hands-on walkthrough and try each available demo.">
 <link rel="canonical" href="https://alberth-portfolio-one.vercel.app/hire/projects/">
 <meta property="og:title" content="Projects — Alberth Farrell">
@@ -15,10 +15,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../scene/af.svg" type="image/svg+xml">
 <link rel="preload" href="../scene/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../scene/instrument.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../scene/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../scene/portfolio.css">
 <script type="module" src="../scene/portfolio.js"></script>
-<noscript><style>.transport,.hint,.skyTouch,.filter,.scroll,.menu,.actors,.v-head,.v-bar,[data-film],#copy-summary,.team-switch,.story-controls,.globe button{display:none!important}.walk [hidden]{display:block!important}.globe{opacity:1}</style></noscript><script defer src="../scene/move.js"></script><style>.wedding-cover{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:70% 50%;transition:transform .75s ease}.card-link:hover .wedding-cover{transform:scale(1.035)}.wedding-feature{grid-column:1/-1}.wedding-feature .artboard{aspect-ratio:2.2}.wedding-feature .legend h3{color:#f1d7ea}@media(max-width:680px){.wedding-feature .artboard{aspect-ratio:1.5}}@media(prefers-reduced-motion:reduce){.wedding-cover{transition:none}}</style><link rel="stylesheet" href="../scene/type.css"><link rel="stylesheet" href="../scene/atelier.css"></head><body class="catalogue">
+<noscript><style>.transport,.hint,.skyTouch,.filter,.scroll,.menu,.actors,.v-head,.v-bar,[data-film],#copy-summary,.team-switch,.story-controls,.globe button{display:none!important}.walk [hidden]{display:block!important}.globe{opacity:1}</style></noscript><script defer src="../scene/move.js"></script><style>.wedding-cover{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:70% 50%;transition:transform .75s ease}.card-link:hover .wedding-cover{transform:scale(1.035)}.wedding-feature{grid-column:1/-1}.wedding-feature .artboard{aspect-ratio:2.2}.wedding-feature .legend h3{color:#f1d7ea}@media(max-width:680px){.wedding-feature .artboard{aspect-ratio:1.5}}@media(prefers-reduced-motion:reduce){.wedding-cover{transition:none}}</style><link rel="stylesheet" href="../scene/atelier.css"></head><body class="catalogue">
 <a href="#main" class="skip">Skip to content</a>
 <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
  <symbol id="ne" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
@@ -47,7 +47,18 @@
  <button class="menu icon-button" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><i></i><i></i></button></div>
  </div></header><main id="main"><section class="wrap index" id="projects" aria-labelledby="index-title"><div class="index-head">
  <h1 id="index-title">Project <em>gallery.</em></h1>
- <div class="filter" role="group" aria-label="Filter projects"><button data-filter="all" aria-pressed="true">All <span>13</span></button><button data-filter="web" aria-pressed="false">Web apps <span>12</span></button><button data-filter="finance" aria-pressed="false">Finance <span>5</span></button><button data-filter="ai" aria-pressed="false">AI<em> &amp; automation</em> <span>5</span></button><button data-filter="design" aria-pressed="false">UI/UX <span>7</span></button></div></div><div id="result-count" class="sr" role="status"></div>
+ <div class="filter" role="group" aria-label="Filter projects"><button data-filter="all" aria-pressed="true">All <span>13</span></button><button data-filter="web" aria-pressed="false">Web apps <span>12</span></button><button data-filter="finance" aria-pressed="false">Finance <span>5</span></button><button data-filter="ai" aria-pressed="false">AI<em> &amp; automation</em> <span>5</span></button><button data-filter="design" aria-pressed="false">UI/UX <span>7</span></button></div></div>
+ <div class="finder" hidden>
+  <label class="search-box">
+   <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.7"/><path d="m15 15 6 6"/></svg>
+   <input type="search" id="project-search" autocomplete="off" aria-label="Search projects" placeholder="Search projects">
+  </label>
+  <span id="result-count" role="status"></span>
+ </div>
+ <div id="no-matches" hidden>
+  <p>No projects match your search.</p>
+  <button type="button" class="button secondary">Clear search and filters</button>
+ </div>
  <div class="work-grid"><article id="viel" data-kind="ai web design" class="work-card reveal" style="--tint:#97caff">
  <a href="../projects/viel/" class="card-link" aria-label="View VIEL project">
  <div class="artboard"><span class="plate f2 q2" aria-hidden="true"></span><span data-object="viel" aria-hidden="true"></span><span class="shine"></span><span class="view"><svg aria-hidden="true"><use href="#ne"/></svg></span></div>

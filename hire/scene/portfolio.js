@@ -84,7 +84,7 @@ if(home){
  const satellites=$$('[data-sat]');
  const lite=matchMedia('(pointer:coarse)').matches||navigator.connection?.saveData||innerWidth<780;
  if(lite||reduced.matches)$('.satellites').hidden=true;
- let duration=1680,start=0,complete=false;
+ let duration=1120,start=0,complete=false;
  function flight(t){
    if(!start)start=t;
    if(complete||reduced.matches||scrollY>120||$('#theater').open){
@@ -115,24 +115,42 @@ if(home){
 }
 const filters=$$('[data-filter]');
 if(filters.length){
+ const search=$('#project-search'),empty=$('#no-matches');
+ const items=$$('.work-card').map(project=>({
+   project,
+   keywords:[project.id,project.dataset.kind,project.textContent].join(' ').toLowerCase().replace(/\s+/g,' ')
+ }));
+ if(search){
+  $('.finder').hidden=false;
+  search.addEventListener('input',()=>show(filters.find(b=>b.getAttribute('aria-pressed')==='true')?.dataset.filter));
+  $('button',empty).onclick=()=>{
+    search.value='';
+    filters.find(b=>b.dataset.filter==='all').click();
+    search.focus({preventScroll:true});
+  };
+ }
  function show(k){
+  const terms=search?.value.toLowerCase().trim().split(/\s+/)??[];
   if(!filters.some(b=>b.dataset.filter===k))k='all';
   filters.forEach(b=>b.setAttribute('aria-pressed',b.dataset.filter===k));
   let n=0;
-  for(const project of $$('.work-card')){
-    project.hidden=k!=='all'&&!project.dataset.kind.split(' ').includes(k);
+  for(const {project,keywords} of items){
+    const inCategory=k==='all'||project.dataset.kind.split(' ').includes(k);
+    project.hidden=!inCategory||!terms.every(term=>keywords.includes(term));
     const card=$('.card-link',project);
     const u=new URL(card.href);
     if(k==='all')u.searchParams.delete('from');else u.searchParams.set('from',k);
     card.href=u.href;
     if(!project.hidden)n++;
   }
-  $('#result-count').textContent=n+' projects';
+  $('#result-count').textContent=n+(n===1?' project':' projects');
+  if(empty)empty.hidden=n!==0;
   queue();
  }
  function read(){
    const hash=location.hash.slice(1),from=new URL(location.href).searchParams.get('show');
    const el=document.getElementById(hash);
+   if(el?.classList.contains('work-card')&&search)search.value='';
    show(el?.classList.contains('work-card')&&!el.dataset.kind.split(' ').includes(from)?'all':from);
    if(el?.classList.contains('work-card'))el.scrollIntoView({behavior:'instant',block:'start'});
  }

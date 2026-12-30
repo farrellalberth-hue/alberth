@@ -68,6 +68,10 @@ let api,mode=0,filmTime=0,prior,automatic=false;
 let intro=document.documentElement.classList.contains('opening'),playingIntro=false;
 function clearIntro(){intro=false;playingIntro=false;document.documentElement.classList.remove('opening');}
 const launch=$('.launch');
+const controls=$('.scene-control'),shapeName=$('#shape-name');
+for(const step of $$('[data-scene-step]')){
+ step.onclick=()=>setMode(mode+Number(step.dataset.sceneStep));
+}
 if(launch)launch.onclick=()=>{playingIntro=false;theater(true)};
 const withIcons=(btn,on,label,offLabel)=>{
  const name=on?label:offLabel;
@@ -75,6 +79,7 @@ const withIcons=(btn,on,label,offLabel)=>{
  $('use',btn).setAttribute('href',on?'#pause':'#play');
 };
 function sync(){
+ if(shapeName&&!state.focus)shapeName.textContent=names[mode];
  $(".viewer-body").dataset.scene=names[mode];
 
 
@@ -175,17 +180,18 @@ async function init(){
   if(automatic&&!state.focus){state.rate=1;state.tour=state.motion?1:2}
   api=startSpace(universe,state,data,tick,()=>{if(state.focus&&state.tour===1)changeMotion();else if(!state.focus&&automatic)setMode(mode)});
   universe.classList.add('ready');
+  if(controls)controls.hidden=false;
   if(state.focus)api.seek(filmTime);
   if($('#mini'))watchMap(data);
   if(intro&&!viewer.open&&scrollY<50&&!location.hash){
-    try{sessionStorage.setItem('af.intro.17','yes')}catch{}
     playingIntro=true;theater(true)
   }else clearIntro();
   sync();
  }catch(e){
   if(viewer.open)viewer.close();
   clearIntro();if(launch)launch.hidden=true;universe.classList.add('offline');
-  $('.hint').textContent='3D scene unavailable';
+  if(controls)controls.hidden=true;
+  else if($('.hint'))$('.hint').textContent='3D scene unavailable';
   $$('[data-film],#enlarge,.v-bar').forEach(b=>b.hidden=true);
   $('#mini')?.classList.add('offline');
   console.warn(e);

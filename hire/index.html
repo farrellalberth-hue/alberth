@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Alberth Farrell — Creative Developer &amp; AI Builder</title>
-<meta name="theme-color" content="#04060a">
+<meta name="theme-color" content="#090c0b">
 <meta name="description" content="Explore interactive web products and a 3D AI workspace by Alberth Farrell Hartimin, based in Medan, Indonesia.">
 <link rel="canonical" href="https://alberth-portfolio-one.vercel.app/hire/">
 <meta property="og:title" content="Alberth Farrell — Creative Developer &amp; AI Builder">
@@ -15,10 +15,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="./scene/af.svg" type="image/svg+xml">
 <link rel="preload" href="./scene/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="./scene/instrument.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./scene/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="./scene/portfolio.css">
 <script type="module" src="./scene/portfolio.js"></script>
-<link rel="preload" href="./scene/cortex.bin" as="fetch" crossorigin><script type="module" src="./scene/experience.js"></script><noscript><style>.transport,.hint,.skyTouch,.filter,.scroll,.menu,.actors,.v-head,.v-bar,[data-film],#copy-summary,.team-switch,.story-controls,.globe button{display:none!important}.walk [hidden]{display:block!important}.globe{opacity:1}</style></noscript><script defer src="./scene/move.js"></script><style>.wedding-cover{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:70% 50%;transition:transform .75s ease}.card-link:hover .wedding-cover{transform:scale(1.035)}.wedding-feature{grid-column:1/-1}.wedding-feature .artboard{aspect-ratio:2.2}.wedding-feature .legend h3{color:#f1d7ea}@media(max-width:680px){.wedding-feature .artboard{aspect-ratio:1.5}}@media(prefers-reduced-motion:reduce){.wedding-cover{transition:none}}</style><link rel="stylesheet" href="scene/type.css"><link rel="stylesheet" href="scene/atelier.css"><script>try{const v=new URLSearchParams(location.search).get('intro');if(!location.hash&&(v==='1'||v!=='0'&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&!navigator.connection?.saveData&&!sessionStorage.getItem('af.intro.17')))document.documentElement.classList.add('opening')}catch{}</script></head><body class="home">
+<link rel="preload" href="./scene/cortex.bin" as="fetch" crossorigin><script type="module" src="./scene/experience.js"></script><noscript><style>.transport,.hint,.skyTouch,.filter,.scroll,.menu,.actors,.v-head,.v-bar,[data-film],#copy-summary,.team-switch,.story-controls,.globe button{display:none!important}.walk [hidden]{display:block!important}.globe{opacity:1}</style></noscript><script defer src="./scene/move.js"></script><style>.wedding-cover{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:70% 50%;transition:transform .75s ease}.card-link:hover .wedding-cover{transform:scale(1.035)}.wedding-feature{grid-column:1/-1}.wedding-feature .artboard{aspect-ratio:2.2}.wedding-feature .legend h3{color:#f1d7ea}@media(max-width:680px){.wedding-feature .artboard{aspect-ratio:1.5}}@media(prefers-reduced-motion:reduce){.wedding-cover{transition:none}}</style><link rel="stylesheet" href="scene/atelier.css"><script>if(!location.hash && new URLSearchParams(location.search).get('intro')==='1')document.documentElement.classList.add('opening')</script></head><body class="home">
 <a href="#main" class="skip">Skip to content</a>
 <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
  <symbol id="ne" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
@@ -50,7 +50,7 @@
  <div class="wrap cover">
   <div class="intro">
    <div class="avail"><i></i>Available for work</div>
-   <h1 id="hero-title">Alberth<br><span><em>Farrell.</em></span></h1>
+   <h1 id="hero-title">Alberth<br>Farrell<span class="stop">.</span></h1>
    <p class="tagline">Creative Developer <b>&amp;</b> AI Builder</p>
    <div class="cta">
     <a href="projects/" class="button primary">Explore projects <svg><use href="#ne"/></svg></a>
@@ -63,7 +63,12 @@
       <div class="skyTouch" tabindex="0" role="group" aria-label="VIEL 3D sculpture. Drag or use arrow keys to rotate. Use space to pause, R to reset."></div>
     </div>
   </div>
-  <div class="hint"><svg><use href="#rotate"/></svg> Drag to rotate</div>
+  <div class="scene-control" role="group" aria-label="3D sculpture" hidden>
+   <button type="button" data-scene-step="-1" aria-label="Previous 3D form"><svg aria-hidden="true"><use href="#right"/></svg></button>
+   <span id="shape-name" aria-live="polite" aria-atomic="true">Cortex</span>
+   <button type="button" data-scene-step="1" aria-label="Next 3D form"><svg aria-hidden="true"><use href="#right"/></svg></button>
+   <span class="hint"><svg aria-hidden="true"><use href="#rotate"/></svg>Drag to rotate</span>
+  </div>
   <div class="foot">
    <div class="socials">
     <a href="https://www.linkedin.com/in/alberth-farrell-02aa16364/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg><use href="#linkedin"/></svg></a>
