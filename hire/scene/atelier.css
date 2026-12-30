@@ -34,6 +34,23 @@ body .button.primary:hover svg{transform:translate(2px,-2px)}
 #topbar .logo{display:inline-flex;align-items:center;position:relative;text-decoration:none;width:62px;height:52px}
 #topbar .logo img{display:none}
 #topbar .logo:before{content:"AF";font:400 40px/.94 var(--display);color:#fff;letter-spacing:-.15em;padding-right:9px}
+#topbar .identity{display:flex;align-items:center;gap:9px}
+.edition-link,.edition-footer{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap;color:#eee;font:620 12px/1.2 var(--space);letter-spacing:.09em}
+.edition-link{position:relative;gap:8px;padding-inline:17px 4px}
+.edition-link:before{content:"";position:absolute;left:0;height:22px;width:1px;background:#ffffff4a}
+.edition-link:after{content:"";width:6px;height:6px;border-radius:50%;background:#ff4052}
+.edition-link:is(:hover,:focus-visible),.edition-footer:is(:hover,:focus-visible){color:#fff;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:850px){
+ #topbar .identity{gap:5px}
+ #topbar .identity .logo{width:48px}
+ .edition-link{padding-left:12px}
+ .signature .edition-footer{order:1;grid-column:1/-1;justify-self:start}
+}
+@media(max-width:370px){
+ #topbar .actions{gap:8px}
+ #topbar .talk{padding-inline:12px}
+ #topbar .talk svg{display:none}
+}
 #nav a{font-size:clamp(13px,1vw,16px);color:#a9a9a9}
 #nav a:is([aria-current],:hover,:focus-visible){color:#fff}
 #nav a svg{display:none}
