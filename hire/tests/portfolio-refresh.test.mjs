@@ -23,13 +23,13 @@ test('the homepage opens directly, with optional intro and accessible 3D control
   assert.match(home, /href="resume\/"[^>]*>Résumé/);
 });
 
-test('every filter count matches its cards and all 13 project pages use the shared design', () => {
+test('every filter count matches its cards and all 14 projects use the expected links and styles', () => {
   const cards = [...gallery.matchAll(/<article id="([^"]+)" data-kind="([^"]+)"[^>]*>\s*<a href="([^"]+)"/g)];
-  assert.equal(cards.length, 13);
+  assert.equal(cards.length, 14);
   assert.equal(new Set(cards.map(c => c[1])).size, cards.length);
   for (const [, id, , url] of cards) {
-    assert.equal(url, '../projects/' + id + '/');
-    assert.match(read('projects/' + id + '/index.html'), /scene\/atelier\.css/);
+    assert.equal(url, id === 'wealth' ? '../orbit/#overview' : '../projects/' + id + '/');
+    assert.match(read('projects/' + id + '/index.html'), id === 'alberth-terminal-v6' ? /scene\/type\.css/ : /scene\/atelier\.css/);
   }
   const filters = [...gallery.matchAll(/data-filter="([^"]+)"[^>]*>.*?<span>(\d+)<\/span>/g)];
   assert.equal(filters.length, 5);
@@ -86,6 +86,8 @@ test('default entry skips the particle engine and uses a compact still', () => {
 test('the compact project index preserves every gallery link', () => {
   const index = home.match(/<details class="directory">([\s\S]+?)<\/details>/)[1];
   const destinations = [...index.matchAll(/href="projects\/([^/"]+)\/"/g)].map(m => m[1]);
+  assert.match(index, /href="orbit\/#overview"/);
+  destinations.push("wealth");
   const ids = [...gallery.matchAll(/<article id="([^"]+)" data-kind=/g)].map(m => m[1]);
   assert.deepEqual(destinations.sort(), ids.sort());
 });
