@@ -141,7 +141,7 @@ async function start(q,id){
  let loss=(book.assets-book.cash)*shock/100;
  step('KATAKURI · Stress',amount(book.assets-book.cash)+' × '+shock+'% = '+amount(loss));
  r.answer='Net worth · '+amount(book.net)+'\nAssets '+amount(book.assets)+' less debts '+amount(book.debt)+'\nCash and accounts '+amount(book.cash)+'\nDebt to assets '+(book.assets?pct(book.debt/book.assets):'undefined')+'\n\nIf non-cash assets lose '+shock+'%, net worth becomes '+amount(book.net-loss)+'. Cash, debts and exchange rates are held constant. Uses your last saved prices.';
- r.sources=[{name:'Open your Wealth register',url:new URL('../wealth-lab/',location.href).href}]
+ r.sources=[{name:'Open your local balance register',url:new URL('../wealth-lab/register.html',location.href).href}]
  }else if(id==='health'){
  const [data,state]=await Promise.all([daily(),api('status')]);let ok=false;
  try{localStorage.setItem('viel-test',r.id);ok=localStorage.getItem('viel-test')===r.id;localStorage.removeItem('viel-test')}catch{}
