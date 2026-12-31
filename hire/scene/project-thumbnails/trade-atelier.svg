@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-label="TRADE ATELIER project artwork">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#09231f"/><stop offset="1" stop-color="#070a13"/></linearGradient>
+ <radialGradient id="halo"><stop stop-color="#54e0c0" stop-opacity=".42"/><stop offset="1" stop-color="#54e0c0" stop-opacity="0"/></radialGradient>
+ <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity=".025"/></linearGradient>
+ <linearGradient id="sphere" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e5fcff"/><stop offset=".28" stop-color="#54e0c0"/><stop offset=".72" stop-color="#b9f07a"/><stop offset="1" stop-color="#182444"/></linearGradient>
+ <linearGradient id="crystal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7f4ff"/><stop offset=".35" stop-color="#54e0c0"/><stop offset=".7" stop-color="#b9f07a"/><stop offset="1" stop-color="#22204b"/></linearGradient>
+ <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#d8e3ff"/></linearGradient>
+ <linearGradient id="mint" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d5fff3"/><stop offset="1" stop-color="#54e0c0"/></linearGradient>
+ <linearGradient id="mic" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#effff9"/><stop offset=".4" stop-color="#54e0c0"/><stop offset="1" stop-color="#145a50"/></linearGradient>
+ <linearGradient id="capsule" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#efffff"/><stop offset=".48" stop-color="#8ce9df"/><stop offset=".5" stop-color="#6ec5f4"/><stop offset="1" stop-color="#dffaff"/></linearGradient>
+ <filter id="glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="13" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="blur"><feGaussianBlur stdDeviation="34"/></filter>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="22" stdDeviation="22" flood-color="#000" flood-opacity=".55"/></filter>
+ <pattern id="grid" width="46" height="46" patternUnits="userSpaceOnUse"><path d="M46 0H0V46" fill="none" stroke="#fff" stroke-opacity=".045" stroke-width="1"/></pattern>
+</defs>
+<rect width="1200" height="800" fill="url(#bg)"/>
+<rect width="1200" height="800" fill="url(#grid)"/>
+<ellipse cx="825" cy="390" rx="440" ry="390" fill="url(#halo)"/>
+<circle cx="170" cy="120" r="220" fill="#54e0c0" opacity=".07" filter="url(#blur)"/>
+<g opacity=".34" fill="none" stroke="#b9f07a" stroke-width="1.5"><path d="M0 660Q270 510 470 710T1200 625"/><path d="M0 700Q260 550 470 750T1200 665"/></g>
+<g filter="url(#shadow)">
+ <rect x="76" y="70" width="1048" height="660" rx="32" fill="#080d19" fill-opacity=".72" stroke="#ffffff" stroke-opacity=".25" stroke-width="2"/>
+ <rect x="78" y="72" width="1044" height="658" rx="30" fill="url(#glass)"/>
+ <path d="M108 70h984" stroke="#fff" stroke-opacity=".18"/>
+ <circle cx="118" cy="105" r="6" fill="#ff6c79"/><circle cx="140" cy="105" r="6" fill="#ffc66e"/><circle cx="162" cy="105" r="6" fill="#72e7be"/>
+ <text x="198" y="112" fill="#eaf1ff" font-family="Arial,sans-serif" font-size="17" letter-spacing="2">VOICE-TO-JOURNAL / FINTECH</text>
+ <text x="1055" y="112" text-anchor="end" fill="#54e0c0" font-family="Arial,sans-serif" font-size="15" letter-spacing="2">AF / 2026</text>
+ <path d="M105 139h990" stroke="#fff" stroke-opacity=".12"/>
+ <rect x="106" y="164" width="205" height="520" rx="18" fill="#0a1222" stroke="#fff" stroke-opacity=".09"/>
+ <rect x="130" y="190" width="120" height="12" rx="6" fill="#54e0c0" opacity=".88"/>
+ <rect x="130" y="228" width="148" height="8" rx="4" fill="#d9e4f5" opacity=".45"/>
+ <rect x="130" y="258" width="126" height="8" rx="4" fill="#d9e4f5" opacity=".25"/>
+ <rect x="130" y="288" width="142" height="8" rx="4" fill="#d9e4f5" opacity=".25"/>
+ <rect x="130" y="318" width="118" height="8" rx="4" fill="#d9e4f5" opacity=".25"/>
+ <rect x="130" y="370" width="148" height="86" rx="13" fill="#54e0c0" opacity=".11" stroke="#54e0c0" stroke-opacity=".36"/>
+ <text x="148" y="400" fill="#dce7fa" font-size="12" letter-spacing="1.5">OVERVIEW</text>
+ <text x="148" y="433" fill="#fff" font-size="20" font-weight="700">CAPTURED BY VOICE</text>
+ <rect x="130" y="480" width="145" height="8" rx="4" fill="#d9e4f5" opacity=".25"/>
+ <rect x="130" y="510" width="118" height="8" rx="4" fill="#d9e4f5" opacity=".25"/>
+ <rect x="130" y="540" width="138" height="8" rx="4" fill="#d9e4f5" opacity=".25"/>
+ <rect x="130" y="595" width="148" height="58" rx="12" fill="#fff" fill-opacity=".045"/>
+ <circle cx="153" cy="624" r="9" fill="#54e0c0"/><rect x="174" y="619" width="78" height="8" rx="4" fill="#e6efff" opacity=".5"/>
+ <rect x="338" y="164" width="748" height="128" rx="18" fill="#101a2b" stroke="#fff" stroke-opacity=".12"/>
+ <text x="370" y="204" fill="#9aaac4" font-size="14" letter-spacing="2">JOURNAL ENTRY</text>
+ <text x="370" y="257" fill="#f8fbff" font-size="40" font-weight="700">CAPTURED BY VOICE</text>
+ <rect x="858" y="191" width="188" height="68" rx="16" fill="#54e0c0" fill-opacity=".14" stroke="#54e0c0" stroke-opacity=".4"/>
+ <circle cx="886" cy="225" r="8" fill="#54e0c0"/><text x="907" y="231" fill="#f6f8ff" font-size="15" letter-spacing="1">LIVE SYSTEM</text>
+ <rect x="338" y="316" width="748" height="368" rx="18" fill="#0c1423" stroke="#fff" stroke-opacity=".12"/>
+ <path d="M370 362h670" stroke="#fff" stroke-opacity=".09"/>
+ <g fill="#9fb0c9" font-family="Arial,sans-serif" font-size="12"><text x="370" y="350">SYSTEM OVERVIEW</text><text x="1035" y="350" text-anchor="end">REAL-TIME / INTERACTIVE</text></g>
+ <g stroke="#fff" stroke-opacity=".075" stroke-width="1"><path d="M370 420h670M370 485h670M370 550h670M370 615h670"/><path d="M460 382v270M560 382v270M660 382v270M760 382v270M860 382v270M960 382v270"/></g>
+</g>
+<g><g transform="translate(830 400)"><circle r="145" fill="url(#mint)" opacity=".28" filter="url(#blur)"/><rect x="-68" y="-170" width="136" height="280" rx="68" fill="url(#mic)" stroke="#d7fff4" stroke-width="3"/><rect x="-34" y="-124" width="68" height="145" rx="34" fill="#0e564b"/><path d="M-112 -10a112 112 0 0 0 224 0M0 103v88M-62 191H62" fill="none" stroke="#b9ffe9" stroke-width="8" stroke-linecap="round"/><g fill="#73edcb" filter="url(#glow)"><rect x="-320" y="-25" width="14" height="50" rx="7"/><rect x="-280" y="-55" width="14" height="110" rx="7"/><rect x="-240" y="-86" width="14" height="172" rx="7"/><rect x="-200" y="-45" width="14" height="90" rx="7"/><rect x="190" y="-38" width="14" height="76" rx="7"/><rect x="230" y="-78" width="14" height="156" rx="7"/><rect x="270" y="-52" width="14" height="104" rx="7"/><rect x="310" y="-20" width="14" height="40" rx="7"/></g></g></g>
+<rect x="78" y="72" width="1044" height="658" rx="30" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="2"/>
+<text x="108" y="770" fill="#eaf1ff" opacity=".72" font-family="Arial,sans-serif" font-size="13" letter-spacing="3">TRADE ATELIER</text>
+<text x="1090" y="770" text-anchor="end" fill="#54e0c0" font-family="Arial,sans-serif" font-size="13" letter-spacing="3">DESIGNED TO BE BUILT</text>
+</svg>
