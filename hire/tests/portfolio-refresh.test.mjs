@@ -29,7 +29,7 @@ test('every filter count matches its cards and all 14 projects use the expected 
   assert.equal(new Set(cards.map(c => c[1])).size, cards.length);
   for (const [, id, , url] of cards) {
     assert.equal(url, id === 'wealth' ? '../orbit/#overview' : '../projects/' + id + '/');
-    assert.match(read('projects/' + id + '/index.html'), id === 'alberth-terminal-v6' ? /scene\/type\.css/ : /scene\/atelier\.css/);
+    assert.match(read('projects/' + id + '/index.html'), /scene\/atelier\.css/);
   }
   const filters = [...gallery.matchAll(/data-filter="([^"]+)"[^>]*>.*?<span>(\d+)<\/span>/g)];
   assert.equal(filters.length, 5);

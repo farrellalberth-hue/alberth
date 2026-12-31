@@ -7,36 +7,36 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const read = path => readFileSync(resolve(root, path), 'utf8');
 
 test('recruiter entry point exposes current projects and reviewable evidence', () => {
-  const html = read('index.html');
-  for (const href of ['demo/', 'medical/', 'wealth/', 'resume/', '#projects', '#main']) {
-    assert.ok(html.includes('href="' + href + '"'), 'missing link: ' + href);
+  const home = read('index.html');
+  const gallery = read('projects/index.html');
+  for (const href of ['projects/', 'orbit/#overview', 'resume/', '#projects', '#main']) {
+    assert.ok(home.includes('href="' + href + '"'), 'missing link: ' + href);
   }
-  assert.match(html, /github\.com\/farrellalberth-hue\/alberth/);
-  assert.match(html, /href="#main" class="skip"/);
-  assert.match(html, /aria-label="Filter projects"/);
-  assert.match(html, /id="result-count" aria-live="polite"/);
-  const cards = [...html.matchAll(/<article class="project[^"]*" data-kind="([^"]+)">([\s\S]*?)<\/article>/g)];
-  const names = cards.map(card => card[2].match(/<h3>([^<]+)<\/h3>/)?.[1]);
-  assert.deepEqual(names, ['Transaction Lab', 'ALBERTH.AI', 'ALBERTH CAREER AI — CV Checker', 'Alberth Medical', 'Alberth ERP', 'Alberth Workflow AI', 'AFH Personal Wealth', 'Learning Journey']);
-  assert.equal(cards.length, 8);
-  assert.equal(cards.filter(card => card[1] === 'ai').length, 3);
-  assert.match(html, /8 PROJECTS/);
-  assert.equal(new Set(names).size, names.length);
-  assert.match(cards[0][2], /browser-only/);
-  assert.match(cards[1][2], /LIVE PRODUCT PROTOTYPE/);
-  assert.match(cards[1][2], /buying signals/);
-  assert.match(cards[1][2], /multi-account verification/);
-  assert.match(cards[1][2], /alberth-ai-sales\.base44\.app/);
-  assert.match(cards[2][2], /PUBLIC BETA/);
-  assert.match(cards[2][2], /12 MB/);
-  assert.match(cards[2][2], /structural completeness heuristic/);
-  assert.match(cards[2][2], /alberth-career-ai-f6d2924e\.base44\.app/);
-  assert.match(cards[2][2], /ALBERTH_CAREER_AI_CASE_STUDY/);
-  assert.match(cards[3][2], /Not a licensed pharmacy/);
-  assert.match(cards[4][2], /Authentication currently limits public module review/);
-  assert.match(cards[5][2], /live AI extraction is not independently verified/);
-  assert.match(cards[6][2], /fictional data/);
-  assert.match(cards[7][2], /PUBLIC LIBRARY/);
+  assert.match(home, /github\.com\/farrellalberth-hue\/alberth/);
+  assert.match(home, /href="#main" class="skip"/);
+  assert.match(gallery, /aria-label="Filter projects"/);
+  assert.match(gallery, /id="result-count"[^>]*aria-live="polite"/);
+  const cards = [...gallery.matchAll(/<article id="([^"]+)" data-kind="([^"]+)"[^>]*>([\s\S]*?)<\/article>/g)];
+  assert.equal(cards.length, 14);
+  assert.equal(new Set(cards.map(card => card[1])).size, cards.length);
+  assert.equal(cards.filter(card => card[2].split(' ').includes('ai')).length, 5);
+  assert.match(home, /All 14 projects/);
+  assert.match(home, /Project index <small>14<\/small>/);
+  const evidence = {
+    'transaction-lab': ['Files stay in this tab', '../../demo/#reconcile'],
+    'sales-ai': ['alberth-ai-sales.base44.app', 'require your own permissions', 'ALBERTH_AI_CASE_STUDY.md'],
+    'career-ai': ['alberth-career-ai-f6d2924e.base44.app', 'private Google script', 'ALBERTH_CAREER_AI_CASE_STUDY.md'],
+    medical: ['Educational information only', '../../medical/'],
+    'alberth-erp': ['Sign in to the Base44 workspace', 'fictional data'],
+    wealth: ['fictional sample data', '../../orbit/#overview'],
+    'learning-journey': ['Public learning archive', 'PROJECT_CASE_STUDIES.md'],
+    'alberth-terminal-v6': ['Historical simulation', 'Authorized accounts only', 'No live orders']
+  };
+  for (const [slug, terms] of Object.entries(evidence)) {
+    assert.ok(cards.some(c => c[1] === slug), slug);
+    const page = read('projects/' + slug + '/index.html');
+    for (const term of terms) assert.ok(page.includes(term), slug + ': ' + term);
+  }
   assert.ok(existsSync(resolve(root, '../docs/ALBERTH_CAREER_AI_CASE_STUDY.md')));
   assert.ok(existsSync(resolve(root, '../docs/ALBERTH_AI_CASE_STUDY.md')));
 });
@@ -71,13 +71,12 @@ test('desktop project grid is balanced', () => {
 });
 
 test('AI project remains evidence-qualified and links to its case study', () => {
-  const html = read('index.html');
-  assert.match(html, /AI workflow automation/i);
-  assert.match(html, /live AI extraction is not independently verified/);
+  const html = read('projects/workflow-ai/index.html');
+  const gallery = read('projects/index.html');
+  assert.match(gallery, /id="workflow-ai" data-kind="ai web finance"/);
+  assert.match(html, /Local text and PDF extraction/);
+  assert.match(html, /live AI extraction is not independently verified/i);
   assert.match(html, /docs\/AI_WORKFLOW_CASE_STUDY\.md/);
   assert.ok(existsSync(resolve(root, '../docs/AI_WORKFLOW_CASE_STUDY.md')));
-  const workflowStart = html.indexOf('<h3>Alberth Workflow AI</h3>');
-  const workflowEnd = html.indexOf('</article>', workflowStart);
-  assert.ok(workflowStart >= 0 && workflowEnd > workflowStart, 'missing AI workflow project card');
-  assert.doesNotMatch(html.slice(workflowStart, workflowEnd), /React|Next\.js|TypeScript/);
+  assert.doesNotMatch(html, /React|Next\.js|TypeScript/);
 });

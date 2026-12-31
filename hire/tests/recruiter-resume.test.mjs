@@ -8,8 +8,9 @@ const linkedIn = 'https://www.linkedin.com/in/alberth-farrell-02aa16364/';
 test('portfolio exposes resume and direct LinkedIn contact', () => {
   assert.match(portfolio, /href="resume\/"/);
   assert.ok(portfolio.includes(linkedIn));
-  assert.match(portfolio, /Independent Web Developer &amp; AI Builder/);
-  assert.match(portfolio, /Frontend Development/);
+  assert.match(portfolio, /class="tagline">Creative Developer <b>&amp;<\/b> AI Builder/);
+  assert.match(portfolio, /href="projects\/"[^>]*>Explore projects/);
+  assert.match(portfolio, /Open to remote roles and freelance work/);
 });
 test('resume has printable styling and a labeled print button', () => {
   assert.match(resume, /@media print/);

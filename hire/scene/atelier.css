@@ -355,3 +355,7 @@ body .story{background:var(--night)}
  body :is(#hero-title,#about-title,#contact-title,.case-title h1,.section-head h2) em,body h1 em,body .title em{-webkit-text-fill-color:CanvasText;color:CanvasText}
  .index-head .filter [aria-pressed=true],#theater .chapters button[aria-pressed=true]{outline:2px solid Highlight}
 }
+
+/* Keep the complete data graphic in view, even when a card changes shape. */
+#projects .terminal-cover{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#101013}
+#projects .work-card{scroll-margin-top:calc(var(--nav) + 22px)}

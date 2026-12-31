@@ -1,5 +1,6 @@
 // Only project metadata is shared between pages. Examples run in memory.
 const projects=[
+  {"slug":"alberth-terminal-v6","name":"ALBERTH TERMINAL V6","categories":["web","design","finance"],"cover":null},
   {
     "slug": "viel",
     "name": "VIEL",
@@ -134,12 +135,26 @@ if(subset.some(p=>p.slug===id)){
  if($('.next-case')){
  $('.next-case').href=targets[1].href;
  $('.next-case b').textContent=next.name;
- const art=$('.peek [data-object]');if(art)art.dataset.object=next.slug;
- const plate=$('.peek .plate');
- if(plate&&next.slug==='berth-vows'){
-  if(art)art.hidden=true;
-  plate.style.background='url(https://berth-vows-atelier.vercel.app/vows.webp) center / cover'
- }else if(plate)plate.className='plate f'+Math.floor(next.cover/4)+' q'+(next.cover%4)
+ const peek=$('.next-case .peek');
+ if(peek){
+  const images={
+   'berth-vows':'https://berth-vows-atelier.vercel.app/vows.webp',
+   'alberth-terminal-v6':'../../scene/terminal-v6.svg',
+   wealth:'../../scene/orbit-overview.jpg'
+  };
+  const src=images[next.slug];
+  const tile=document.createElement(src?'img':'span');
+  tile.setAttribute('aria-hidden','true');
+  tile.className='plate';
+  if(src){
+   tile.src=src;
+   tile.alt='';
+   tile.style.cssText='width:100%;height:100%;object-fit:cover';
+  }else{
+   tile.classList.add('f'+Math.floor(next.cover/4),'q'+(next.cover%4));
+  }
+  peek.replaceChildren(tile);
+ }
  }
 }
 if($('.walk')) setup();
