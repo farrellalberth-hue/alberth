@@ -474,7 +474,7 @@ function nav() {
           .join('')
       : buttonGo('overview', 'navlink') +
         menu +
-        ['analytics', 'statements', 'reports'].map((k) => buttonGo(k, 'navlink')).join('');
+        ['analytics', 'review', 'statements', 'reports'].map((k) => buttonGo(k, 'navlink')).join('');
   $('mobile').innerHTML = routes()
     .map((k) => buttonGo(k))
     .join('');
@@ -530,11 +530,12 @@ function openPanel(label, body) {
 function method() {
   openPanel(
     'How the numbers work',
-    `<p>This is an illustrative USD portfolio for the Northstar family, dated 14 December 2026. No bank or market feeds are connected.</p>
+    `<p>This is an illustrative USD portfolio for the Northstar family, dated 14 December 2026. All records are fictional. No bank, custodian or market feeds are connected.</p>
+  <h3>Read-only product boundary</h3><p>The workspace consolidates and explains information. It does not move money, execute trades, recommend investments or provide financial advice.</p>
   <h3>Net worth</h3><p>Known assets less a fixed $1,200,000 mortgage. An unvalued asset is excluded. If sources disagree, the selected figure stays in the total until you choose an alternative.</p>
   <h3>Changes over time</h3><p>Period changes compare dated balances, including any cash movements. They do not measure investment returns. The daily sample paths are simulated between illustrative valuations. Property and funds may carry forward a prior valuation.</p>
   <h3>Coverage and allocation</h3><p>Weights use gross valued assets. Percentages may differ slightly from 100% due to rounding. Valuations older than 60 days are flagged as stale.</p>
-  <h3>Working with the sample</h3><p>Accepted statements and reviewed values affect only this session’s closing balances. Refresh to restore the original data. Theme and text preferences stay on this device.</p>
+  <h3>Working with the sample</h3><p>CSV statements are read in this browser. Accepted statements and reviewed values affect only this session’s closing balances. Refresh to restore the original data. Theme and text preferences stay on this device.</p>
   <div class="actions"><button class="btn" data-go="review">Review records</button><button class="btn alt" data-go="statements">Open statements</button></div>`,
   );
 }
@@ -987,7 +988,7 @@ function ledgerRefresh() {
       const { a, move, value } = r,
         w = value === null ? null : safeRate(value, t.gross);
       return `<tr data-row="${a.id}">
-      <td class="c-name"><button data-detail="${a.id}" aria-label="View ${esc(r.name)}">${itemIcon(a)}<span><b>${esc(r.name)}</b><small>${esc(a.institution)}</small></span></button></td>
+      <td class="c-name"><button data-detail="${a.id}" aria-label="View ${esc(r.name)}">${itemIcon(a)}<span><b>${esc(r.name)}</b><small title="${esc(a.source || 'Source not supplied')}">${esc(a.institution)} · ${esc(a.source || 'Source not supplied')}</small></span></button></td>
       <td class="c-value">${value == null ? '—' : money(value)}<small class="pocket ${tint(r.pct)}">${r.pct == null ? '' : percentChange(r.pct) + ' · ' + state.period}</small></td>
       <td class="c-weight"><div class="weight">${w === null ? '' : `<i><em style="width:${w}%;background:${themeColor(a)}"></em></i>`}<span>${rateText(w)}</span></div></td>
       <td class="c-move ${tint(move)}">${dollar(move)}</td>
@@ -1058,13 +1059,31 @@ function filtersDialog() {
   $('filterKey').onchange = choose;
 }
 function dashboard() {
+  const t = totals();
+  const count = (s) => t.issues.filter((a) => status(a) === s).length;
+  const reviewValue = sum(t.issues.filter((a) => a.value !== null));
   return `<div class="headline">
     <div class="titleline"><h1>Wealth overview</h1><span class="sample">Sample data</span></div>
     <div class="tools"><span class="asof">${icon('calendar', 17)}${reportDate(SNAP)}<i></i>USD</span>
       <div class="menuplace"><button class="btn export" aria-controls="exports" aria-expanded="false" data-menu="exports">${icon('download', 17)}Export ${icon('down', 14)}</button>
       <div id="exports" class="pop" hidden><button class="pitem" data-action="filteredexport">${icon('download')}Visible holdings · CSV</button><button class="pitem" data-action="export">${icon('assets')}Full register · CSV</button><button class="pitem" data-action="print">${icon('statements')}Print / Save PDF</button></div></div>
     </div>
-  </div><div class="topgrid">${chart()}${allocation()}</div>${ledger()}`;
+  </div>
+  <div class="readout-strip"><span class="readout-mark"></span><strong>READ-ONLY WORKSPACE</strong><span>Fictional family portfolio</span><span>No transfers, trades or investment advice</span></div>
+  <section class="review-banner" aria-label="Portfolio data quality">
+    <div class="review-banner-copy"><span class="eyebrow">DATA QUALITY · SECOND-LOOK QUEUE</span>
+      <h2>${t.issues.length ? t.issues.length + ' records need attention' : 'All sample valuations are current'}</h2>
+      <p>${t.issues.length ? money(reviewValue) + ' in currently valued records has a stale or conflicting source. Missing values stay outside known totals.' : 'No outstanding sample valuation issues.'}</p>
+    </div>
+    <div class="review-counts">
+      <span><b>${count('Conflict')}</b>Conflict</span>
+      <span><b>${count('Stale')}</b>Stale</span>
+      <span><b>${count('Missing')}</b>Missing</span>
+    </div>
+    <button class="btn" data-go="review">Review records ${icon('right', 15)}</button>
+  </section>
+  <div class="topgrid">${chart()}${allocation()}</div>${sourceNote}${ledger()}
+  <div class="case-cta"><div><span class="eyebrow">PRODUCT DESIGN</span><strong>See the use case, interaction logic and design decisions.</strong></div><a href="case-study.html">Open product case study ${icon('right', 15)}</a></div>`;
 }
 function bars(key, limit = 99) {
   const t = totals();
@@ -1358,35 +1377,49 @@ function liquidity() {
   );
 }
 function reviewRows(list) {
-  return list.length
+  const priority = { Conflict: 0, Stale: 1, Missing: 2 };
+  const ordered = [...list].sort((a, b) => priority[status(a)] - priority[status(b)]);
+  return ordered.length
     ? '<div class="stack">' +
-        list
-          .map(
-            (a) =>
-              '<div class="review-item"><div><h3>' +
-              esc(a.name) +
-              '</h3>' +
-              badge(a) +
-              '<p>' +
-              (status(a) === 'Missing'
-                ? 'No valuation supplied; excluded from known totals.'
-                : status(a) === 'Stale'
-                  ? 'Latest source is ' + days(a.date) + ' days old.'
-                  : 'Two sample sources differ by ' + money(Math.abs(a.value - a.alt.value)) + '.') +
-              '</p></div>' +
-              button('Review details', 'detail', a.id) +
-              '</div>',
-          )
+        ordered
+          .map((a) => {
+            const s = status(a);
+            const explanation =
+              s === 'Missing'
+                ? 'No valuation supplied. This holding is excluded from known assets and net worth.'
+                : s === 'Stale'
+                  ? 'The selected valuation is ' + days(a.date) + ' days old. Keep it visible, but request a refreshed source.'
+                  : 'Two sample sources differ by ' + money(Math.abs(a.value - a.alt.value)) + '. Compare both before selecting a value.';
+            const metadata = s === 'Missing'
+              ? 'Source: not supplied · Valuation date: not supplied'
+              : 'Source: ' + esc(a.source || 'Not supplied') + ' · Valued: ' + date(a.date);
+            const actionLabel = s === 'Conflict' ? 'Compare sources' : s === 'Stale' ? 'Refresh valuation' : 'Add valuation';
+            return '<div class="review-item"><div class="review-copy"><div class="review-item-heading"><h3>' +
+              esc(a.name) + '</h3>' + badge(a) + '</div><p>' + explanation + '</p><small class="review-meta">' +
+              metadata + ' · ' + esc(a.institution) + '</small></div>' +
+              button(actionLabel, 'detail', a.id) + '</div>';
+          })
           .join('') +
         '</div>'
-    : '<div class="empty">No outstanding sample issues.</div>';
+    : '<div class="empty-state"><span class="empty-state-icon">' + icon('review', 22) + '</span><div><strong>No records need a second look</strong><p>Every valued holding currently has a recent source and no open conflict. You can still add a new statement to refresh the snapshot.</p></div>' + button('Add a statement', 'go', 'statements') + '</div>';
 }
 function review() {
+  const items = totals().issues;
+  const count = (s) => items.filter((a) => status(a) === s).length;
+  const reviewValue = sum(items.filter((a) => a.value !== null));
   return (
-    title('Data quality', 'Valuation review', 'Inspect missing, stale or conflicting valuations.') +
+    title('Data quality', 'Valuation review', 'A prioritized queue for figures that need a second look. Resolve source conflicts, refresh old valuations and add missing evidence.') +
+    '<div class="review-summary">' +
+      metric('Open records', String(items.length), 'Across the sample portfolio') +
+      metric('Conflicting sources', String(count('Conflict')), 'Compare both values before choosing') +
+      metric('Stale valuations', String(count('Stale')), 'More than 60 days old') +
+      metric('Known value under review', money(reviewValue), 'Excludes missing valuations') +
+    '</div>' +
     '<article class="card">' +
-    reviewRows(totals().issues) +
-    '</article>'
+      section('Review queue', 'Priority order: source conflict → stale valuation → missing value. No value is silently replaced.') +
+      reviewRows(items) +
+    '</article>' +
+    '<div class="notice review-method-note">Review rule: a conflict remains visible until a person chooses a source; a stale value remains in the known total with its age disclosed; a missing value is excluded until evidence is supplied.</div>'
   );
 }
 function statements() {
@@ -1394,39 +1427,37 @@ function statements() {
     title(
       'Statement intake',
       'Statements',
-      'Upload a fictional CSV, compare changes and explicitly accept updates.',
+      'Bring in a sample statement, validate its fields, compare the proposed changes and accept only after review.',
     ) +
+    '<ol class="statement-stepper" aria-label="Statement workflow">' +
+      '<li class="active"><span>01</span><b>Upload</b></li><li><span>02</span><b>Validate</b></li><li><span>03</span><b>Compare</b></li><li><span>04</span><b>Accept</b></li>' +
+    '</ol>' +
     '<div class="grid two"><article class="card">' +
-    section('1 / Choose a statement', 'Local browser processing · CSV only') +
-    '<div class="drop" id="drop"><h3>Drop a sample CSV</h3><p>Do not upload real private financial records.</p><input type="file" id="file" accept=".csv,text/csv" aria-label="Choose sample CSV"></div><div class="actions" style="margin-top:14px">' +
+    section('1 / Choose a statement', 'Local browser processing · CSV only · Maximum 2 MB') +
+    '<div class="drop" id="drop"><span class="drop-icon">' + icon('download', 24) + '</span><h3>Drop a sample CSV or browse files</h3><p>Use fictional data only. The file is read in this browser and is not sent to a server.</p><input type="file" id="file" accept=".csv,text/csv" aria-label="Choose sample CSV"></div><div class="actions" style="margin-top:14px">' +
     button('Try sample statement', 'action', 'sample', false) +
     button('Download sample CSV', 'action', 'sample-download') +
     '</div><p class="notice" id="statement-status" role="status" style="margin-top:12px">' +
-    esc(state.notice || 'Start with the built-in sample.') +
+    esc(state.notice || 'Ready for a CSV. Required columns: id, value, source and date.') +
     '</p></article><article class="card">' +
-    section('How it works') +
-    '<div class="row">1. Validate ID, value, source and date</div><div class="row">2. Compare original and proposed values</div><div class="row">3. Accept sample updates</div><p class="small">Updates are session-only. No real financial accounts are connected.</p></article></div><div id="preview" class="stack"></div><article class="card" style="margin-top:16px">' +
-    section('Session audit trail') +
+    section('What happens next') +
+    '<div class="intake-step"><b>02 · Validate</b><p>Check asset IDs, numeric values, source names, date format and duplicate rows.</p></div><div class="intake-step"><b>03 · Compare</b><p>See before-and-after values, source dates and the net-worth impact before anything changes.</p></div><div class="intake-step"><b>04 · Accept</b><p>Approve the sample changes explicitly. The session audit trail records the decision.</p></div><p class="small">This is a local prototype: accepted changes last for this browser session only. No live bank or custodian integrations are connected.</p></article></div>' +
+    '<div id="statement-empty" class="empty-state statement-empty"><span class="empty-state-icon">' + icon('statements', 22) + '</span><div><strong>No statement has been added yet</strong><p>Start with the built-in sample to see validation, comparison and approval without using private financial information.</p></div></div>' +
+    '<div id="preview" class="stack"></div><article class="card" style="margin-top:16px">' +
+    section('Session audit trail', 'Accepted changes are recorded here for this session.') +
     (state.activity.length
       ? state.activity
-          .map(
-            (a) =>
-              '<div class="row"><div><strong>' +
-              esc(a.title) +
-              '</strong><div class="small">' +
-              esc(a.detail) +
-              '</div></div><strong class="num">' +
-              signed(a.delta) +
-              '</strong></div>',
-          )
+          .map((a) => '<div class="row"><div><strong>' + esc(a.title) + '</strong><div class="small">' + esc(a.detail) + '</div></div><strong class="num">' + signed(a.delta) + '</strong></div>')
           .join('')
-      : '<div class="empty">No accepted changes yet.</div>') +
+      : '<div class="empty">No accepted changes yet. The original sample remains unchanged.</div>') +
     '</article>'
   );
 }
 function preview() {
   if (!$('preview')) return;
   const p = state.pending;
+  const empty = $('statement-empty');
+  if (empty) empty.hidden = p.length > 0;
   $('preview').innerHTML = p.length
     ? '<article class="card">' +
       section('2 / Compare valuations') +
@@ -1450,230 +1481,32 @@ function preview() {
 }
 function report() {
   const t = totals();
+  const rows = state.assets.map((a) => [
+    esc(shortName[a.id]),
+    money(a.value),
+    esc(a.source || 'Not supplied'),
+    reportDate(a.date),
+    badge(a),
+  ]);
   return (
-    title('Advanced / Reports', 'Snapshot report', 'A printable summary of the fictional register.') +
-    '<article class="card">' +
-    section('Northstar family · ' + date(SNAP)) +
-    '<div class="row">Known assets<strong class="num">' +
-    money(t.gross) +
-    '</strong></div><div class="row">Liabilities<strong class="num">' +
-    money(DEBT) +
-    '</strong></div><div class="row">Known net worth<strong class="num">' +
-    money(t.net) +
-    '</strong></div><div class="row">Records to review<strong>' +
-    t.issues.length +
-    '</strong></div>' +
-    sourceNote +
-    '<div class="actions" style="margin-top:16px">' +
-    button('Download asset CSV', 'action', 'export') +
-    button('Print report', 'action', 'print') +
-    '</div></article>'
-  );
-}
-function detail(id) {
-  const a = state.assets.find((x) => x.id === id);
-  if (!a) return;
-  $('dialog-title').textContent = a.name;
-  $('dialog-body').innerHTML =
-    '<strong class="num" style="font-size:2rem">' +
-    money(a.value) +
-    '</strong><div class="detail-status">' +
-    badge(a) +
+    title('Advanced / Reports', 'Snapshot report', 'A source-aware, printable view of the fictional family portfolio. Every holding retains its valuation date and evidence status.') +
+    '<div class="report-metrics">' +
+      metric('Known assets', money(t.gross), 'Valued holdings only') +
+      metric('Liabilities', money(DEBT), 'Illustrative mortgage balance') +
+      metric('Known net worth', money(t.net), 'Known assets less liabilities') +
+      metric('Records to review', String(t.issues.length), 'Stale, conflicting or missing') +
     '</div>' +
-    detailStats(a) +
-    [
-      ['Class', a.cat],
-      ['Legal owner', a.owner],
-      ['Institution', a.institution],
-      ['Currency', 'USD'],
-      ['Source', a.source || 'Not supplied'],
-      ['Valuation date', date(a.date)],
-    ]
-      .map(
-        (x) =>
-          '<div class="row"><span class="muted">' + esc(x[0]) + '</span><strong>' + esc(x[1]) + '</strong></div>',
-      )
-      .join('') +
-    (a.alt
-      ? '<div class="compare"><div><small>' +
-        src(a) +
-        '</small><strong>' +
-        money(a.value) +
-        '</strong>Selected</div><div><small>' +
-        esc(a.alt.source) +
-        ' · ' +
-        date(a.alt.date) +
-        '</small><strong>' +
-        money(a.alt.value) +
-        '</strong>Alternate</div></div><p class="small">Using the alternate would ' +
-        (a.alt.value < a.value ? 'reduce' : 'increase') +
-        ' net worth by ' +
-        money(Math.abs(a.alt.value - a.value)) +
-        '. Both sources are recorded in the session audit trail.</p><div class="actions">' +
-        button('Keep current', 'resolve', id + ':current', false) +
-        button('Use alternate', 'resolve', id + ':alternate') +
-        '</div>'
-      : status(a) !== 'Current'
-        ? button('Add updated statement', 'go', 'statements')
-        : '');
-  if (!$('detail').open) $('detail').showModal();
-}
-function resolve(v) {
-  const [id, choice] = v.split(':'),
-    a = state.assets.find((x) => x.id === id);
-  if (!a?.alt) return;
-  const prior = a.value,
-    alt = a.alt,
-    info = a.source + ' ' + money(prior) + ' vs ' + alt.source + ' ' + money(alt.value) + '; selected ' + choice;
-  if (choice === 'alternate') {
-    a.value = alt.value;
-    a.date = alt.date;
-    a.source = alt.source;
-  }
-  delete a.alt;
-  state.activity.unshift({ title: 'Conflict reviewed: ' + a.name, detail: info, delta: a.value - prior });
-  render();
-  detail(id);
-}
-function prepare(text) {
-  state.generation++;
-  state.pending = [];
-  try {
-    state.pending = validateStatement(text, state.assets);
-    state.notice = 'Validated ' + state.pending.length + ' rows. Review changes before accepting.';
-  } catch (e) {
-    state.notice = e.message;
-  }
-  render();
-}
-async function fileRead(file) {
-  const generation = ++state.generation;
-  if (!file) return;
-  state.pending = [];
-  state.notice = 'Reading sample CSV…';
-  preview();
-  $('statement-status').textContent = state.notice;
-  if (!file.name.toLowerCase().endsWith('.csv') || file.size > 2 * 1024 * 1024) {
-    state.notice = 'Choose a CSV no larger than 2 MB.';
-    render();
-    return;
-  }
-  try {
-    const text = await file.text();
-    if (generation === state.generation && state.page === 'statements') prepare(text);
-  } catch (e) {
-    state.notice = 'Unable to read file.';
-    if (state.page === 'statements') render();
-  }
-}
-function download(name, body) {
-  const url = URL.createObjectURL(new Blob([body], { type: 'text/csv;charset=utf-8' })),
-    a = document.createElement('a');
-  a.href = url;
-  a.download = name;
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-const csvCell = (x) => {
-  let s = String(x ?? '');
-  if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
-  return '"' + s.replace(/"/g, '""') + '"';
-};
-function action(a) {
-  switch (a) {
-    case 'clear':
-      state.query = '';
-      state.filter = 'all';
-      state.sort = 'value';
-      render();
-      break;
-    case 'sample':
-      prepare(sample);
-      break;
-    case 'sample-download':
-      download('wealth-sample.csv', sample);
-      break;
-    case 'discard':
-      state.generation++;
-      state.pending = [];
-      state.notice = 'Preview discarded.';
-      render();
-      break;
-    case 'accept':
-      if (!state.pending.length) return;
-      {
-        const p = state.pending;
-        for (const x of p) {
-          const a = state.assets.find((a) => a.id === x.id);
-          if (!a || a.value !== x.before || a.alt) {
-            state.pending = [];
-            state.notice = 'The selected snapshot changed. Please validate the statement again.';
-            render();
-            return;
-          }
-        }
-        const delta = p.reduce((s, x) => s + x.after - (x.before ?? 0), 0);
-        p.forEach((x) => {
-          const a = state.assets.find((a) => a.id === x.id);
-          a.value = x.after;
-          a.date = x.date;
-          a.source = x.source;
-        });
-        state.activity.unshift({
-          title: 'Sample statement accepted',
-          detail: p
-            .map(
-              (x) =>
-                x.name +
-                ': ' +
-                money(x.before) +
-                ' → ' +
-                money(x.after) +
-                ' (' +
-                x.source +
-                ', ' +
-                date(x.date) +
-                ')',
-            )
-            .join(' · '),
-          delta,
-        });
-        state.pending = [];
-        state.notice = 'Sample snapshot updated.';
-        render();
-        break;
-      }
-    case 'export':
-      download(
-        'wealth-assets.csv',
-        [
-          ['id', 'asset', 'class', 'owner', 'institution', 'currency', 'value', 'source', 'date', 'status'],
-          ...state.assets.map((a) => [
-            a.id,
-            a.name,
-            a.cat,
-            a.owner,
-            a.institution,
-            'USD',
-            a.value,
-            a.source,
-            a.date,
-            status(a),
-          ]),
-        ]
-          .map((r) => r.map(csvCell).join(','))
-          .join('\r\n'),
-      );
-      break;
-    case 'print':
-      window.print();
-      break;
-  }
-}
-function fatal(e) {
-  $('fatal').hidden = false;
-  $('fatal').textContent = 'Dashboard error: ' + (e?.message || String(e));
-  console.error(e);
+    '<article class="card">' +
+      section('Northstar family · ' + date(SNAP), 'Consolidated USD snapshot · fictional records · read-only') +
+      table(['Holding', 'Value USD', 'Source', 'Valuation date', 'Status'], rows) +
+      sourceNote +
+      '<div class="notice">This report is a snapshot, not an investment-performance statement. Changes in balances may include cash flows; no investment return is inferred.</div>' +
+      '<div class="actions" style="margin-top:16px">' +
+        button('Download asset CSV', 'action', 'export') +
+        button('Print report', 'action', 'print') +
+      '</div>' +
+    '</article>'
+  );
 }
 function guide() {
   const details = {
@@ -1699,7 +1532,7 @@ function guide() {
     d = delta(t.net, arr[0]),
     rate = safeRate(d, arr[0]);
   return `<div class="headline kithead"><div class="titleline"><h1>Design system</h1><span class="sample">Alberth Wealth</span></div>
-     <div class="tools"><a class="btn" download href="Alberth-Wealth-Components.svg">Download SVG</a></div></div>
+     <div class="tools"><a class="btn" download href="Alberth-Wealth-Components.svg">Download SVG</a><a class="btn alt" href="https://www.figma.com/design/wZoFnmFmrihLjw5th1puNH" target="_blank" rel="noopener noreferrer">Open Figma library</a></div></div>
      <section class="kit">
        <article class="card foundation"><div><div class="eyebrow">01 &nbsp; / &nbsp; Financial typography</div><h2>Balance, then movement</h2>
         <p>Manrope’s tabular digits keep columns aligned. The largest number shows net worth. The signed change and its period sit beside it.</p></div>
@@ -1729,6 +1562,15 @@ function guide() {
        <article class="card"><div class="eyebrow">05 &nbsp; / &nbsp; Holding table</div><h2>Compare without losing the source</h2>
          <p>Select a row for its source. Filters change the visible rows and subtotal. The portfolio balance and weight denominator stay fixed.</p>
          ${ledger()}</article>
+       <article class="card state-gallery"><div class="eyebrow">06 &nbsp; / &nbsp; Edge states</div><h2>Design the states portfolios usually skip.</h2><p>Data quality is part of the interface, not a footnote. The same visual language covers loading, empty, stale, missing and disputed records.</p>
+         <div class="state-grid">
+           <div class="state-card"><span class="state-kicker">LOADING</span><div class="mini-loader"></div><strong>Reading statement</strong><small>Validating rows locally…</small></div>
+           <div class="state-card"><span class="state-kicker">EMPTY</span><strong>No statement yet</strong><small>Start with a sample or add a CSV.</small></div>
+           <div class="state-card"><span class="state-kicker">STALE</span>${statusMark('Stale')}<strong>Last valued 30 Sep 2026</strong><small>Retained in totals · refresh requested.</small></div>
+           <div class="state-card"><span class="state-kicker">CONFLICT</span>${statusMark('Conflict')}<strong>Two sources disagree</strong><small>Show both values and the difference.</small></div>
+           <div class="state-card"><span class="state-kicker">MISSING</span>${statusMark('Missing')}<strong>No valuation supplied</strong><small>Excluded from known assets.</small></div>
+         </div>
+       </article>
      </section>`;
 }
 
