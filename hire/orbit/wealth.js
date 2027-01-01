@@ -1508,6 +1508,213 @@ function report() {
     '</article>'
   );
 }
+function detail(id) {
+  const a = state.assets.find((x) => x.id === id);
+  if (!a) return;
+  $('dialog-title').textContent = a.name;
+  $('dialog-body').innerHTML =
+    '<strong class="num" style="font-size:2rem">' +
+    money(a.value) +
+    '</strong><div class="detail-status">' +
+    badge(a) +
+    '</div>' +
+    detailStats(a) +
+    [
+      ['Class', a.cat],
+      ['Legal owner', a.owner],
+      ['Institution', a.institution],
+      ['Currency', 'USD'],
+      ['Source', a.source || 'Not supplied'],
+      ['Valuation date', date(a.date)],
+    ]
+      .map(
+        (x) =>
+          '<div class="row"><span class="muted">' + esc(x[0]) + '</span><strong>' + esc(x[1]) + '</strong></div>',
+      )
+      .join('') +
+    (a.alt
+      ? '<div class="compare"><div><small>' +
+        src(a) +
+        '</small><strong>' +
+        money(a.value) +
+        '</strong>Selected</div><div><small>' +
+        esc(a.alt.source) +
+        ' · ' +
+        date(a.alt.date) +
+        '</small><strong>' +
+        money(a.alt.value) +
+        '</strong>Alternate</div></div><p class="small">Using the alternate would ' +
+        (a.alt.value < a.value ? 'reduce' : 'increase') +
+        ' net worth by ' +
+        money(Math.abs(a.alt.value - a.value)) +
+        '. Both sources are recorded in the session audit trail.</p><div class="actions">' +
+        button('Keep current', 'resolve', id + ':current', false) +
+        button('Use alternate', 'resolve', id + ':alternate') +
+        '</div>'
+      : status(a) !== 'Current'
+        ? button('Add updated statement', 'go', 'statements')
+        : '');
+  if (!$('detail').open) $('detail').showModal();
+}
+function resolve(v) {
+  const [id, choice] = v.split(':'),
+    a = state.assets.find((x) => x.id === id);
+  if (!a?.alt) return;
+  const prior = a.value,
+    alt = a.alt,
+    info = a.source + ' ' + money(prior) + ' vs ' + alt.source + ' ' + money(alt.value) + '; selected ' + choice;
+  if (choice === 'alternate') {
+    a.value = alt.value;
+    a.date = alt.date;
+    a.source = alt.source;
+  }
+  delete a.alt;
+  state.activity.unshift({ title: 'Conflict reviewed: ' + a.name, detail: info, delta: a.value - prior });
+  render();
+  detail(id);
+}
+function prepare(text) {
+  state.generation++;
+  state.pending = [];
+  try {
+    state.pending = validateStatement(text, state.assets);
+    state.notice = 'Validated ' + state.pending.length + ' rows. Review changes before accepting.';
+  } catch (e) {
+    state.notice = e.message;
+  }
+  render();
+}
+async function fileRead(file) {
+  const generation = ++state.generation;
+  if (!file) return;
+  state.pending = [];
+  state.notice = 'Reading sample CSV…';
+  preview();
+  $('statement-status').textContent = state.notice;
+  $('statement-status').classList.add('is-loading');
+  if (!file.name.toLowerCase().endsWith('.csv') || file.size > 2 * 1024 * 1024) {
+    state.notice = 'Choose a CSV no larger than 2 MB.';
+    render();
+    return;
+  }
+  try {
+    const text = await file.text();
+    if (generation === state.generation && state.page === 'statements') prepare(text);
+  } catch (e) {
+    state.notice = 'Unable to read file.';
+    if (state.page === 'statements') render();
+  }
+}
+function download(name, body) {
+  const url = URL.createObjectURL(new Blob([body], { type: 'text/csv;charset=utf-8' })),
+    a = document.createElement('a');
+  a.href = url;
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+const csvCell = (x) => {
+  let s = String(x ?? '');
+  if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+  return '"' + s.replace(/"/g, '""') + '"';
+};
+function action(a) {
+  switch (a) {
+    case 'clear':
+      state.query = '';
+      state.filter = 'all';
+      state.sort = 'value';
+      render();
+      break;
+    case 'sample':
+      prepare(sample);
+      break;
+    case 'sample-download':
+      download('wealth-sample.csv', sample);
+      break;
+    case 'discard':
+      state.generation++;
+      state.pending = [];
+      state.notice = 'Preview discarded.';
+      render();
+      break;
+    case 'accept':
+      if (!state.pending.length) return;
+      {
+        const p = state.pending;
+        for (const x of p) {
+          const a = state.assets.find((a) => a.id === x.id);
+          if (!a || a.value !== x.before || a.alt) {
+            state.pending = [];
+            state.notice = 'The selected snapshot changed. Please validate the statement again.';
+            render();
+            return;
+          }
+        }
+        const delta = p.reduce((s, x) => s + x.after - (x.before ?? 0), 0);
+        p.forEach((x) => {
+          const a = state.assets.find((a) => a.id === x.id);
+          a.value = x.after;
+          a.date = x.date;
+          a.source = x.source;
+        });
+        state.activity.unshift({
+          title: 'Sample statement accepted',
+          detail: p
+            .map(
+              (x) =>
+                x.name +
+                ': ' +
+                money(x.before) +
+                ' → ' +
+                money(x.after) +
+                ' (' +
+                x.source +
+                ', ' +
+                date(x.date) +
+                ')',
+            )
+            .join(' · '),
+          delta,
+        });
+        state.pending = [];
+        state.notice = 'Sample snapshot updated.';
+        render();
+        break;
+      }
+    case 'export':
+      download(
+        'wealth-assets.csv',
+        [
+          ['id', 'asset', 'class', 'owner', 'institution', 'currency', 'value', 'source', 'date', 'status'],
+          ...state.assets.map((a) => [
+            a.id,
+            a.name,
+            a.cat,
+            a.owner,
+            a.institution,
+            'USD',
+            a.value,
+            a.source,
+            a.date,
+            status(a),
+          ]),
+        ]
+          .map((r) => r.map(csvCell).join(','))
+          .join('\r\n'),
+      );
+      break;
+    case 'print':
+      window.print();
+      break;
+  }
+}
+function fatal(e) {
+  $('fatal').hidden = false;
+  $('fatal').textContent = 'Dashboard error: ' + (e?.message || String(e));
+  console.error(e);
+}
+
 function guide() {
   const details = {
     Current: 'The selected source is at most 60 days old and has no open conflict.',
