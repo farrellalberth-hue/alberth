@@ -60,6 +60,54 @@ class PortfolioSmoke(unittest.TestCase):
         expect(p.locator('[data-filter="finance"]')).to_have_attribute("aria-pressed", "true")
         expect(p.locator("article.work-card:visible")).to_have_count(6)
 
+
+    def test_wealth_dashboard_review_statement_and_case_study(self):
+        p = self.page
+        p.goto(BASE + "/hire/orbit/")
+        expect(p.locator(".readout-strip")).to_contain_text("READ-ONLY WORKSPACE")
+        expect(p.locator(".review-banner")).to_be_visible()
+
+        p.locator('#nav [data-go="review"]').click()
+        expect(p.locator("h1")).to_have_text("Valuation review")
+        expect(p.locator(".review-item")).to_have_count(3)
+        p.get_by_role("button", name="Compare sources").click()
+        expect(p.locator("#detail")).to_be_visible()
+        expect(p.locator("#dialog-body")).to_contain_text("Cedar Bank")
+        p.locator("#close").click()
+
+        p.locator('#nav [data-go="statements"]').click()
+        expect(p.locator(".statement-stepper")).to_be_visible()
+        p.get_by_role("button", name="Try sample statement").click()
+        expect(p.locator("#preview")).to_contain_text("Change to known net worth")
+        expect(p.locator("#preview")).to_contain_text("Accept sample updates")
+        p.locator('#preview button[data-action="accept"]').click()
+        expect(p.locator("#statement-status")).to_contain_text("Sample snapshot updated")
+        expect(p.locator("body")).to_contain_text("Sample statement accepted")
+
+        p.locator('#nav [data-go="reports"]').click()
+        expect(p.locator("table").first).to_contain_text("Source")
+        expect(p.locator("table").first).to_contain_text("Valuation date")
+
+        p.goto(BASE + "/hire/orbit/case-study.html")
+        expect(p.locator("h1")).to_contain_text("One view of a family")
+        expect(p.locator("iframe")).to_be_visible()
+        expect(p.frame_locator("iframe").locator(".readout-strip")).to_contain_text("READ-ONLY WORKSPACE")
+
+    def test_mobile_wealth_navigation_and_no_horizontal_overflow(self):
+        p = self.page
+        p.set_viewport_size({"width": 390, "height": 844})
+        p.goto(BASE + "/hire/orbit/")
+        expect(p.locator(".review-banner")).to_be_visible()
+        self.assertLessEqual(
+            p.evaluate("document.documentElement.scrollWidth"),
+            p.evaluate("document.documentElement.clientWidth"),
+            "Wealth overview must not create horizontal page overflow on mobile",
+        )
+        p.locator("#hamburger").click()
+        p.locator('#mobile [data-go="review"]').click()
+        expect(p.locator("h1")).to_have_text("Valuation review")
+        expect(p.locator(".review-item")).to_have_count(3)
+
     def test_transaction_validation_persistence_and_invoice_idempotency(self):
         p = self.page
         p.goto(BASE + "/hire/demo/")
