@@ -3,15 +3,19 @@
   const $ = (id) => document.getElementById(id);
   const filters = [...document.querySelectorAll('[data-filter]')];
   const projects = [...document.querySelectorAll('[data-kind]')];
+  const applyProjectFilter = selected => {
+    filters.forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.filter === selected)));
+    const visible = projects.filter(project =>
+      selected === 'all' || project.dataset.kind.split(/\\s+/).includes(selected)
+    );
+    projects.forEach(project => { project.hidden = !visible.includes(project); });
+    $('result-count').textContent = `${visible.length} PROJECT${visible.length === 1 ? '' : 'S'}`;
+  };
   for (const filter of filters) {
-    filter.addEventListener('click', () => {
-      const selected = filter.dataset.filter;
-      filters.forEach((btn) => btn.setAttribute('aria-pressed', String(btn === filter)));
-      const visible = projects.filter((project) => selected === 'all' || project.dataset.kind === selected);
-      projects.forEach((project) => { project.hidden = !visible.includes(project); });
-      $('result-count').textContent = `${visible.length} PROJECT${visible.length === 1 ? '' : 'S'}`;
-    });
+    filter.addEventListener('click', () => applyProjectFilter(filter.dataset.filter));
   }
+  const requestedFilter = location.hash.slice(1);
+  if (filters.some(btn => btn.dataset.filter === requestedFilter)) applyProjectFilter(requestedFilter);
   $('copy-summary')?.addEventListener('click', async () => {
     const summary = 'Alberth Farrell Hartimin — independent web developer and student. Portfolio: https://alberth-portfolio-one.vercel.app/hire/ | GitHub: https://github.com/farrellalberth-hue/alberth | Review the JavaScript Transaction Lab, automated tests, business-app prototype and AI workflow project notes. Open to junior developer and internship opportunities.';
     try {
