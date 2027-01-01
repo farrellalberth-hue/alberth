@@ -19,7 +19,17 @@
 <link rel="stylesheet" href="./scene/type.css">
 <script type="module" src="./scene/portfolio.js"></script>
 <link rel="preload" href="./scene/art/silver.webp" as="image" fetchpriority="high">
-<link rel="stylesheet" href="./scene/signature.css"><script type="module" src="./scene/signature.js"></script><noscript><style>.transport,.launch,.hint,.skyTouch,.filter,.scroll,.menu,.actors,.v-head,.v-bar,[data-film],#copy-summary,.team-switch,.story-controls,.globe button{display:none!important}.walk [hidden]{display:block!important}.globe{opacity:1}</style></noscript><style>.wedding-cover{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:70% 50%;transition:transform .75s ease}.card-link:hover .wedding-cover{transform:scale(1.035)}.wedding-feature{grid-column:1/-1}.wedding-feature .artboard{aspect-ratio:2.2}.wedding-feature .legend h3{color:#f1d7ea}@media(max-width:680px){.wedding-feature .artboard{aspect-ratio:1.5}}@media(prefers-reduced-motion:reduce){.wedding-cover{transition:none}}</style><link rel="stylesheet" href="scene/atelier.css"></head><body class="home">
+<script type="module" src="./scene/intro.js"></script><noscript><style>.transport,.launch,.hint,.skyTouch,.filter,.scroll,.menu,.actors,.v-head,.v-bar,[data-film],#copy-summary,.team-switch,.story-controls,.globe button{display:none!important}.walk [hidden]{display:block!important}.globe{opacity:1}</style></noscript><style>.wedding-cover{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:70% 50%;transition:transform .75s ease}.card-link:hover .wedding-cover{transform:scale(1.035)}.wedding-feature{grid-column:1/-1}.wedding-feature .artboard{aspect-ratio:2.2}.wedding-feature .legend h3{color:#f1d7ea}@media(max-width:680px){.wedding-feature .artboard{aspect-ratio:1.5}}@media(prefers-reduced-motion:reduce){.wedding-cover{transition:none}}</style><link rel="stylesheet" href="scene/atelier.css"><script>
+const introChoice = new URLSearchParams(location.search).get('intro');
+let firstVisit = false;
+try { firstVisit = !sessionStorage.getItem('hire.viel.silver'); } catch {}
+if (!location.hash && (introChoice === '1' || (firstVisit && introChoice !== '0' &&
+    !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+    performance.getEntriesByType('navigation')[0]?.type === 'navigate'))) {
+  document.documentElement.classList.add('opening');
+  try { sessionStorage.setItem('hire.viel.silver','1'); } catch {}
+}
+</script></head><body class="home">
 <a href="#main" class="skip">Skip to content</a>
 <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
  <symbol id="ne" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
@@ -137,11 +147,29 @@
  </div>
 </footer>
 
-</main><dialog id="signature" aria-label="Alberth Farrell — portfolio intro">
- <canvas aria-hidden="true"></canvas>
- <div class="row topline"><img src="./scene/af.svg" width="48" height="35" alt="Alberth Farrell"><button class="afskip" autofocus>Skip intro ↗</button></div>
- <div class="caption"><span></span><small>CREATIVE DEVELOPER &amp; AI BUILDER</small></div>
- <div class="row transportAF"><button class="toggle">Pause</button><output aria-live="off">00:00</output>
- <input type="range" aria-label="Intro time in seconds" min="0" max="17" step=".01" value="0">
- <span class="end">00:17</span><button class="restart">Replay</button></div>
+</main><dialog id="theater" aria-label="VIEL 3D viewer">
+ <div id="berth" hidden>
+    <div class="universe" id="universe">
+      <canvas class="points" aria-hidden="true"></canvas><canvas class="effects" aria-hidden="true"></canvas><canvas class="rings" aria-hidden="true"></canvas>
+      <div class="skyTouch" tabindex="0" role="group" aria-label="VIEL 3D sculpture. Drag or use arrow keys to rotate. Use space to pause, R to reset."></div>
+    </div></div>
+ <div class="viewer-head"><div class="viel-logo"><img src="./scene/af.svg" alt="">Alberth Farrell</div>
+ <button class="icon-button close-view" aria-label="Skip intro and close"><span>Skip intro</span><svg><use href="#close"/></svg></button></div>
+ <div id="screen"></div>
+ <div class="viewer-body">
+  <div class="scene-control">
+   <button type="button" data-scene-step="-1" aria-label="Previous 3D form"><svg aria-hidden="true"><use href="#right"/></svg></button>
+   <span id="shape-name" aria-live="polite">Cortex</span>
+   <button type="button" data-scene-step="1" aria-label="Next 3D form"><svg aria-hidden="true"><use href="#right"/></svg></button>
+  </div>
+  <div class="chapters"></div>
+  <div class="timeline">
+   <button class="icon-button film-play" aria-label="Play sequence"><svg><use href="#play"/></svg></button>
+   <span id="elapsed">00.00</span>
+   <input type="range" id="scrub" min="0" max="17.26667" step="0.01" value="0" aria-label="Film time in seconds">
+   <span>17.27</span>
+   <button class="icon-button replay" aria-label="Replay sequence"><svg><use href="#rotate"/></svg></button>
+  </div>
+ </div>
+ <div class="zoom"><button class="icon-button" id="closer" aria-label="Zoom in">+</button><button class="icon-button" id="further" aria-label="Zoom out">−</button><button class="icon-button" id="reset" aria-label="Reset view"><svg><use href="#rotate"/></svg></button></div>
 </dialog></body></html>
