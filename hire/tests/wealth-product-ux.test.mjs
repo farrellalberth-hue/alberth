@@ -47,12 +47,12 @@ test('HIRE portfolio exposes the case study and filters multi-tag project catego
   const gallery = read('projects/index.html');
   const wealthPage = read('projects/wealth/index.html');
   const home = read('index.html');
-  const app = read('app.js');
+  const portfolio = read('scene/portfolio.js');
   assert.ok(gallery.includes('href="wealth/"'));
   assert.ok(wealthPage.includes('orbit/case-study.html'));
   assert.ok(wealthPage.includes('Alberth-Wealth-Components.svg'));
   assert.ok(wealthPage.includes('Alberth-Wealth-Design-Tokens.json'));
   assert.ok(home.includes('orbit/case-study.html'));
-  assert.ok(app.includes("project.dataset.kind.split(' ')"));
-  assert.ok(app.includes('location.hash.slice(1)'));
+  assert.ok(portfolio.includes("project.dataset.kind.split(' ')"));
+  assert.ok(portfolio.includes("searchParams.get('show')"));
 });
