@@ -1,0 +1,197 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "name": "ALBERTH WEALTH",
+  "version": "1.0.0",
+  "description": "Design tokens for the read-only family-office wealth dashboard. Values align with the deployed HTML/CSS prototype.",
+  "color": {
+    "background": {
+      "value": "#F5F6FA",
+      "type": "color"
+    },
+    "surface": {
+      "value": "#FFFFFF",
+      "type": "color"
+    },
+    "ink": {
+      "value": "#15192D",
+      "type": "color"
+    },
+    "muted": {
+      "value": "#606880",
+      "type": "color"
+    },
+    "line": {
+      "value": "#E4E7EF",
+      "type": "color"
+    },
+    "soft": {
+      "value": "#F6F7FB",
+      "type": "color"
+    },
+    "accent": {
+      "value": "#5544DC",
+      "type": "color"
+    },
+    "plot": {
+      "value": "#604CF6",
+      "type": "color"
+    },
+    "positive": {
+      "value": "#087B58",
+      "type": "color"
+    },
+    "positiveSurface": {
+      "value": "#E4F7EF",
+      "type": "color"
+    },
+    "negative": {
+      "value": "#C33D55",
+      "type": "color"
+    },
+    "negativeSurface": {
+      "value": "#FFEAF0",
+      "type": "color"
+    },
+    "review": {
+      "value": "#965A12",
+      "type": "color"
+    },
+    "reviewSurface": {
+      "value": "#FFF4DB",
+      "type": "color"
+    }
+  },
+  "typography": {
+    "family": {
+      "value": "Manrope",
+      "type": "fontFamily"
+    },
+    "display": {
+      "value": {
+        "fontFamily": "Manrope",
+        "fontSize": "46px",
+        "fontWeight": 800,
+        "letterSpacing": "-1.9px",
+        "lineHeight": "1.12"
+      },
+      "type": "typography"
+    },
+    "heading": {
+      "value": {
+        "fontFamily": "Manrope",
+        "fontSize": "20px",
+        "fontWeight": 750,
+        "letterSpacing": "-0.4px",
+        "lineHeight": "1.3"
+      },
+      "type": "typography"
+    },
+    "body": {
+      "value": {
+        "fontFamily": "Manrope",
+        "fontSize": "14px",
+        "fontWeight": 500,
+        "lineHeight": "1.55"
+      },
+      "type": "typography"
+    },
+    "meta": {
+      "value": {
+        "fontFamily": "Manrope",
+        "fontSize": "12px",
+        "fontWeight": 600,
+        "lineHeight": "1.45"
+      },
+      "type": "typography"
+    },
+    "numeric": {
+      "value": {
+        "fontFamily": "Manrope",
+        "fontSize": "inherit",
+        "fontWeight": "inherit",
+        "fontVariantNumeric": "tabular-nums"
+      },
+      "type": "typography"
+    }
+  },
+  "spacing": {
+    "1": {
+      "value": "4px",
+      "type": "dimension"
+    },
+    "2": {
+      "value": "8px",
+      "type": "dimension"
+    },
+    "3": {
+      "value": "12px",
+      "type": "dimension"
+    },
+    "4": {
+      "value": "16px",
+      "type": "dimension"
+    },
+    "6": {
+      "value": "24px",
+      "type": "dimension"
+    },
+    "8": {
+      "value": "32px",
+      "type": "dimension"
+    },
+    "10": {
+      "value": "40px",
+      "type": "dimension"
+    },
+    "12": {
+      "value": "48px",
+      "type": "dimension"
+    }
+  },
+  "radius": {
+    "control": {
+      "value": "8px",
+      "type": "dimension"
+    },
+    "card": {
+      "value": "18px",
+      "type": "dimension"
+    },
+    "pill": {
+      "value": "999px",
+      "type": "dimension"
+    }
+  },
+  "motion": {
+    "micro": {
+      "value": "160ms",
+      "type": "duration"
+    },
+    "standard": {
+      "value": "220ms",
+      "type": "duration"
+    },
+    "chart": {
+      "value": "260ms",
+      "type": "duration"
+    }
+  },
+  "dataState": {
+    "current": {
+      "value": "Recent source, no open conflict, included in known totals",
+      "type": "string"
+    },
+    "stale": {
+      "value": "Older than 60 days, retained and flagged for refresh",
+      "type": "string"
+    },
+    "conflict": {
+      "value": "Two sources disagree, show both and require explicit selection",
+      "type": "string"
+    },
+    "missing": {
+      "value": "No valuation, excluded from known totals",
+      "type": "string"
+    }
+  }
+}

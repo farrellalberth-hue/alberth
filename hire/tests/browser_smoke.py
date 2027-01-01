@@ -45,7 +45,12 @@ class PortfolioSmoke(unittest.TestCase):
         expect(p.locator("article.work-card:visible")).to_have_count(6)
         p.locator('#project-search').fill("terminal")
         expect(p.locator('article.work-card:visible')).to_have_count(1)
-        p.locator('#alberth-terminal-v6 a').click()
+        terminal_link = p.locator('#alberth-terminal-v6 a')
+        expect(terminal_link).to_have_attribute("href", "https://alberth-terminal-crimson.devilth-0001.chatgpt.site/?from=finance")
+        expect(terminal_link).to_have_attribute("target", "_blank")
+        # The gallery intentionally launches the deployed app in a new tab.
+        # Run deterministic interaction assertions against the local archive.
+        p.goto(BASE + "/hire/projects/alberth-terminal-v6/")
         expect(p.locator("#balance")).to_have_text("$9,019.85")
         p.locator("#strategy").select_option(label="Breakout")
         expect(p.locator("#balance")).to_have_text("$9,754.22")
@@ -54,6 +59,59 @@ class PortfolioSmoke(unittest.TestCase):
         p.locator(".trail").click()
         expect(p.locator('[data-filter="finance"]')).to_have_attribute("aria-pressed", "true")
         expect(p.locator("article.work-card:visible")).to_have_count(6)
+
+
+    def test_wealth_dashboard_review_statement_and_case_study(self):
+        p = self.page
+        p.goto(BASE + "/hire/orbit/")
+        expect(p.locator(".readout-strip")).to_contain_text("READ-ONLY WORKSPACE")
+        expect(p.locator(".review-banner")).to_be_visible()
+
+        p.locator('#nav [data-go="review"]').click()
+        expect(p.locator("h1")).to_have_text("Valuation review")
+        expect(p.locator(".review-item")).to_have_count(3)
+        p.get_by_role("button", name="Compare sources").click()
+        expect(p.locator("#detail")).to_be_visible()
+        expect(p.locator("#dialog-body")).to_contain_text("Harbour Private Bank")
+        p.get_by_role("button", name="Use alternate").click()
+        expect(p.locator("#dialog-body")).not_to_contain_text("Alternate")
+        p.locator("#close").click()
+        expect(p.locator(".review-item")).to_have_count(2)
+
+        p.locator('#nav [data-go="statements"]').click()
+        expect(p.locator(".statement-stepper li.active b")).to_have_text("Upload")
+        p.get_by_role("button", name="Try sample statement").click()
+        expect(p.locator("#preview")).to_contain_text("Change to known net worth")
+        expect(p.locator("#preview")).to_contain_text("Accept sample updates")
+        expect(p.locator(".statement-stepper li.active b")).to_have_text("Compare")
+        p.locator('#preview button[data-action="accept"]').click()
+        expect(p.locator(".statement-stepper li.active b")).to_have_text("Accept")
+        expect(p.locator("#statement-status")).to_contain_text("Sample snapshot updated")
+        expect(p.locator("body")).to_contain_text("Sample statement accepted")
+
+        p.locator('#nav [data-go="reports"]').click()
+        expect(p.locator("table").first).to_contain_text("Source")
+        expect(p.locator("table").first).to_contain_text("Valuation date")
+
+        p.goto(BASE + "/hire/orbit/case-study.html")
+        expect(p.locator("h1")).to_contain_text("One view of a family")
+        expect(p.locator("iframe")).to_be_visible()
+        expect(p.frame_locator("iframe").locator(".readout-strip")).to_contain_text("READ-ONLY WORKSPACE")
+
+    def test_mobile_wealth_navigation_and_no_horizontal_overflow(self):
+        p = self.page
+        p.set_viewport_size({"width": 390, "height": 844})
+        p.goto(BASE + "/hire/orbit/")
+        expect(p.locator(".review-banner")).to_be_visible()
+        self.assertLessEqual(
+            p.evaluate("document.documentElement.scrollWidth"),
+            p.evaluate("document.documentElement.clientWidth"),
+            "Wealth overview must not create horizontal page overflow on mobile",
+        )
+        p.locator("#hamburger").click()
+        p.locator('#mobile [data-go="review"]').click()
+        expect(p.locator("h1")).to_have_text("Valuation review")
+        expect(p.locator(".review-item")).to_have_count(3)
 
     def test_transaction_validation_persistence_and_invoice_idempotency(self):
         p = self.page

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6fa">
+  <meta name="description" content="ALBERTH WEALTH product design case study: a read-only family-office dashboard with dense financial data, valuation provenance, review states and statement reconciliation.">
+  <title>ALBERTH WEALTH — Product Design Case Study</title>
+  <link rel="preload" href="../scene/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="case-study.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Alberth Wealth home"><img src="mark.svg" alt="" width="34" height="34"><span>ALBERTH <b>WEALTH</b></span></a>
+    <nav aria-label="Case study navigation"><a href="#problem">Problem</a><a href="#workflow">Workflow</a><a href="#decisions">Design decisions</a><a href="#states">Edge states</a></nav>
+    <a class="top-cta" href="./#overview">Open live dashboard <span>↗</span></a>
+  </header>
+  <main id="main">
+    <section class="hero section-wrap">
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span> PRODUCT DESIGN CASE STUDY · FAMILY OFFICE WEALTH</div>
+        <h1>One view of a family’s wealth.<em> Every number has a source.</em></h1>
+        <p class="lead">ALBERTH WEALTH is a read-only portfolio workspace for a family office. It brings assets, liabilities, valuation dates and source evidence into one calm, number-dense interface — then makes exceptions easy to investigate.</p>
+        <div class="hero-actions"><a class="button primary" href="./#overview">Explore the interactive dashboard <span>↗</span></a><a class="button secondary" href="Alberth-Wealth-Components.svg" download>Download editable component sheet <span>↗</span></a></div>
+        <p class="fictional-note"><span></span> All portfolio records are fictional sample data in USD. No real financial accounts are connected.</p>
+      </div>
+      <div class="hero-panel">
+        <div class="panel-top"><span>Northstar family · Consolidated view</span><span class="read-only">READ ONLY</span></div>
+        <div class="hero-value-label">KNOWN NET WORTH</div>
+        <div class="hero-value">$17,220,000</div>
+        <div class="hero-change"><b>+18.76%</b><span>Illustrative 1Y change</span></div>
+        <div class="hero-rule"></div>
+        <div class="hero-kpis"><div><small>Known assets</small><b>$18.42M</b></div><div><small>Liabilities</small><b>$1.20M</b></div><div><small>Holdings</small><b>9</b></div></div>
+        <div class="hero-foot"><span>Snapshot · 14 Dec 2026</span><span>Fictional USD portfolio</span></div>
+      </div>
+    </section>
+
+    <section class="section-wrap" id="problem">
+      <div class="section-heading"><div class="eyebrow">01 / THE PRODUCT PROBLEM</div><h2>Financial complexity is not the problem.<br><em>Unclear context is.</em></h2></div>
+      <div class="problem-grid">
+        <article><span class="card-index">A</span><h3>Fragmented holdings</h3><p>A family’s wealth can sit across banks, custodians, funds, property and private companies. A useful overview needs one consolidated view without pretending every source is equally current.</p></article>
+        <article><span class="card-index">B</span><h3>Numbers without provenance</h3><p>A balance is not self-explanatory. The user needs to know who supplied it, when it was valued and whether the figure is complete enough to trust.</p></article>
+        <article><span class="card-index">C</span><h3>Exceptions hidden in tables</h3><p>Missing, stale and conflicting records need explicit states and a clear next action — not colour alone and not silent replacement.</p></article>
+      </div>
+      <div class="job-box"><span class="eyebrow">PRIMARY USER · FAMILY-OFFICE ANALYST</span><p><strong>Job to be done:</strong> “Help me prepare a reliable, consolidated view of a family’s wealth, understand which figures need attention, and explain every material number without initiating a transaction.”</p></div>
+    </section>
+
+    <section class="section-wrap" id="workflow">
+      <div class="section-heading"><div class="eyebrow">02 / END-TO-END USE CASE</div><h2>From fragmented records<br><em>to a reviewable snapshot.</em></h2><p class="section-intro">The product is organized around a repeatable analyst workflow. Each step has a visible outcome and a safe next action.</p></div>
+      <div class="flow">
+        <a href="./#overview" class="flow-step"><span>01</span><div><h3>Consolidate</h3><p>See known assets, liabilities, net worth, allocation and holdings in one read-only overview.</p><small>Outcome · One portfolio snapshot</small></div><b>↗</b></a>
+        <a href="./#review" class="flow-step"><span>02</span><div><h3>Inspect provenance</h3><p>Open a holding to see its institution, source document, valuation date, status and weight in the portfolio.</p><small>Outcome · Every holding has context</small></div><b>↗</b></a>
+        <a href="./#review" class="flow-step"><span>03</span><div><h3>Resolve exceptions</h3><p>Prioritize conflicting sources, stale valuations and missing values. Compare alternatives before choosing; never silently overwrite.</p><small>Outcome · A traceable review decision</small></div><b>↗</b></a>
+        <a href="./#statements" class="flow-step"><span>04</span><div><h3>Import and compare</h3><p>Read a CSV, validate identifiers and dates, preview before-and-after values, then explicitly accept or discard.</p><small>Outcome · Visible impact before approval</small></div><b>↗</b></a>
+        <a href="./#reports" class="flow-step"><span>05</span><div><h3>Produce a snapshot</h3><p>Export the asset register or print a source-aware report with valuation dates and review states.</p><small>Outcome · A reviewable family-office snapshot</small></div><b>↗</b></a>
+      </div>
+    </section>
+
+    <section class="section-wrap live-section">
+      <div class="section-heading"><div class="eyebrow">03 / THE NUMBER-HEAVY SCREEN</div><h2>Information density,<br><em>without visual noise.</em></h2><p class="section-intro">The overview prioritizes net worth, movement, exposure and record-level provenance. The chart is custom SVG, not a default chart-library preset.</p></div>
+      <div class="live-frame"><div class="live-frame-bar"><span>ALBERTH WEALTH / LIVE INTERACTIVE PREVIEW</span><a href="./#overview">Open full screen ↗</a></div><iframe src="./index.html#overview" title="Interactive ALBERTH WEALTH overview dashboard" loading="lazy"></iframe></div>
+      <div class="screen-notes"><div><b>01</b><span>Net worth leads the hierarchy; the signed change and selected period stay adjacent.</span></div><div><b>02</b><span>Custom SVG chart supports a crosshair, date/value tooltip and keyboard inspection.</span></div><div><b>03</b><span>Holdings keep institution, source, valuation date and status visible in the same row.</span></div></div>
+    </section>
+
+    <section class="section-wrap" id="states">
+      <div class="section-heading"><div class="eyebrow">04 / DATA STATES</div><h2>Trust is designed into<br><em>the exceptions.</em></h2><p class="section-intro">State is communicated with text, shape, signed values and colour. A user never has to infer data quality from colour alone.</p></div>
+      <div class="state-grid">
+        <article class="state current"><span class="state-label">CURRENT</span><b>Current</b><p>Selected source is no more than 60 days old and has no open conflict.</p><small>Included in known totals.</small></article>
+        <article class="state stale"><span class="state-label">STALE</span><b>Stale</b><p>Last valuation is older than 60 days. Keep the amount visible and disclose its age.</p><small>Retained, but flagged for refresh.</small></article>
+        <article class="state conflict"><span class="state-label">CONFLICT</span><b>Conflict</b><p>Two sources disagree. Show both amounts, dates and the difference before the user chooses.</p><small>Selected value remains until reviewed.</small></article>
+        <article class="state missing"><span class="state-label">MISSING</span><b>Missing</b><p>No valuation is supplied. Do not display a false zero or imply completeness.</p><small>Excluded from known assets.</small></article>
+        <article class="state loading"><span class="state-label">LOADING</span><b>Loading</b><p>Statement intake communicates that a CSV is being read and validated locally.</p><small>Progress is announced to assistive technology.</small></article>
+        <article class="state empty"><span class="state-label">EMPTY</span><b>Empty</b><p>No matching records or no open review items. Explain why the view is empty and offer a useful next step.</p><small>Never leave a blank panel.</small></article>
+      </div>
+    </section>
+
+    <section class="section-wrap" id="decisions">
+      <div class="section-heading"><div class="eyebrow">05 / VISUAL DESIGN LOGIC</div><h2>Every size, gap and colour<br><em>has a job.</em></h2></div>
+      <div class="decision-grid">
+        <article><span>TYPE</span><h3>Manrope + tabular figures</h3><p>Tabular numerals keep financial columns aligned. A restrained type scale separates the primary balance, secondary metrics, metadata and helper text without competing for attention.</p><code>font-variant-numeric: tabular-nums</code></article>
+        <article><span>SPACING</span><h3>Consistent 4px base rhythm</h3><p>4, 8, 12, 16, 24 and 32px increments create predictable gaps between labels, metrics, cards and sections. Dense data remains grouped rather than compressed.</p><code>--rad: 18px · card radius</code></article>
+        <article><span>COLOUR</span><h3>Semantic, not decorative</h3><p>Neutral ink carries the numbers. Violet identifies interactive chart and focus states. Green, red and amber distinguish positive, negative and review conditions; labels remain explicit.</p><code>#15192D · #5544DC · #087B58 · #C33D55 · #965A12</code></article>
+        <article><span>CHART</span><h3>Drawn for the data</h3><p>The net-worth series is drawn as SVG with custom axis spacing, area fill, a movable crosshair, exact date/value tooltip and keyboard support. It is not a screenshot or a library default.</p><code>SVG · responsive axes · keyboard inspection</code></article>
+        <article><span>PROVENANCE</span><h3>Source beside the value</h3><p>Institution, source document, valuation date and status remain visible in the holdings register. The detail view exposes the full comparison and review action.</p><code>Value + source + date + status</code></article>
+        <article><span>RESPONSIVE</span><h3>Reflow, not shrink</h3><p>Desktop uses a dense overview and tabular register. On mobile, metrics reflow, source metadata wraps, the chart recomputes its axes and controls remain touch-sized.</p><code>Desktop · tablet · mobile</code></article>
+      </div>
+    </section>
+
+    <section class="section-wrap" id="contribution">
+      <div class="contribution">
+        <div><div class="eyebrow">06 / MY CONTRIBUTION</div><h2>Concept to<br><em>working interface.</em></h2></div>
+        <div><p>I defined the product concept and information architecture, designed the financial hierarchy and data states, drew the chart interaction, built the HTML/CSS/JavaScript prototype, and iterated on responsive behaviour and interaction details with AI-assisted development.</p><p>The design system is documented in the product and as a vector component sheet plus a machine-readable token specification. The SVG can be imported into Figma as editable vector artwork; it is a handoff sheet rather than a claim of a published native Figma component library.</p><div class="hero-actions"><a class="button primary" href="Alberth-Wealth-Components.svg" download>Download editable component sheet <span>↗</span></a><a class="button secondary" href="Alberth-Wealth-Design-Tokens.json" download>Download design tokens <span>↗</span></a><a class="button secondary" href="./#system">Open in-product design system <span>↗</span></a></div></div>
+      </div>
+    </section>
+
+    <section class="section-wrap boundary">
+      <div class="eyebrow">PROTOTYPE SCOPE & DATA BOUNDARIES</div>
+      <h2>Honest about what is — and is not — implemented.</h2>
+      <div class="boundary-grid"><p><b>Implemented in this demo</b><br>Interactive dashboard, custom SVG chart, source/date metadata, review states, conflict comparison, CSV validation and preview, session audit trail, CSV export and print layout.</p><p><b>Not represented as production integrations</b><br>No live bank or custodian feeds, authentication, server database, persistent multi-user state, money movement, trading, investment advice or verified investment returns.</p></div>
+    </section>
+  </main>
+  <footer class="footer section-wrap"><span>ALBERTH WEALTH · PRODUCT DESIGN CASE STUDY · FICTIONAL DATA</span><div><a href="./#overview">Dashboard</a><a href="Alberth-Wealth-Components.svg" download>Components</a><a href="Alberth-Wealth-Design-Tokens.json" download>Tokens</a><a href="../">HIRE portfolio</a></div></footer>
+</body>
+</html>

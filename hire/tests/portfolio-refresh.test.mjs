@@ -28,7 +28,8 @@ test('every filter count matches its cards and all 14 projects use the expected 
   assert.equal(cards.length, 14);
   assert.equal(new Set(cards.map(c => c[1])).size, cards.length);
   for (const [, id, , url] of cards) {
-    assert.equal(url, id === 'wealth' ? '../orbit/#overview' : '../projects/' + id + '/');
+    const expected = id === 'wealth' ? 'wealth/' : id === 'alberth-terminal-v6' ? 'https://alberth-terminal-crimson.devilth-0001.chatgpt.site/' : '../projects/' + id + '/';
+    assert.equal(url, expected);
     assert.match(read('projects/' + id + '/index.html'), /scene\/atelier\.css/);
   }
   const filters = [...gallery.matchAll(/data-filter="([^"]+)"[^>]*>.*?<span>(\d+)<\/span>/g)];
