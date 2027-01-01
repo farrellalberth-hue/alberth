@@ -72,7 +72,7 @@ class PortfolioSmoke(unittest.TestCase):
         expect(p.locator(".review-item")).to_have_count(3)
         p.get_by_role("button", name="Compare sources").click()
         expect(p.locator("#detail")).to_be_visible()
-        expect(p.locator("#dialog-body")).to_contain_text("Cedar Bank")
+        expect(p.locator("#dialog-body")).to_contain_text("Harbour Private Bank")
         p.locator("#close").click()
 
         p.locator('#nav [data-go="statements"]').click()

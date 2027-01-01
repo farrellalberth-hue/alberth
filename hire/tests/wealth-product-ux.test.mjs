@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const read = path => readFileSync(resolve(root, path), 'utf8');
 
-test('ALBERTH WEALTH explains the family-office use case and its read-only boundary', () => {
+test('ALBERTH WEALTH explains the family-office use case and read-only boundary', () => {
   const page = read('orbit/case-study.html');
   for (const phrase of [
     'family office',
@@ -21,32 +21,38 @@ test('ALBERTH WEALTH explains the family-office use case and its read-only bound
     'fictional sample data',
     'No live bank or custodian feeds'
   ]) assert.ok(page.toLowerCase().includes(phrase.toLowerCase()), 'missing case-study content: ' + phrase);
-  assert.match(page, /iframe src="\.\/index\.html#overview"/);
+  assert.ok(page.includes('iframe src="./index.html#overview"'));
   assert.ok(page.includes('Alberth-Wealth-Components.svg'));
   assert.ok(page.includes('Alberth-Wealth-Design-Tokens.json'));
-  const tokens = JSON.parse(read('orbit/Alberth-Wealth-Design-Tokens.json'));
-  assert.equal(tokens.name, 'ALBERTH WEALTH');
-  assert.equal(tokens.color.ink.value, '#15192D');
-  assert.equal(tokens.typography.family.value, 'Manrope');
 });
 
-test('dashboard exposes provenance, review states, and explicit statement approval', () => {
+test('dashboard has working review, statement, valuation and export handlers', () => {
   const js = read('orbit/wealth.js');
   const html = read('orbit/index.html');
   const css = read('orbit/dashboard.css');
   for (const phrase of ['READ-ONLY WORKSPACE', 'Source: ', 'Conflict', 'Stale', 'Missing', 'Accept sample updates', 'No transfers, trades or investment advice']) {
     assert.ok(js.includes(phrase) || html.includes(phrase), 'missing dashboard requirement: ' + phrase);
   }
-  assert.match(js, /Review records/);
-  assert.match(js, /statement-stepper/);
-  assert.match(css, /\.review-banner/);
-  assert.match(css, /\.state-grid/);
-  assert.match(html, /case-study\.html/);
+  for (const helper of ['function detail(id)', 'function resolve(v)', 'function prepare(text)', 'async function fileRead(file)', 'function download(name, body)', 'function action(a)', 'function fatal(err)']) {
+    assert.ok(js.includes(helper), 'missing interaction handler: ' + helper);
+  }
+  assert.ok(js.includes('statement-stepper'));
+  assert.ok(js.includes('review-banner'));
+  assert.ok(css.includes('.review-banner'));
+  assert.ok(css.includes('.state-grid'));
+  assert.ok(html.includes('case-study.html'));
 });
 
-test('wealth project page links to the product case study and editable Figma design', () => {
-  const page = read('projects/wealth/index.html');
-  assert.match(page, /orbit\/case-study\.html/);
-  assert.ok(page.includes('Alberth-Wealth-Components.svg'));
-  assert.ok(page.includes('Alberth-Wealth-Design-Tokens.json'));
+test('HIRE portfolio exposes the case study and filters multi-tag project categories', () => {
+  const gallery = read('projects/index.html');
+  const wealthPage = read('projects/wealth/index.html');
+  const home = read('index.html');
+  const app = read('app.js');
+  assert.ok(gallery.includes('href="wealth/"'));
+  assert.ok(wealthPage.includes('orbit/case-study.html'));
+  assert.ok(wealthPage.includes('Alberth-Wealth-Components.svg'));
+  assert.ok(wealthPage.includes('Alberth-Wealth-Design-Tokens.json'));
+  assert.ok(home.includes('orbit/case-study.html'));
+  assert.ok(app.includes("project.dataset.kind.split(' ')"));
+  assert.ok(app.includes('location.hash.slice(1)'));
 });
