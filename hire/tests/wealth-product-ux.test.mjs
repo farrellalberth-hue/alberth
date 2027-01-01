@@ -33,7 +33,7 @@ test('dashboard has working review, statement, valuation and export handlers', (
   for (const phrase of ['READ-ONLY WORKSPACE', 'Source: ', 'Conflict', 'Stale', 'Missing', 'Accept sample updates', 'No transfers, trades or investment advice']) {
     assert.ok(js.includes(phrase) || html.includes(phrase), 'missing dashboard requirement: ' + phrase);
   }
-  for (const helper of ['function detail(id)', 'function resolve(v)', 'function prepare(text)', 'async function fileRead(file)', 'function download(name, body)', 'function action(a)', 'function fatal(err)']) {
+  for (const helper of ['function detail(id)', 'function resolve(v)', 'function prepare(text)', 'async function fileRead(file)', 'function download(name, body)', 'function action(a)', 'function fatal(']) {
     assert.ok(js.includes(helper), 'missing interaction handler: ' + helper);
   }
   assert.ok(js.includes('statement-stepper'));

@@ -45,6 +45,7 @@ with sync_playwright() as p:
     page.set_viewport_size({"width": 1440, "height": 1100})
     page.goto(BASE + "/hire/orbit/case-study.html", wait_until="networkidle")
     page.wait_for_selector(".live-frame iframe")
+    page.frame_locator(".live-frame iframe").locator(".readout-strip").wait_for(timeout=15000)
     page.wait_for_timeout(800)
     page.screenshot(path=str(OUT / "Alberth-Wealth-Case-Study.png"), full_page=True)
     page.pdf(path=str(OUT / "Alberth-Wealth-Design.pdf"), format="A4", print_background=True, prefer_css_page_size=True)
