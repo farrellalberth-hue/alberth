@@ -6,7 +6,7 @@
   const applyProjectFilter = selected => {
     filters.forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.filter === selected)));
     const visible = projects.filter(project =>
-      selected === 'all' || project.dataset.kind.split(/\\s+/).includes(selected)
+      selected === 'all' || project.dataset.kind.split(' ').includes(selected)
     );
     projects.forEach(project => { project.hidden = !visible.includes(project); });
     $('result-count').textContent = `${visible.length} PROJECT${visible.length === 1 ? '' : 'S'}`;
