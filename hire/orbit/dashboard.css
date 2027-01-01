@@ -2742,3 +2742,7 @@ body:has(dialog[open]) {
 @media(prefers-reduced-motion:reduce){
   #statement-status.is-loading:before,.mini-loader{animation:none}
 }
+
+.statement-stepper li.done{color:var(--good);background:var(--upbg)}
+.statement-stepper li.done span{background:var(--upbg);color:var(--good)}
+.statement-stepper li.done b{color:var(--ink)}

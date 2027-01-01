@@ -80,7 +80,9 @@ class PortfolioSmoke(unittest.TestCase):
         p.get_by_role("button", name="Try sample statement").click()
         expect(p.locator("#preview")).to_contain_text("Change to known net worth")
         expect(p.locator("#preview")).to_contain_text("Accept sample updates")
+        expect(p.locator(".statement-stepper li.active b")).to_have_text("Compare")
         p.locator('#preview button[data-action="accept"]').click()
+        expect(p.locator(".statement-stepper li.active b")).to_have_text("Accept")
         expect(p.locator("#statement-status")).to_contain_text("Sample snapshot updated")
         expect(p.locator("body")).to_contain_text("Sample statement accepted")
 

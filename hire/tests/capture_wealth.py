@@ -23,9 +23,10 @@ with sync_playwright() as p:
     # Source conflict detail and review queue.
     page.locator('#nav [data-go="review"]').click()
     page.wait_for_selector(".review-item")
+    page.screenshot(path=str(OUT / "Alberth-Wealth-Valuation-Review.png"), full_page=True)
     page.get_by_role("button", name="Compare sources").click()
     page.wait_for_selector("#detail[open]")
-    page.screenshot(path=str(OUT / "Alberth-Wealth-Valuation-Review.png"), full_page=True)
+    page.screenshot(path=str(OUT / "Alberth-Wealth-Conflict-Detail.png"), full_page=False)
     page.locator("#close").click()
 
     # Statement intake after validation, before user approval.

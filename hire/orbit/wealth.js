@@ -384,7 +384,7 @@ const names = {
   liabilities: 'Liabilities',
   liquidity: 'Liquidity',
   statements: 'Statements',
-  review: 'Data review',
+  review: 'Review',
   reports: 'Reports',
   history: 'History',
 };
@@ -1429,9 +1429,15 @@ function statements() {
       'Statements',
       'Bring in a sample statement, validate its fields, compare the proposed changes and accept only after review.',
     ) +
-    '<ol class="statement-stepper" aria-label="Statement workflow">' +
-      '<li class="active"><span>01</span><b>Upload</b></li><li><span>02</span><b>Validate</b></li><li><span>03</span><b>Compare</b></li><li><span>04</span><b>Accept</b></li>' +
-    '</ol>' +
+    (() => {
+      const activeStep = state.pending.length ? 3 : state.activity.length ? 4 : 1;
+      const labels = ['Upload', 'Validate', 'Compare', 'Accept'];
+      return '<ol class="statement-stepper" aria-label="Statement workflow">' + labels.map((label, index) => {
+        const number = index + 1;
+        const cls = number < activeStep ? 'done' : number === activeStep ? 'active' : '';
+        return '<li class="' + cls + '"' + (number === activeStep ? ' aria-current="step"' : '') + '><span>' + String(number).padStart(2, '0') + '</span><b>' + label + '</b></li>';
+      }).join('') + '</ol>';
+    })() +
     '<div class="grid two"><article class="card">' +
     section('1 / Choose a statement', 'Local browser processing · CSV only · Maximum 2 MB') +
     '<div class="drop" id="drop"><span class="drop-icon">' + icon('download', 24) + '</span><h3>Drop a sample CSV or browse files</h3><p>Use fictional data only. The file is read in this browser and is not sent to a server.</p><input type="file" id="file" accept=".csv,text/csv" aria-label="Choose sample CSV"></div><div class="actions" style="margin-top:14px">' +
