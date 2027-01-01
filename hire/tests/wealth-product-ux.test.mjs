@@ -37,7 +37,8 @@ test('dashboard has working review, statement, valuation and export handlers', (
     assert.ok(js.includes(helper), 'missing interaction handler: ' + helper);
   }
   assert.ok(js.includes('statement-stepper'));
-  assert.ok(js.includes('activeStep = state.pending.length ? 3 : state.activity.length ? 4 : 1'));
+  assert.ok(js.includes("state.activity.some((item) => item.title === 'Sample statement accepted')"));
+  assert.ok(js.includes('activeStep = state.pending.length ? 3 : statementComplete ? 4 : 1'));
   assert.ok(js.includes('review-banner'));
   assert.ok(css.includes('.review-banner'));
   assert.ok(css.includes('.state-grid'));

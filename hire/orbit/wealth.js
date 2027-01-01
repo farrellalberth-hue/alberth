@@ -1430,7 +1430,8 @@ function statements() {
       'Bring in a sample statement, validate its fields, compare the proposed changes and accept only after review.',
     ) +
     (() => {
-      const activeStep = state.pending.length ? 3 : state.activity.length ? 4 : 1;
+      const statementComplete = state.activity.some((item) => item.title === 'Sample statement accepted');
+      const activeStep = state.pending.length ? 3 : statementComplete ? 4 : 1;
       const labels = ['Upload', 'Validate', 'Compare', 'Accept'];
       return '<ol class="statement-stepper" aria-label="Statement workflow">' + labels.map((label, index) => {
         const number = index + 1;
