@@ -45,7 +45,12 @@ class PortfolioSmoke(unittest.TestCase):
         expect(p.locator("article.work-card:visible")).to_have_count(6)
         p.locator('#project-search').fill("terminal")
         expect(p.locator('article.work-card:visible')).to_have_count(1)
-        p.locator('#alberth-terminal-v6 a').click()
+        terminal_link = p.locator('#alberth-terminal-v6 a')
+        expect(terminal_link).to_have_attribute("href", "https://alberth-terminal-crimson.devilth-0001.chatgpt.site/")
+        expect(terminal_link).to_have_attribute("target", "_blank")
+        # The gallery intentionally launches the deployed app in a new tab.
+        # Run deterministic interaction assertions against the local archive.
+        p.goto(BASE + "/hire/projects/alberth-terminal-v6/")
         expect(p.locator("#balance")).to_have_text("$9,019.85")
         p.locator("#strategy").select_option(label="Breakout")
         expect(p.locator("#balance")).to_have_text("$9,754.22")
