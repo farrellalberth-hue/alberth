@@ -22,7 +22,7 @@ test('ALBERTH WEALTH explains the family-office use case and its read-only bound
     'No live bank or custodian feeds'
   ]) assert.ok(page.toLowerCase().includes(phrase.toLowerCase()), 'missing case-study content: ' + phrase);
   assert.match(page, /iframe src="\.\/index\.html#overview"/);
-  assert.match(page, /figma\.com\/design\/wZoFnmFmrihLjw5th1puNH/);
+  assert.ok(page.includes('Alberth-Wealth-Components.svg'));
 });
 
 test('dashboard exposes provenance, review states, and explicit statement approval', () => {
@@ -42,5 +42,5 @@ test('dashboard exposes provenance, review states, and explicit statement approv
 test('wealth project page links to the product case study and editable Figma design', () => {
   const page = read('projects/wealth/index.html');
   assert.match(page, /orbit\/case-study\.html/);
-  assert.match(page, /figma\.com\/design\/wZoFnmFmrihLjw5th1puNH/);
+  assert.ok(page.includes('Alberth-Wealth-Components.svg'));
 });

@@ -1532,7 +1532,7 @@ function guide() {
     d = delta(t.net, arr[0]),
     rate = safeRate(d, arr[0]);
   return `<div class="headline kithead"><div class="titleline"><h1>Design system</h1><span class="sample">Alberth Wealth</span></div>
-     <div class="tools"><a class="btn" download href="Alberth-Wealth-Components.svg">Download SVG</a><a class="btn alt" href="https://www.figma.com/design/wZoFnmFmrihLjw5th1puNH" target="_blank" rel="noopener noreferrer">Open Figma library</a></div></div>
+     <div class="tools"><a class="btn" download href="Alberth-Wealth-Components.svg">Download SVG</a><a class="btn alt" download href="Alberth-Wealth-Components.svg">Download editable component sheet</a></div></div>
      <section class="kit">
        <article class="card foundation"><div><div class="eyebrow">01 &nbsp; / &nbsp; Financial typography</div><h2>Balance, then movement</h2>
         <p>Manrope’s tabular digits keep columns aligned. The largest number shows net worth. The signed change and its period sit beside it.</p></div>
