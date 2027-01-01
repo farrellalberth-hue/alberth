@@ -1,0 +1,18 @@
+html:has(#signature[open]){overflow:hidden}
+#signature{position:fixed;inset:0;margin:0;padding:0;border:none;width:100%;height:100%;max-width:none;max-height:none;background:radial-gradient(ellipse at 50% 46%,#10275d 0%,#071025 43%,#03060d 80%);color:#e7f2ff;font:12px Manrope,Arial,sans-serif;--edge:clamp(16px,4vw,68px);color-scheme:dark}
+#signature::backdrop{background:transparent}
+#signature canvas{width:100%;height:100%;display:block}
+#signature .row{position:absolute;left:var(--edge);right:var(--edge);display:flex;align-items:center;gap:clamp(8px,2vw,26px)}
+#signature .topline{top:max(18px,env(safe-area-inset-top));justify-content:space-between}
+#signature .transportAF{bottom:max(18px,env(safe-area-inset-bottom))}
+#signature button{background:transparent;color:inherit;cursor:pointer;border:none;padding:0;min-height:44px;min-width:44px;font:inherit}
+#signature button:hover{color:#87baff}
+#signature .afskip{padding:0 18px;border:1px solid #cce2ff55;border-radius:30px}
+#signature input{flex:1;min-width:30px;height:40px;appearance:none;background:linear-gradient(90deg,#98cfff var(--progress),#ffffff38 0) center/100% 2px no-repeat;cursor:pointer}
+#signature input::-webkit-slider-thumb{appearance:none;background:white;width:9px;height:9px;border-radius:50%}
+#signature output,#signature .end{font:11px monospace;color:#b4c9e8}
+#signature .caption{position:absolute;bottom:18%;width:100%;text-align:center;font:11px monospace;letter-spacing:.32em;color:#adcfff}
+#signature .name{bottom:20%;font:500 min(9vw,7vh)/1.2 Manrope,Arial,sans-serif;letter-spacing:-.055em;color:white}
+#signature small{display:none}
+#signature .name small{display:block;margin-top:12px;font:10px monospace;letter-spacing:.16em;color:#b8d5ff}
+@media(max-height:530px){#signature .caption{bottom:16%}#signature .name small{display:none}#signature .transportAF{bottom:4px}#signature .topline{top:4px}}
