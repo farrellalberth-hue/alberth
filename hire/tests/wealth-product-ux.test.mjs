@@ -23,6 +23,11 @@ test('ALBERTH WEALTH explains the family-office use case and its read-only bound
   ]) assert.ok(page.toLowerCase().includes(phrase.toLowerCase()), 'missing case-study content: ' + phrase);
   assert.match(page, /iframe src="\.\/index\.html#overview"/);
   assert.ok(page.includes('Alberth-Wealth-Components.svg'));
+  assert.ok(page.includes('Alberth-Wealth-Design-Tokens.json'));
+  const tokens = JSON.parse(read('orbit/Alberth-Wealth-Design-Tokens.json'));
+  assert.equal(tokens.name, 'ALBERTH WEALTH');
+  assert.equal(tokens.color.ink.value, '#15192D');
+  assert.equal(tokens.typography.family.value, 'Manrope');
 });
 
 test('dashboard exposes provenance, review states, and explicit statement approval', () => {
@@ -43,4 +48,5 @@ test('wealth project page links to the product case study and editable Figma des
   const page = read('projects/wealth/index.html');
   assert.match(page, /orbit\/case-study\.html/);
   assert.ok(page.includes('Alberth-Wealth-Components.svg'));
+  assert.ok(page.includes('Alberth-Wealth-Design-Tokens.json'));
 });

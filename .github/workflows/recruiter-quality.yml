@@ -37,6 +37,7 @@ jobs:
           node --check hire/app.js
           node --check hire/demo/demo.js
           node --check hire/demo/model.mjs
+          node --check hire/orbit/wealth.js
       - name: Run deterministic unit and structural tests
         run: node --test hire/tests/*.test.mjs
       - name: Verify immutable GitHub Actions pins
