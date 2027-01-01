@@ -46,7 +46,7 @@ class PortfolioSmoke(unittest.TestCase):
         p.locator('#project-search').fill("terminal")
         expect(p.locator('article.work-card:visible')).to_have_count(1)
         terminal_link = p.locator('#alberth-terminal-v6 a')
-        expect(terminal_link).to_have_attribute("href", "https://alberth-terminal-crimson.devilth-0001.chatgpt.site/")
+        expect(terminal_link).to_have_attribute("href", "https://alberth-terminal-crimson.devilth-0001.chatgpt.site/?from=finance")
         expect(terminal_link).to_have_attribute("target", "_blank")
         # The gallery intentionally launches the deployed app in a new tab.
         # Run deterministic interaction assertions against the local archive.
